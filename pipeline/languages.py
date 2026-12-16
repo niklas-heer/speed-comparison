@@ -662,6 +662,15 @@ LANGUAGES: dict[str, Language] = {
         base="python",
         category="interpreted",
     ),
+    "cpython-paired-terms": Language(
+        name="Python (CPython paired terms)",
+        nixpkgs=("python3@3.12.8",),
+        file="leibniz_paired.py",
+        run="python leibniz_paired.py",
+        version_cmd="python --version",
+        base="python",
+        category="interpreted",
+    ),
     "pypy": Language(
         name="Python (PyPy)",
         nixpkgs=("pypy3@7.3.20",),

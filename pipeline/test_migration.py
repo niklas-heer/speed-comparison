@@ -33,6 +33,28 @@ def test_optimized_results_record_methodology_and_rounds():
     assert methodology("rust", LANGUAGES["rust"])["MathMode"] == "compiler-default"
 
 
+@pytest.mark.parametrize("rounds", [1, 2, 7, 8, 10_000])
+def test_cpython_paired_terms_preserves_the_partial_sum(tmp_path, rounds):
+    lang = LANGUAGES["cpython-paired-terms"]
+    source = Path(__file__).resolve().parents[1] / "src" / lang.file
+    (tmp_path / "rounds.txt").write_text(f"{rounds}\n")
+    output = subprocess.check_output([sys.executable, source], cwd=tmp_path, text=True)
+    expected = 4 * math.fsum((-1 if i % 2 else 1) / (2 * i + 1) for i in range(rounds + 2))
+    assert float(output) == pytest.approx(expected, abs=1e-15)
+
+
+def test_cpython_variants_share_runtime_but_report_distinct_algorithms():
+    paired = LANGUAGES["cpython-paired-terms"]
+    baseline = LANGUAGES["python"]
+    assert paired.nixpkgs == baseline.nixpkgs
+    assert methodology("python", baseline)["Algorithm"] == "leibniz-series"
+    assert methodology("cpython-paired-terms", paired) == {
+        "Algorithm": "paired-terms",
+        "MathMode": "compiler-default",
+        "ExplicitSIMD": False,
+    }
+
+
 def test_flake_revisions_are_not_compiler_versions(monkeypatch):
     monkeypatch.setattr(
         check_versions, "get_nixhub_versions", lambda *a, **k: pytest.fail("no lookup")
