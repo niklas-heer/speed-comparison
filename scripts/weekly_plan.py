@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import re
 
-from affected_targets import CATALOG, affected, git
+from affected_targets import CATALOG, LEGACY_CATALOG, affected, catalog, git
 
 
 def environment_digest(environment: dict) -> str:
@@ -117,10 +117,17 @@ def published_checkpoint(publication_ref: str, run_id: str, environment: dict) -
             if "/" in relative:
                 raise ValueError("Unexpected nested raw artifact")
             (directory / relative).write_text(git("show", f"{revision}:{name}"))
-        validate(directory)
-        source = (directory / "source-revision.txt").read_text().strip()
+        source_file = directory / "source-revision.txt"
+        source = source_file.read_text().strip() if source_file.is_file() else ""
         if not re.fullmatch("[0-9a-f]{40}", source):
             raise ValueError("Missing measured source revision")
+        # A delayed checkpoint can run after targets were added or removed.
+        git("rev-parse", "--verify", "--end-of-options", source + "^{commit}")
+        source_catalog = git("show", f"{source}:{CATALOG}", required=False)
+        if source_catalog is None:
+            source_catalog = git("show", f"{source}:{LEGACY_CATALOG}")
+        targets, _, _ = catalog(source_catalog)
+        validate(directory, expected_targets=set(targets))
         for file in directory.glob("*.json"):
             raw = json.loads(file.read_text())
             if (

@@ -171,7 +171,9 @@ invalidates the checkpoint. Missing history fails closed to a full run.
 After publishing, call the same command with `--published-revision FETCHED_SHA
 --run-id TIMESTAMP`. It checks the committed raw suite before atomically advancing
 state, requiring consistent `SourceRevision`, `MeasurementProfile` and
-`RunnerEnvironmentSHA256` evidence. A failed or incomplete run cannot advance it.
+`RunnerEnvironmentSHA256` evidence. Fetch the measured commit too. The checkpoint
+reader parses its target list without executing its Python, so later catalog
+changes do not affect completeness. A failed or incomplete run cannot advance it.
 The historical baseline lacks that identity and intentionally cannot seed a new
 runner checkpoint. The Argo adapter must supply and verify this identity and hold
 a global runner mutex; this CLI alone does not enable the suspended schedule.

@@ -1,5 +1,6 @@
 """Exercise scheduling against real Git trees, including reverted history."""
 
+import json
 import subprocess
 import sys
 from pathlib import Path
@@ -7,7 +8,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from weekly_plan import environment_digest, plan
+from weekly_plan import environment_digest, plan, published_checkpoint
 
 ENV = {
     "runner_id": "isolated-test-worker",
@@ -89,3 +90,42 @@ def test_checkpoint_rejects_moving_refs_and_invalid_source_ids(repo, source):
     *_, checkpoint = repo
     with pytest.raises(ValueError, match="immutable source revision"):
         plan({**checkpoint, "source_revision": source}, "HEAD", ENV)
+
+
+@pytest.mark.parametrize("catalog_dir", ["pipeline", "dagger-poc"])
+def test_delayed_checkpoint_uses_exact_measured_targets(repo, catalog_dir):
+    root, _, commit, _ = repo
+    catalog = root / "pipeline/languages.py"
+    if catalog_dir != "pipeline":
+        catalog.parent.rename(root / catalog_dir)
+        catalog = root / catalog_dir / "languages.py"
+    catalog.write_text(catalog.read_text() + "raise RuntimeError('must not execute')\n")
+    source = commit()
+    run_id = "2026-12-16T120000"
+    raw = root / "docs/history" / run_id / "raw"
+    raw.mkdir(parents=True)
+    (raw / "source-revision.txt").write_text(source)
+    result = {
+        "Rounds": 1_000_000_000, "CalculatedPi": 3.141592653,
+        "Min": "1s", "Median": "2s", "Max": "3s",
+        "Environment": {"cpu_model": "test", "arch": "x86_64"},
+        "SourceRevision": source, "RunnerEnvironmentSHA256": environment_digest(ENV),
+        "MeasurementProfile": ENV["profile"],
+    }
+    for target in ("go", "rust"):
+        (raw / f"{target}.json").write_text(json.dumps(dict(result, Target=target)))
+    publication = commit()
+    catalog.write_text("LANGUAGES = {'go': Language(file='go.go')}\n")
+    commit()
+    assert published_checkpoint(publication, run_id, ENV)["source_revision"] == source
+    with pytest.raises(ValueError, match="runner identity"):
+        published_checkpoint(publication, run_id, {**ENV, "runner_id": "other"})
+
+    extra = raw / "extra.json"
+    extra.write_text(json.dumps(dict(result, Target="cpython-paired-terms")))
+    with pytest.raises(ValueError, match="Unexpected or duplicate target"):
+        published_checkpoint(commit(), run_id, ENV)
+    extra.unlink()
+    (raw / "rust.json").unlink()
+    with pytest.raises(ValueError, match="Incomplete suite; missing: rust"):
+        published_checkpoint(commit(), run_id, ENV)
