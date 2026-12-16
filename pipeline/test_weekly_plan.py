@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from weekly_plan import environment_digest, plan, published_checkpoint
+from weekly_plan import advance_checkpoint, environment_digest, plan, published_checkpoint
 
 ENV = {
     "runner_id": "isolated-test-worker",
@@ -90,6 +90,29 @@ def test_checkpoint_rejects_moving_refs_and_invalid_source_ids(repo, source):
     *_, checkpoint = repo
     with pytest.raises(ValueError, match="immutable source revision"):
         plan({**checkpoint, "source_revision": source}, "HEAD", ENV)
+
+
+def test_retry_cannot_replace_a_newer_publication(repo):
+    root, _, commit, checkpoint = repo
+
+    def publish(run_id):
+        raw = root / "docs/history" / run_id / "raw"
+        raw.mkdir(parents=True)
+        (raw / "source-revision.txt").write_text(checkpoint["source_revision"])
+        return dict(checkpoint, run_id=run_id, publication_revision=commit())
+
+    first = publish("2026-12-15T120000")
+    second = publish("2026-12-16T120000")
+    (root / "site/index.astro").write_text("later unrelated change")
+    latest = commit()
+    path = root / "checkpoint.json"
+    advance_checkpoint(path, first)
+    advance_checkpoint(path, second)
+    advance_checkpoint(path, second)
+    for revision in (first["publication_revision"], latest):
+        with pytest.raises(ValueError, match="newer publication"):
+            advance_checkpoint(path, dict(first, publication_revision=revision))
+        assert json.loads(path.read_text()) == second
 
 
 @pytest.mark.parametrize("catalog_dir", ["pipeline", "dagger-poc"])

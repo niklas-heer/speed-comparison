@@ -176,7 +176,10 @@ reader parses its target list without executing its Python, so later catalog
 changes do not affect completeness. For native publication, declare all targets
 in the `LANGUAGES` dictionary literal. The publisher rejects runtime additions
 and removals before writing a snapshot. A failed or incomplete run cannot advance
-the checkpoint.
+the checkpoint. An exact retry leaves the checkpoint unchanged. To advance it,
+fetch the previous publication and its history through the new commit. The new
+commit must descend from the previous publication and introduce a new run.
+
 The historical baseline lacks that identity and intentionally cannot seed a new
 runner checkpoint. The Argo adapter must supply and verify this identity and hold
 a global runner mutex; this CLI alone does not enable the suspended schedule.

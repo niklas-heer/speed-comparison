@@ -149,6 +149,29 @@ def published_checkpoint(publication_ref: str, run_id: str, environment: dict) -
     }
 
 
+def advance_checkpoint(path: Path, checkpoint: dict) -> None:
+    """Write a verified publication while holding the runner mutex."""
+    if path.exists():
+        previous = json.loads(path.read_text())
+        if previous == checkpoint:
+            return
+        prior = previous.get("publication_revision")
+        if not isinstance(prior, str) or not re.fullmatch("[0-9a-f]{40}", prior):
+            raise ValueError("Missing previous publication revision")
+        # A newer checkout can still contain the raw files of an older run.
+        revision = checkpoint["publication_revision"]
+        run_path = f"docs/history/{checkpoint['run_id']}/raw"
+        if (
+            git("merge-base", "--is-ancestor", prior, revision, required=False) is None
+            or git("ls-tree", prior, "--", run_path)
+        ):
+            raise ValueError("Checkpoint requires a newer publication and a new run")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = path.with_suffix(".tmp")
+    temporary.write_text(json.dumps(checkpoint, indent=2) + "\n")
+    temporary.replace(path)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", type=Path, required=True)
@@ -162,10 +185,7 @@ def main():
         checkpoint = published_checkpoint(
             args.published_revision, args.run_id or "", environment
         )
-        args.checkpoint.parent.mkdir(parents=True, exist_ok=True)
-        temporary = args.checkpoint.with_suffix(".tmp")
-        temporary.write_text(json.dumps(checkpoint, indent=2) + "\n")
-        temporary.replace(args.checkpoint)
+        advance_checkpoint(args.checkpoint, checkpoint)
         print(json.dumps(checkpoint, indent=2))
     else:
         checkpoint = (
