@@ -31,6 +31,10 @@ traversal, unpinned tooling and malformed package arguments. Source and output s
 are limited to 4 MiB, with at most 512 targets. It reconstructs the trusted driver's
 `Language` objects, preserving every field, compiler command and shared value.
 
+Schema 2 carries each target's summation algorithm. Use an updated trusted
+driver for these catalogs. Older drivers reject the extra field. The current
+driver can also read schema 1 and recover the historical algorithm labels.
+
 The manifest contains a schema version, source revision, catalog SHA-256, resolved
 tooling and all normalized language definitions. It is **not an authorization token**
 or proof that an arbitrary checkout matches its declared revision. The dispatcher
@@ -67,7 +71,7 @@ uv run --locked --project pipeline --extra dev pytest pipeline -q
 uv run --locked --project pipeline python pipeline/check_catalog_resolver.py
 ```
 
-The unit suite checks lossless parity for all 75 targets, image fingerprints and
+The unit suite checks lossless parity for all targets, image fingerprints and
 math/SIMD labels, plus invalid identities, schemas, paths and pins. It does not need
 Docker. The optional real-Dagger check verifies the full catalog and uses an authored
 fixture with a file side effect, client-environment probe and non-JSON stdout. It

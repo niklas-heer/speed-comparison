@@ -36,22 +36,20 @@ def methodology(target: str, lang: Language) -> dict:
     return {
         "MathMode": "relaxed" if relaxed else "compiler-default",
         "ExplicitSIMD": target in EXPLICIT_SIMD,
-        "Algorithm": (
-            "paired-terms"
-            if target in {"goose", "odin-simd", "swift", "strict"}
-            else "bounded-vector-sum"
-            if target in {"cpython-numpy", "octave-vectorised", "r"}
-            else "leibniz-series"
-        ),
+        "Algorithm": lang.algorithm,
     }
 
 
-def enrich_result(result: dict, target: str, lang: Language, rounds: int) -> None:
+def validate_pi(result: dict, target: str, rounds: int) -> None:
     value = float(result["CalculatedPi"])
     # A convergence sanity check, not an assertion of bitwise equality. Historical
     # implementations differ by a boundary term and optimized summation order.
     if not math.isfinite(value) or abs(value - math.pi) > 4 / (2 * rounds - 1) + 1e-8:
         raise ValueError(f"{target}: invalid Leibniz result {value} for {rounds} rounds")
+
+
+def enrich_result(result: dict, target: str, lang: Language, rounds: int) -> None:
+    validate_pi(result, target, rounds)
     result.update(methodology(target, lang))
     result.update(
         Rounds=rounds,

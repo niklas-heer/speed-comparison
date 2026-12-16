@@ -84,6 +84,7 @@ class Language:
                     or that need a specific nixpkgs channel for binary cache hits.
                     Format: ("github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#swift",)
         nix_setup: Optional shell commands to run after packages are installed
+        algorithm: Summation method recorded with benchmark results
     """
 
     name: str
@@ -105,9 +106,13 @@ class Language:
     # Security - specify insecure dependency names that need to be allowed
     # e.g., haxe depends on mbedtls which is marked insecure
     allow_insecure: tuple[str, ...] = ()
+    algorithm: str = "leibniz-series"
 
     def __post_init__(self) -> None:
         """Validate configuration on creation."""
+        if self.algorithm not in ("leibniz-series", "paired-terms", "bounded-vector-sum"):
+            raise ValueError(f"Unknown summation algorithm: {self.algorithm}")
+
         # Validate file name
         filename = self.file.split("/")[-1].lower()
         valid = filename.startswith("leibniz") or "/" in self.file
@@ -328,6 +333,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "goose": Language(
         name="Goose",
+        algorithm="paired-terms",
         nixpkgs=("clang@21.1.8", "curl@8.11.1"),
         file="leibniz.goose",
         nix_setup=(
@@ -360,6 +366,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "odin-simd": Language(
         name="Odin (SIMD)",
+        algorithm="paired-terms",
         nixpkgs=("odin@2026-09",),
         file="leibniz-simd.odin",
         compile="odin build leibniz-simd.odin -file -o:speed -microarch:native -out:leibniz",
@@ -469,6 +476,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "strict": Language(
         name="Strict",
+        algorithm="paired-terms",
         nix_flakes=(
             "github:strict-lang/Strict/211c06ced26c31146c3d0acb22920fa5e15639c5#strict",
         ),
@@ -494,6 +502,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "swift": Language(
         name="Swift",
+        algorithm="paired-terms",
         nix_flakes=SWIFT_PACKAGES,
         nix_setup=SWIFT_SETUP,
         file="leibniz.swift",
@@ -662,6 +671,16 @@ LANGUAGES: dict[str, Language] = {
         base="python",
         category="interpreted",
     ),
+    "cpython-paired-terms": Language(
+        name="Python (CPython paired terms)",
+        algorithm="paired-terms",
+        nixpkgs=("python3@3.12.8",),
+        file="leibniz_paired.py",
+        run="python leibniz_paired.py",
+        version_cmd="python --version",
+        base="python",
+        category="interpreted",
+    ),
     "pypy": Language(
         name="Python (PyPy)",
         nixpkgs=("pypy3@7.3.20",),
@@ -673,6 +692,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "cpython-numpy": Language(
         name="Python (NumPy)",
+        algorithm="bounded-vector-sum",
         nixpkgs=("python3@3.12.8", "python312Packages.numpy@2.2.2"),
         file="leibniz_np.py",
         run="python3 leibniz_np.py",
@@ -772,6 +792,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "octave-vectorised": Language(
         name="Octave (Vectorised)",
+        algorithm="bounded-vector-sum",
         nixpkgs=("octave@11.3.0",),
         file="leibniz_octave_vectorised.m",
         run="octave leibniz_octave_vectorised.m",
@@ -800,6 +821,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "r": Language(
         name="R",
+        algorithm="bounded-vector-sum",
         nixpkgs=("R@4.6.1",),
         file="leibniz.r",
         run="Rscript leibniz.r",

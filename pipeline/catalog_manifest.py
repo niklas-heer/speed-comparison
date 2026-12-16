@@ -14,7 +14,7 @@ from languages import Language
 
 MAX_MANIFEST_BYTES = 4 * 1024 * 1024
 MAX_TARGETS = 512
-STRING_FIELDS = {"name", "file", "run", "category", "version_regex"}
+STRING_FIELDS = {"name", "file", "run", "category", "version_regex", "algorithm"}
 OPTIONAL_FIELDS = {"compile", "version_cmd", "base", "nix_setup"}
 LIST_FIELDS = {"extra_files", "nixpkgs", "nix_flakes", "allow_insecure"}
 TARGET_PATTERN = r"[a-z0-9][a-z0-9-]*"
@@ -93,7 +93,8 @@ def load_manifest(payload: str, *, source_revision: str, catalog_sha256: str) ->
         {"schema_version", "source_revision", "catalog_sha256", "tooling", "languages"},
         "manifest",
     )
-    if type(document["schema_version"]) is not int or document["schema_version"] != 1:
+    version = document["schema_version"]
+    if type(version) is not int or version not in (1, 2):
         raise ValueError("Unsupported catalog schema version")
     if (
         document["source_revision"] != source_revision
@@ -114,11 +115,20 @@ def load_manifest(payload: str, *, source_revision: str, catalog_sha256: str) ->
     expected_fields = STRING_FIELDS | OPTIONAL_FIELDS | LIST_FIELDS
     if expected_fields != {field.name for field in fields(Language)}:
         raise ValueError("Language schema changed; update the manifest schema explicitly")
+    if version == 1:
+        expected_fields = expected_fields - {"algorithm"}
     languages = {}
     for target, value in entries.items():
         if not re.fullmatch(TARGET_PATTERN, target):
             raise ValueError("Invalid target identifier")
         config = dict(_keys(value, expected_fields, target))
+        if version == 1:
+            # Historical catalogs predate per-target algorithm declarations.
+            config["algorithm"] = "leibniz-series"
+            if target in {"cpython-paired-terms", "goose", "odin-simd", "swift", "strict"}:
+                config["algorithm"] = "paired-terms"
+            elif target in {"cpython-numpy", "octave-vectorised", "r"}:
+                config["algorithm"] = "bounded-vector-sum"
         for key in STRING_FIELDS | OPTIONAL_FIELDS:
             _string(config[key], f"{target}.{key}", optional=key in OPTIONAL_FIELDS)
         for key in ("name", "base", "category"):

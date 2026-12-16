@@ -26,7 +26,7 @@ DIGEST = hashlib.sha256(Path(__file__).with_name("languages.py").read_bytes()).h
 @pytest.fixture
 def document():
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "source_revision": REVISION,
         "catalog_sha256": DIGEST,
         "tooling": {
@@ -50,6 +50,30 @@ def test_all_targets_preserve_configuration_fingerprints_and_methodology(documen
     for target, lang in resolved.languages.items():
         assert language_image_fingerprint(lang) == language_image_fingerprint(LANGUAGES[target])
         assert methodology(target, lang) == methodology(target, LANGUAGES[target])
+
+
+def test_algorithm_follows_the_measured_catalog_not_the_local_target_name(document):
+    document["languages"]["go"]["algorithm"] = "paired-terms"
+    lang = load(document).languages["go"]
+    assert methodology("go", lang)["Algorithm"] == "paired-terms"
+
+
+def test_invalid_or_missing_algorithm_is_rejected(document):
+    document["languages"]["go"]["algorithm"] = "unknown"
+    with pytest.raises(ValueError, match="algorithm"):
+        load(document)
+    del document["languages"]["go"]["algorithm"]
+    with pytest.raises(ValueError, match="expected exactly"):
+        load(document)
+
+
+def test_historical_catalog_preserves_algorithm_labels(document):
+    document["schema_version"] = 1
+    legacy = {key: LANGUAGES[key] for key in ("python", "swift", "cpython-numpy")}
+    document["languages"] = {name: asdict(lang) for name, lang in legacy.items()}
+    for config in document["languages"].values():
+        del config["algorithm"]
+    assert load(document).languages == legacy
 
 
 def test_exporter_round_trip_for_trusted_source(tmp_path):
@@ -80,7 +104,7 @@ def test_identity_mismatch_is_rejected(document, key, value):
         load(document)
 
 
-@pytest.mark.parametrize("value", [True, 2, "1"])
+@pytest.mark.parametrize("value", [True, 3, "1"])
 def test_schema_version_is_strict(document, value):
     document["schema_version"] = value
     with pytest.raises(ValueError, match="schema version"):
@@ -89,7 +113,7 @@ def test_schema_version_is_strict(document, value):
 
 def test_duplicate_keys_are_rejected(document):
     payload = json.dumps(document).replace(
-        '"schema_version": 1', '"schema_version": 1, "schema_version": 1'
+        '"schema_version": 2', '"schema_version": 2, "schema_version": 2'
     )
     with pytest.raises(ValueError, match="Duplicate"):
         load_manifest(payload, source_revision=REVISION, catalog_sha256=DIGEST)

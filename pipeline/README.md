@@ -66,6 +66,11 @@ a native smoke test. Validate small odd/even round counts and SIMD tail handling
 Variants need distinct display names. Keep package versions explicit; flake inputs
 must reference immutable commits. Capture actual compiler versions in the output.
 
+`cpython-paired-terms` uses the same CPython version and term count as `python`.
+It combines each pair as `-1/d + 1/(d+2) = -2/(d*(d+2))` and sums the smallest
+contributions first to reduce rounding error. The original loop remains the
+baseline for CPython, PyPy and MicroPython. See [#356](https://github.com/niklas-heer/speed-comparison/issues/356).
+
 `goose` and `odin-simd` evaluate adjacent negative and positive terms as one
 fraction. They sum the smallest pairs in blocks of 512 in `f32`, widening each
 block sum to `f64`. The largest pairs and any odd tail use `f64`. Goose uses

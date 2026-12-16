@@ -29,7 +29,7 @@ SMOKE_LIMIT = 30
 SMOKE_CANARIES = ('c', 'go', 'python', 'rust')
 
 
-def catalog(source: str) -> tuple[dict, str, dict]:
+def _catalog_parts(source: str) -> tuple[dict[str, ast.expr], list, dict]:
     tree = ast.parse(source)
     entries = None
     constants = {}
@@ -50,11 +50,25 @@ def catalog(source: str) -> tuple[dict, str, dict]:
             framework.append(node)
     if entries is None:
         raise ValueError('Missing LANGUAGES dictionary')
-    definitions = {}
+    declarations = {}
     for key, value in zip(entries.keys, entries.values):
         target = ast.literal_eval(key)
-        if not isinstance(target, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]*', target) or target in definitions:
+        if not isinstance(target, str) or not re.fullmatch(r'[a-z0-9][a-z0-9-]*', target) or target in declarations:
             raise ValueError(f'Invalid or duplicate target: {target}')
+        declarations[target] = value
+    return declarations, framework, constants
+
+
+def declared_targets(source: str) -> set[str]:
+    """Read the publication roster without evaluating any target definitions."""
+    declarations, _, _ = _catalog_parts(source)
+    return set(declarations)
+
+
+def catalog(source: str) -> tuple[dict, str, dict]:
+    declarations, framework, constants = _catalog_parts(source)
+    definitions = {}
+    for target, value in declarations.items():
         if not isinstance(value, ast.Call) or not isinstance(value.func, ast.Name) or value.func.id != 'Language':
             raise ValueError(f'{target}: expected Language declaration')
         dependencies = {}
