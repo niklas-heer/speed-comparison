@@ -116,13 +116,19 @@ def test_retry_cannot_replace_a_newer_publication(repo):
 
 
 @pytest.mark.parametrize("catalog_dir", ["pipeline", "dagger-poc"])
-def test_delayed_checkpoint_uses_exact_measured_targets(repo, catalog_dir):
+def test_delayed_checkpoint_uses_exact_measured_targets(repo, catalog_dir, monkeypatch):
+    import validate_publish
+
     root, _, commit, _ = repo
     catalog = root / "pipeline/languages.py"
     if catalog_dir != "pipeline":
         catalog.parent.rename(root / catalog_dir)
         catalog = root / catalog_dir / "languages.py"
-    catalog.write_text(catalog.read_text() + "raise RuntimeError('must not execute')\n")
+    catalog.write_text(
+        "GO_FILE = 'go.go'\n"
+        "LANGUAGES = {'go': Language(file=GO_FILE), 'rust': Language(file='rust.rs')}\n"
+        "raise RuntimeError('must not execute')\n"
+    )
     source = commit()
     run_id = "2026-12-16T120000"
     raw = root / "docs/history" / run_id / "raw"
@@ -137,6 +143,11 @@ def test_delayed_checkpoint_uses_exact_measured_targets(repo, catalog_dir):
     }
     for target in ("go", "rust"):
         (raw / f"{target}.json").write_text(json.dumps(dict(result, Target=target)))
+    if catalog_dir == "pipeline":
+        with monkeypatch.context() as publisher:
+            publisher.setattr(validate_publish, "ROOT", root)
+            publisher.setattr(validate_publish, "LANGUAGES", {"go": None, "rust": None})
+            validate_publish.validate(raw)
     publication = commit()
     catalog.write_text("LANGUAGES = {'go': Language(file='go.go')}\n")
     commit()

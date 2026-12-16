@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 import sys
 
-from affected_targets import CATALOG, catalog
+from affected_targets import CATALOG, declared_targets
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
@@ -19,9 +19,8 @@ def validate(results: Path, *, expected_targets: set[str] | None = None) -> None
     if expected_targets is None:
         # Weekly checkpoints must recover this exact roster without importing
         # Python from the measured revision.
-        declared, _, _ = catalog((ROOT / CATALOG).read_text())
         expected_targets = set(LANGUAGES)
-        if expected_targets != declared.keys():
+        if expected_targets != declared_targets((ROOT / CATALOG).read_text()):
             raise ValueError("Declare all publication targets in the LANGUAGES literal")
     seen = set()
     hardware = set()

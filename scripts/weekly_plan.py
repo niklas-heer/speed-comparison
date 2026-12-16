@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 import re
 
-from affected_targets import CATALOG, LEGACY_CATALOG, affected, catalog, git
+from affected_targets import CATALOG, LEGACY_CATALOG, affected, declared_targets, git
 
 
 def environment_digest(environment: dict) -> str:
@@ -126,8 +126,7 @@ def published_checkpoint(publication_ref: str, run_id: str, environment: dict) -
         source_catalog = git("show", f"{source}:{CATALOG}", required=False)
         if source_catalog is None:
             source_catalog = git("show", f"{source}:{LEGACY_CATALOG}")
-        targets, _, _ = catalog(source_catalog)
-        validate(directory, expected_targets=set(targets))
+        validate(directory, expected_targets=declared_targets(source_catalog))
         for file in directory.glob("*.json"):
             raw = json.loads(file.read_text())
             if (
