@@ -180,6 +180,21 @@ the checkpoint. An exact retry leaves the checkpoint unchanged. To advance it,
 fetch the previous publication and its history through the new commit. The new
 commit must descend from the previous publication and introduce a new run.
 
+After an authorized rewrite of `master`, an operator can adopt an already
+published run without measuring again. Hold the runner mutex throughout.
+
+1. Fetch the full history of `origin/master`. Confirm that the rewrite removed
+   the previous publication from its ancestry. For missing local history or
+   an ordinary retry, fetch the missing commits and use the normal path above.
+2. Verify that the replacement publication is on `origin/master` and that its
+   run ID is the first entry in `docs/history/manifest.json` on that branch.
+3. Use the same acknowledgment command with the replacement publication SHA,
+   run ID and original runner environment. Point `--checkpoint` at a **new**
+   file beside `STATE.json`. Check the returned source and publication SHAs.
+4. If validation succeeds and the branch still points to the verified tip,
+   back up `STATE.json` and atomically rename the new file over it. Otherwise
+   keep the original checkpoint and investigate.
+
 The historical baseline lacks that identity and intentionally cannot seed a new
 runner checkpoint. The Argo adapter must supply and verify this identity and hold
 a global runner mutex; this CLI alone does not enable the suspended schedule.
