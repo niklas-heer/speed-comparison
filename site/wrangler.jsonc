@@ -1,0 +1,12 @@
+{
+  "name": "speed-comparison",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "main": "worker.mjs",
+  "routes": [{ "pattern": "speed-comparison.nheer.io", "custom_domain": true }],
+  "ratelimits": [
+    { "name": "EVENT_LIMIT", "namespace_id": "16122042", "simple": { "limit": 120, "period": 60 } }
+  ],
+  "assets": { "directory": "dist", "run_worker_first": ["/_events/*"], "not_found_handling": "404-page" }
+}

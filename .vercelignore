@@ -12,6 +12,7 @@
 site/node_modules
 site/dist
 site/.astro
+site/.wrangler
 site/test-results
 site/playwright-report
 site/public/history

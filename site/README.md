@@ -14,10 +14,69 @@ npm run dev
 If another project is using port 4321, run browser checks with
 `PLAYWRIGHT_PORT=4341 npm run test:browser`.
 
-Vercel uses the repository-root `vercel.json` (project root must remain the repo
-root, not `site/`). It needs no PostgreSQL credential. The public site is
-https://speed-comparison.vercel.app. Original `/history/...` download paths are
-preserved. Published Git snapshots remain the portable source of truth.
+Vercel uses `vercel.json` at the repository root. Keep that directory as its project root. It needs no PostgreSQL credential and stays active as a static
+fallback at https://speed-comparison.vercel.app. The primary site runs at
+https://speed-comparison.nheer.io/ on a Cloudflare Worker named `speed-comparison`.
+Every `/history/...`, `/report-images/...`, `/report-evidence/...`, `/runs/...`,
+`/results/...`, and `/journal/...` URL stays intact on both hosts. Published Git
+snapshots remain the portable source of truth.
+
+## Daily totals
+
+The site can report seven fixed actions, each at most once per visible page load:
+
+| Action | Counted when |
+| --- | --- |
+| `view` | a page is visible |
+| `compare` | a reader filters or sorts the results table, or switches protocol/terms in the journal measurement lab |
+| `source` | a reader scrolls to `#source`, jumps to `#source`, expands a source file, or clicks Copy code |
+| `download` | a reader clicks a chart image, raw JSON, CSV, or workflow evidence download link |
+| `methodology` | `/methodology/` is visible |
+| `github` | a reader clicks a link to the GitHub repository |
+| `video` | a reader opens the 59-second film from the footer |
+
+Each event sends an empty `POST` to `/_events/<action>` with `X-Site-Event: 1`, no
+credentials, and `no-referrer`. Search queries, page URLs, cookies, and visitor IDs
+are never sent. The browser sends nothing for local previews, the Vercel fallback
+host, hidden pages, automated browsers, Do Not Track, or Global Privacy Control.
+
+Only `/_events/*` runs `site/worker.mjs`. Static pages, charts, and downloads are
+served directly as Cloudflare Workers Static Assets (`not_found_handling: "404-page"`).
+The Worker re-checks origin, headers, empty body, and the `EVENT_LIMIT` rate limit
+(namespace `16122042`), then calls `COUNTERS.record(action)` on the private
+`SpeedComparisonMetrics` entrypoint. Every page and control works normally when
+counting is unavailable.
+
+## Cloudflare Workers deployment
+
+The browser tests check file sizes and the total asset count in `site/dist`.
+The build includes the original snapshots, charts and workflow evidence.
+
+1. Deploy the private counter Worker with its `SpeedComparisonMetrics` entrypoint first.
+2. Run local checks from `site/`:
+   ```sh
+   npm ci
+   npm test
+   npm run build
+   npm run test:browser
+   ```
+3. Sign in to Cloudflare with Wrangler, set `COUNTER_SERVICE` to the private counter
+   Worker name, and generate `site/.wrangler/production.json` (mode `0600`, ignored
+   by Git and Vercel):
+   ```sh
+   COUNTER_SERVICE="your-counter-worker" node config.mjs
+   ```
+4. Verify the bundle with a dry run, then deploy with Wrangler 4.171.0:
+   ```sh
+   npx --yes wrangler@4.171.0 deploy --config .wrangler/production.json --dry-run
+   npx --yes wrangler@4.171.0 deploy --config .wrangler/production.json
+   ```
+5. Open a historical run, filter the table and download a raw result. Compare
+   the download with the matching file in `docs/history/`. Keep the Vercel site
+   serving old links. GitHub Pages points to the new site through `docs/index.html`.
+
+To undo a Cloudflare deployment, pick the previous working version under
+**Deployments** of the `speed-comparison` Worker in Cloudflare and roll back.
 
 ## Editing the journal
 

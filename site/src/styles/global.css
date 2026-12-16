@@ -477,6 +477,8 @@ select {
   gap: 20px;
 }
 .table-scroll {
+  /* Keep the visually hidden Inspect heading inside the scrolling table. */
+  position: relative;
   overflow-x: auto;
 }
 .results-table {
@@ -653,6 +655,13 @@ footer {
 }
 .footer-bottom a:hover {
   text-decoration: underline;
+}
+.footer-counts {
+  margin: 14px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: #becbbf;
+  max-width: 780px;
 }
 .page-heading {
   padding: 64px 0 45px;

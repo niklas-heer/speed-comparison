@@ -31,7 +31,7 @@ const { run, data } = Astro.props;
         metadata has not been filled from today’s defaults.
       </p>{
         data.revision && (
-          <a href={`${repo}/tree/${data.revision}`} class="text-link">
+          <a href={`${repo}/tree/${data.revision}`} class="text-link" data-count="github">
             Measured source ↗
           </a>
         )
@@ -43,10 +43,10 @@ const { run, data } = Astro.props;
           "Source revision": data.revision,
           ...data.metadata,
         }}
-      /><div class="downloads"><a href={data.chart} download>Download results image ↓</a>
+      /><div class="downloads"><a href={data.chart} download data-count="download">Download results image ↓</a>
         {
           data.files.map((file) => (
-            <a href={`/history/${run.id}/${file}`} download>
+            <a href={`/history/${run.id}/${file}`} download data-count="download">
               {file} ↓
             </a>
           ))

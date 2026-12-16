@@ -69,6 +69,18 @@ test("filter, sort, inspect provenance and download original evidence", async ({
   expect((await response.json()).Version).toBe("1.25.5");
   expect(errors).toEqual([]);
 });
+test("only the results table scrolls horizontally on narrow screens", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [320, 390, 430]) {
+    await page.setViewportSize({ width, height: 840 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+    const table = page.locator(".table-scroll");
+    await table.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
+    expect(await table.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  }
+});
+
 test("archive, journal and narrow layouts remain usable", async ({
   page,
 }, testInfo) => {

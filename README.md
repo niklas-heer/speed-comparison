@@ -10,9 +10,9 @@ then records the source, toolchain, commands and individual measurements needed 
 investigate the result. A target can be a language, a compiler choice, or an optimized
 variant—not just a language name.
 
-[Explore the results](https://speed-comparison.vercel.app/) ·
-[Read the methodology](https://speed-comparison.vercel.app/methodology/) ·
-[Follow the interactive pipeline](https://speed-comparison.vercel.app/journal/how-code-becomes-a-benchmark/)
+[Explore the results](https://speed-comparison.nheer.io/) ·
+[Read the methodology](https://speed-comparison.nheer.io/methodology/) ·
+[Follow the interactive pipeline](https://speed-comparison.nheer.io/journal/how-code-becomes-a-benchmark/)
 
 **[Watch the 59-second film](https://youtu.be/MXUVgy7btSo)** on YouTube: one loop, 75 implementations, and what you can open behind each number.
 
@@ -53,7 +53,7 @@ is preserved outside the ranked comparison.
 Read differences within a compatible hardware, workload and protocol group. Check
 source and build settings before attributing a gap to the language. Three samples
 and their observed range cannot establish a statistically reliable winner for every
-small difference. See [how to inspect a result](https://speed-comparison.vercel.app/journal/a-more-inspectable-benchmark/)
+small difference. See [how to inspect a result](https://speed-comparison.nheer.io/journal/a-more-inspectable-benchmark/)
 for a walkthrough using actual Go measurements.
 
 ## Latest results
@@ -61,9 +61,9 @@ for a walkthrough using actual Go measurements.
 <!-- latest-run:start -->
 **Latest full run: 5h 18m 46s · 75 implementations · 1 billion terms per execution.**
 
-[Inspect the run](https://speed-comparison.vercel.app/runs/2026-09-05T193245/) ·
-[Download the full-resolution image](https://speed-comparison.vercel.app/report-images/latest.png) ·
-[Why a billion terms and repeated measurements?](https://speed-comparison.vercel.app/journal/why-a-billion-terms/)
+[Inspect the run](https://speed-comparison.nheer.io/runs/2026-09-05T193245/) ·
+[Download the full-resolution image](https://speed-comparison.nheer.io/report-images/latest.png) ·
+[Why a billion terms and repeated measurements?](https://speed-comparison.nheer.io/journal/why-a-billion-terms/)
 
 This historical Argo clock includes checkout, setup, measurement, analysis and the failed
 publication attempt; it excludes the later publication-only retry. Its six-execution
@@ -74,7 +74,7 @@ shows **median** times and observed sample ranges, with SIMD and relaxed math la
 <details>
 <summary>View the full comparison chart</summary>
 
-[![Implementation medians and observed sample ranges, with compiler versions and optimization labels](https://speed-comparison.vercel.app/report-images/latest.png)](https://speed-comparison.vercel.app/report-images/latest.png)
+[![Implementation medians and observed sample ranges, with compiler versions and optimization labels](https://speed-comparison.nheer.io/report-images/latest.png)](https://speed-comparison.nheer.io/report-images/latest.png)
 
 </details>
 
@@ -169,7 +169,7 @@ npm run dev
 
 Astro builds from the committed snapshots. You need neither a benchmark run nor a
 database connection to work on the site. See the [site guide](site/README.md) for
-browser checks, journal authoring and archive operations.
+browser checks, Cloudflare Workers deployment, journal authoring and archive operations.
 
 ## How it works
 
@@ -182,7 +182,7 @@ flowchart TD
     Evidence --> Report["Validate, analyze and publish"]
     Report --> Git["Published Git snapshots"]
     Git --> Astro["Astro static build"]
-    Astro --> Browser["Vercel: pages + downloads"]
+    Astro --> Browser["Cloudflare Workers: pages + downloads"]
     Git --> Archive["Separate private Postgres archive"]
 ```
 
@@ -215,7 +215,7 @@ process startup, input/output and any JIT work within an execution remain inside
 Warmups are separate processes, not a persistent warmed-up runtime.
 
 The report shows the median and observed minimum/maximum where available. Its
-range is not a confidence interval. The [measurement story](https://speed-comparison.vercel.app/journal/why-a-billion-terms/)
+range is not a confidence interval. The [measurement story](https://speed-comparison.nheer.io/journal/why-a-billion-terms/)
 explains the workload, repetition count and calibration work.
 
 ### Keep the source and recipe together
@@ -266,14 +266,14 @@ asking about optimization and fairness.
 | Period | What changed |
 | --- | --- |
 | **February 2018** | The repository began with its [initial commit](https://github.com/niklas-heer/speed-comparison/commit/54f3cfd38d54f2a049f368fd36d53792b4fa5640), establishing the project and its MIT license. |
-| **2022 onward** | Published charts and downloadable snapshots established a history that can still be explored in the [archive](https://speed-comparison.vercel.app/runs/), including [October 2022](https://speed-comparison.vercel.app/runs/2022-10-15T164557/). |
+| **2022 onward** | Published charts and downloadable snapshots established a history that can still be explored in the [archive](https://speed-comparison.nheer.io/runs/), including [October 2022](https://speed-comparison.nheer.io/runs/2022-10-15T164557/). |
 | **2025** | The Earthly/GitHub Actions pipeline grew automated builds and version checks. Results gained more hardware and environment context; the [Earthfile](https://github.com/niklas-heer/speed-comparison/blob/c2262c17c801abf16fc70b5124c93f304880970a/Earthfile) is preserved in history. |
 | **February 2026** | Dagger and Buildkite work explored a portable runner and checked parity with legacy toolchains, flags and runtime behaviour. |
 | **September 2026** | Nix/Devbox declarations and native Argo jobs produced the 75-implementation migration baseline. The unified Dagger runner added reusable preparation, fresh measurements and revision-bound sources. Astro brought source inspection, package provenance and raw samples to the public report. |
 | **Next** | Validate an isolated persistent Dagger worker behind Argo, calibrate a practical reporting workload, and connect authorized contribution checks to that execution path. |
 
 These changes improve how experiments are run and explained; they do not make old
-and new hardware/protocols directly comparable. Read the [project journal](https://speed-comparison.vercel.app/journal/)
+and new hardware/protocols directly comparable. Read the [project journal](https://speed-comparison.nheer.io/journal/)
 for the stories, or the [migration tracker](docs/nix-migration.md) for implementation
 and validation details.
 

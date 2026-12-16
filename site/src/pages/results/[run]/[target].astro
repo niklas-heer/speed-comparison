@@ -89,7 +89,8 @@ const known = new Set(["DevboxLock", "Environment", "DevboxConfig", "SourceFiles
   </div>
   <nav class="anchor-nav" aria-label="Result sections">
     <a href="#samples">Measurements</a><a href="#build">Build & protocol</a><a
-      href="#source">Source code</a><a href="#packages">Packages</a
+      href="#source"
+      data-count="source">Source code</a><a href="#packages">Packages</a
     ><a href="#environment">Environment & limits</a><a href="#evidence"
       >Raw evidence</a>
   </nav>
@@ -133,7 +134,7 @@ const known = new Set(["DevboxLock", "Environment", "DevboxConfig", "SourceFiles
         differ from today’s implementation.
       </p>{
         data.revision && (
-          <a class="text-link" href={`${repo}/tree/${data.revision}/src`}>
+          <a class="text-link" href={`${repo}/tree/${data.revision}/src`} data-count="github">
             Browse measured source ↗
           </a>
         )
@@ -149,7 +150,7 @@ const known = new Set(["DevboxLock", "Environment", "DevboxConfig", "SourceFiles
       />{
         protocol.evidence_url && !raw?.WarmupRuns && (
           <p class="notice">
-            Historical protocol recovered from the <a href={protocol.evidence_url}>measured driver</a>.
+            Historical protocol recovered from the <a href={protocol.evidence_url} data-count={protocol.evidence_url.startsWith(repo) ? "github" : undefined}>measured driver</a>.
             These fields were not embedded in the original result. The raw JSON remains unchanged.
           </p>
         )
@@ -263,6 +264,7 @@ const known = new Set(["DevboxLock", "Environment", "DevboxConfig", "SourceFiles
                 class="button"
                 href={`/history/${data.id}/raw/${r.target}.json`}
                 download
+                data-count="download"
               >
                 Download raw JSON ↓
               </a>
@@ -284,7 +286,7 @@ const known = new Set(["DevboxLock", "Environment", "DevboxConfig", "SourceFiles
             </>
           </>
         ) : (
-          <a class="button" href={`/history/${data.id}/combined_results.csv`}>
+          <a class="button" href={`/history/${data.id}/combined_results.csv`} data-count="download">
             Download historical CSV ↓
           </a>
         )

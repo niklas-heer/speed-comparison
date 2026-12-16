@@ -19,7 +19,8 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: `npm run preview -- --port ${port}`,
+    // Keep the preview in the foreground so Playwright can close it.
+    command: `npm run preview -- --ignore-lock --port ${port}`,
     url: baseURL,
     reuseExistingServer: !process.env.CI,
   },

@@ -3,8 +3,17 @@ import "../styles/global.css";
 const {
   title = "Speed comparison",
   description = "An open benchmark of programming language implementations. Explore measurements, package versions and the environment behind every result.",
+  canonical: includeCanonical = true,
+  pageCount,
 } = Astro.props;
 const route = Astro.url.pathname;
+const canonicalUrl =
+  includeCanonical && Astro.site
+    ? new URL(route, Astro.site).toString()
+    : null;
+const shareImage = Astro.site
+  ? new URL("/report-images/latest.png", Astro.site).toString()
+  : null;
 ---
 
 <!doctype html>
@@ -16,11 +25,19 @@ const route = Astro.url.pathname;
     /><meta name="description" content={description} /><meta
       name="theme-color"
       content="#111a17"
-    /><title>{title} · Speed comparison</title><link
+    /><title>{title} · Speed comparison</title>{
+      canonicalUrl && <link rel="canonical" href={canonicalUrl} />
+    }<meta property="og:type" content="website" />{
+      canonicalUrl && <meta property="og:url" content={canonicalUrl} />
+    }<meta property="og:title" content={`${title} · Speed comparison`} /><meta
+      property="og:description"
+      content={description}
+    />{shareImage && <meta property="og:image" content={shareImage} />}<link
       rel="icon"
       href="/favicon.svg"
       type="image/svg+xml"
     />
+    <script src="/telemetry.js" defer></script>
     <script is:inline>
       // Apply the saved preference before paint, independent of the OS theme.
       try {
@@ -69,7 +86,8 @@ const route = Astro.url.pathname;
         <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20.6 14A8.5 8.5 0 0 1 10 3.4 8.5 8.5 0 1 0 20.6 14Z"/></svg>
       </button><a
         class="github-link"
-        href="https://github.com/niklas-heer/speed-comparison">View source ↗</a></div>
+        href="https://github.com/niklas-heer/speed-comparison"
+        data-count="github">View source ↗</a></div>
     </header>
     <script is:inline>
       const themeToggle = document.querySelector(".theme-toggle");
@@ -89,7 +107,7 @@ const route = Astro.url.pathname;
         updateThemeControl();
       });
     </script>
-    <main id="main"><slot /></main><footer>
+    <main id="main" data-page-count={pageCount}><slot /></main><footer>
       <div class="footer-title">Measurements worth questioning.</div><div
         class="footer-bottom"
       >
@@ -98,8 +116,14 @@ const route = Astro.url.pathname;
         ><span
           ><a href="/methodology/">How to read the results</a> · <a
             href="https://github.com/niklas-heer/speed-comparison/blob/master/LICENSE"
+            data-count="github"
             >MIT licensed</a
-          ></span>
-      </div>
+          > · <a href="https://youtu.be/MXUVgy7btSo" data-count="video">Watch the 59-second film</a> · <a href="https://nheer.io/?v=1">More projects</a></span>
+      </div><p class="footer-counts">
+        This site keeps daily totals of page loads, comparisons, source views,
+        methodology visits and clicks on downloads, GitHub and the video.
+        Counts exclude search text, cookies and visitor IDs. Do Not Track
+        and Global Privacy Control turn counting off.
+      </p>
     </footer></body>
 </html>

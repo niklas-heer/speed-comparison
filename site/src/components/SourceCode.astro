@@ -22,14 +22,14 @@ const files = [...result.sources].sort((a,b) => a.name === result.sourcePrimary 
     <h2>Read what ran.</h2>
     <p>The implementation and supporting files at the measured revision. Highlighting is added for readability; the source text is unchanged.</p>
     <p class="notice">{result.sourceProvenance ?? 'No source snapshot was recorded for this historical run.'}</p>
-    {revision && <a class="text-link" href={`${repo}/tree/${revision}/src`}>Browse this revision ↗</a>}
+    {revision && <a class="text-link" href={`${repo}/tree/${revision}/src`} data-count="github">Browse this revision ↗</a>}
   </div>
   <div class="source-files">
     {files.map((file, index) => (
       <details class="source-file" open={index === 0}>
         <summary><span>{file.name}</span><span>{file.content.split('\n').length} lines</span></summary>
         <div class="source-toolbar">
-          {revision && <a href={`${repo}/blob/${revision}/${file.name}`}>View on GitHub ↗</a>}
+          {revision && <a href={`${repo}/blob/${revision}/${file.name}`} data-count="github">View on GitHub ↗</a>}
           <button type="button" class="copy-source">Copy code</button>
         </div>
         <!-- Astro removes one final newline; append one so the recorded text survives. -->

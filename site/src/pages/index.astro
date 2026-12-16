@@ -115,9 +115,9 @@ const examples = ["rust-simd", "c", "go", "java", "python"]
     <div><p class="eyebrow">The chart, to keep</p><h2>A picture of<br />the whole run.</h2>
       <p>All {current.results.length} implementations, package versions and measured spread. Median times match the table above. The logarithmic axis makes the full range readable.</p>
       <p>Explicit SIMD and relaxed math are marked. This is a comparison of these implementations under recorded conditions.</p>
-      <a class="button" href={current.chart} download>Download the results image ↓</a>
+      <a class="button" href={current.chart} download data-count="download">Download the results image ↓</a>
     </div>
-    <a class="share-chart-preview" href={current.chart}><img src={current.chart} width="2250" height={Math.max(7, current.results.length * 0.30 + 3.3) * 150} alt="All implementation medians with fastest-to-slowest sample ranges, compiler versions and run duration" loading="lazy" /></a>
+    <a class="share-chart-preview" href={current.chart} data-count="download"><img src={current.chart} width="2250" height={Math.max(7, current.results.length * 0.30 + 3.3) * 150} alt="All implementation medians with fastest-to-slowest sample ranges, compiler versions and run duration" loading="lazy" /></a>
   </section>
   <section class="journal-preview">
     <div>

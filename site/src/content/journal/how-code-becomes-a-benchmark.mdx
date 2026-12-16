@@ -35,7 +35,7 @@ The names are easier to remember when attached to concrete responsibilities:
 - **Dagger runs the build and experiment.** Its Python pipeline prepares environments, compiles programs, runs measurements and collects results. The same entry point can be used locally and in automation.
 - **Hyperfine holds the stopwatch.** It launches the benchmark command repeatedly and records individual durations. The current protocol uses one warmup and three measured executions.
 - **Argo schedules cluster work.** It handles workflow steps and artifacts. The published September baseline used native Devbox jobs here; connecting Argo to an isolated persistent Dagger engine remains a deployment step.
-- **Astro builds the report.** It reads recorded snapshots and produces the pages and downloads served by Vercel. Reading a result does not run a compiler or query the private archive database.
+- **Astro builds the report.** It reads recorded snapshots and produces the static pages and downloads served by Cloudflare Workers. Reading a result does not run a compiler or query the private archive database.
 
 The benefit is practical. A typography change belongs to the website build. A compiler update belongs to the experiment. A failed upload belongs to publication recovery. Those events should not all trigger the same expensive work.
 
@@ -93,7 +93,7 @@ Publication checks the bundle, derives the summary and commits a validated snaps
 
 ## The website lives downstream of the experiment
 
-Astro reads committed snapshots during its build. That produces static result pages, source views, charts and JSON/CSV downloads. Vercel serves those assets to your browser. The private Postgres archive is a separate index of historical data, not a live dependency of the public page.
+Astro reads committed snapshots during its build. That produces static result pages, source views, charts and JSON/CSV downloads. Cloudflare serves those assets to your browser. The private Postgres archive is a separate index of historical data, not a live dependency of the public page.
 
 This separation proved useful in the September baseline: the original workflow completed measurement but failed during publication. The results could be recovered and published later without repeating the calculation. The [run page](/runs/2026-09-05T193245/) retains the original workflow clock and its scope.
 

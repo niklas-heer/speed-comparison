@@ -8,6 +8,6 @@ const execution = data.execution;
   <div><p>{execution.elapsed_scope ?? 'No whole-run clock was retained for this historical snapshot. Individual target timings cannot reconstruct it.'}</p>
     {execution.started_at && <p class="mono">{execution.started_at} → {execution.finished_at}</p>}
     {execution.status && <p>{execution.status}</p>}
-    {execution.evidence && <a class="text-link" href={`/report-evidence/${data.id}/${execution.evidence}`}>Recorded workflow timestamps ↓</a>}
+    {execution.evidence && <a class="text-link" href={`/report-evidence/${data.id}/${execution.evidence}`} data-count="download">Recorded workflow timestamps ↓</a>}
   </div>
 </div>

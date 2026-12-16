@@ -396,7 +396,7 @@ def plot_results(
         fig.text(
             0.97,
             0.09 / height,
-            "speed-comparison.vercel.app",
+            "speed-comparison.nheer.io",
             ha="right",
             fontsize=9,
             color=ink,
