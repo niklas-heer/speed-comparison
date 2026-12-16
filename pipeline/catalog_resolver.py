@@ -103,7 +103,7 @@ async def resolve_catalog(
 
 def encode_manifest(manifest: CatalogManifest) -> str:
     """Write the validated model in canonical JSON form, retaining all language fields."""
-    return json.dumps({"schema_version": 1, **asdict(manifest)}, sort_keys=True, indent=2) + "\n"
+    return json.dumps({"schema_version": 2, **asdict(manifest)}, sort_keys=True, indent=2) + "\n"
 
 
 async def main() -> None:

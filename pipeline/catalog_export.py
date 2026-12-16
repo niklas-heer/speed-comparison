@@ -28,7 +28,7 @@ def main() -> None:
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
     result = {
-        "schema_version": 1,
+        "schema_version": 2 if hasattr(module.Language, "algorithm") else 1,
         "source_revision": args.revision,
         "catalog_sha256": digest,
         "tooling": {
