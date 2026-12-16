@@ -7,14 +7,22 @@ import math
 from pathlib import Path
 import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "pipeline"))
+from affected_targets import CATALOG, catalog
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "pipeline"))
 from languages import LANGUAGES
 from result_metadata import validate_pi
 
 
 def validate(results: Path, *, expected_targets: set[str] | None = None) -> None:
     if expected_targets is None:
+        # Weekly checkpoints must recover this exact roster without importing
+        # Python from the measured revision.
+        declared, _, _ = catalog((ROOT / CATALOG).read_text())
         expected_targets = set(LANGUAGES)
+        if expected_targets != declared.keys():
+            raise ValueError("Declare all publication targets in the LANGUAGES literal")
     seen = set()
     hardware = set()
     for path in results.glob("*.json"):

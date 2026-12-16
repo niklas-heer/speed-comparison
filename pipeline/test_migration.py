@@ -142,6 +142,19 @@ def test_publication_rejects_a_quick_subset(tmp_path):
         validate(tmp_path)
 
 
+@pytest.mark.parametrize("operation", ["add", "remove"])
+def test_publication_rejects_runtime_roster_changes(tmp_path, monkeypatch, operation):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+    from validate_publish import validate
+
+    if operation == "add":
+        monkeypatch.setitem(LANGUAGES, "extra-target", LANGUAGES["rust"])
+    else:
+        monkeypatch.delitem(LANGUAGES, "rust")
+    with pytest.raises(ValueError, match="LANGUAGES literal"):
+        validate(tmp_path)
+
+
 def test_publication_rejects_missing_targets(tmp_path):
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
     from validate_publish import validate
