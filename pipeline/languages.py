@@ -38,6 +38,8 @@ HYPERFINE_VERSION = "1.18.0"
 MICROPYTHON_VERSION = "1.24.1"
 GOOSE_RELEASE = "v2026.4"
 GOOSE_DIST = f"goose-{GOOSE_RELEASE}-linux-x64"
+ZEBRA_RELEASE = "v0.9.0_zig0.17"
+ZEBRA_DIST = "zebra-0.9.0_zig0.17-linux-x86_64"
 
 # Pinned Devbox base image for reproducibility.
 # Can be overridden by DEVBOX_IMAGE for experiments.
@@ -384,6 +386,29 @@ LANGUAGES: dict[str, Language] = {
         run="./leibniz",
         version_cmd="zig version",
         base="zig",
+        category="systems",
+    ),
+    "zebra": Language(
+        name="Zebra",
+        nixpkgs=("curl@8.11.1",),
+        file="leibniz.zbr",
+        nix_setup=(
+            "curl --fail --location --retry 3 -o zebra.tar.gz "
+            f"https://github.com/torial/zebra-language/releases/download/{ZEBRA_RELEASE}/{ZEBRA_DIST}.tar.gz\n"
+            "printf '%s  %s\\n' 221de2f20470ca451d6765c33f6ce211c0d1ad201ec926a4c50fddd4a6a231af zebra.tar.gz "
+            "| sha256sum -c -\n"
+            "tar -xzf zebra.tar.gz"
+        ),
+        # Zebra emits Zig; the release bundles the Zig it was built with.
+        # These two steps are what `zebra --release` runs.
+        compile=(
+            f"./{ZEBRA_DIST}/zebra --release --emit-zig --output-dir zbr-out leibniz.zbr > /dev/null && "
+            f"./{ZEBRA_DIST}/zig/zig build-exe zbr-out/leibniz.zig -OReleaseFast -fsingle-threaded -lc "
+            "-femit-bin=leibniz"
+        ),
+        run="./leibniz",
+        version_cmd=f"./{ZEBRA_DIST}/zebra --version",
+        base="zebra",
         category="systems",
     ),
     "nim": Language(

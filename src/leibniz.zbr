@@ -1,0 +1,11 @@
+# Leibniz series for pi in Zebra (https://zebralang.org).
+# Integer arithmetic is overflow-checked and floats follow IEEE order:
+# the release build keeps both, with no fast-math.
+def main()
+    var rounds = File.read("rounds.txt").trim().toInt() + 2
+    var pi = 1.0
+    for i in 2 : rounds
+        var x = -1.0 + 2.0 * (i & 1).toFloat()
+        pi += x / (2 * i - 1).toFloat()
+    pi *= 4.0
+    print("${pi:.16f}")
