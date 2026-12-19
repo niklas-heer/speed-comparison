@@ -36,10 +36,61 @@ MARCH_NATIVE = "-march=native"
 # Shared tooling versions used for image builds
 HYPERFINE_VERSION = "1.18.0"
 MICROPYTHON_VERSION = "1.24.1"
-GOOSE_RELEASE = "v2026.4"
-GOOSE_DIST = f"goose-{GOOSE_RELEASE}-linux-x64"
-ZEBRA_RELEASE = "v0.9.0_zig0.17"
-ZEBRA_DIST = "zebra-0.9.0_zig0.17-linux-x86_64"
+
+
+@dataclass(frozen=True)
+class GitHubRelease:
+    """A toolchain downloaded from a pinned GitHub release asset.
+
+    The weekly version check compares `tag` with the project's newest stable
+    release, and `update_versions.py` replaces the `tag` and `sha256` literals
+    below. Keep each value a plain string literal so the updater can find it.
+    """
+
+    repo: str  # owner/name on GitHub
+    tag: str
+    # Asset file name; {tag} is the tag, {version} the tag without a leading "v".
+    asset_template: str
+    sha256: str
+
+    def asset_for(self, tag: str) -> str:
+        return self.asset_template.format(tag=tag, version=tag.removeprefix("v"))
+
+    @property
+    def asset(self) -> str:
+        return self.asset_for(self.tag)
+
+    @property
+    def dist(self) -> str:
+        """Directory the archive unpacks to."""
+        return self.asset.removesuffix(".tar.gz")
+
+    def setup(self, archive: str) -> str:
+        """Download the asset, check its pinned sha256 and unpack it."""
+        return (
+            f"curl --fail --location --retry 3 -o {archive} "
+            f"https://github.com/{self.repo}/releases/download/{self.tag}/{self.asset}\n"
+            f"printf '%s  %s\\n' {self.sha256} {archive} | sha256sum -c -\n"
+            f"tar -xzf {archive}"
+        )
+
+
+GOOSE = GitHubRelease(
+    repo="aardappel/goose",
+    tag="v2026.4",
+    asset_template="goose-{tag}-linux-x64.tar.gz",
+    sha256="559ad7572df89fcd1273512d8679528bcdf876c252ec1f31608d3808b24125b3",
+)
+ZEBRA = GitHubRelease(
+    repo="torial/zebra-language",
+    tag="v0.9.0_zig0.17",
+    asset_template="zebra-{version}-linux-x86_64.tar.gz",
+    sha256="221de2f20470ca451d6765c33f6ce211c0d1ad201ec926a4c50fddd4a6a231af",
+)
+# Targets whose toolchain is a GitHub release rather than a Devbox package.
+GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA}
+GOOSE_DIST = GOOSE.dist
+ZEBRA_DIST = ZEBRA.dist
 
 # Pinned Devbox base image for reproducibility.
 # Can be overridden by DEVBOX_IMAGE for experiments.
@@ -338,13 +389,7 @@ LANGUAGES: dict[str, Language] = {
         algorithm="paired-terms",
         nixpkgs=("clang@21.1.8", "curl@8.11.1"),
         file="leibniz.goose",
-        nix_setup=(
-            "curl --fail --location --retry 3 -o goose.tar.gz "
-            f"https://github.com/aardappel/goose/releases/download/{GOOSE_RELEASE}/{GOOSE_DIST}.tar.gz\n"
-            "printf '%s  %s\\n' 559ad7572df89fcd1273512d8679528bcdf876c252ec1f31608d3808b24125b3 goose.tar.gz "
-            "| sha256sum -c -\n"
-            "tar -xzf goose.tar.gz"
-        ),
+        nix_setup=GOOSE.setup("goose.tar.gz"),
         compile=(
             f"./{GOOSE_DIST}/goose -o goose_program.c leibniz.goose && "
             f"./{GOOSE_DIST}/goose --emit-runtime goose_runtime.c && "
@@ -392,13 +437,7 @@ LANGUAGES: dict[str, Language] = {
         name="Zebra",
         nixpkgs=("curl@8.11.1",),
         file="leibniz.zbr",
-        nix_setup=(
-            "curl --fail --location --retry 3 -o zebra.tar.gz "
-            f"https://github.com/torial/zebra-language/releases/download/{ZEBRA_RELEASE}/{ZEBRA_DIST}.tar.gz\n"
-            "printf '%s  %s\\n' 221de2f20470ca451d6765c33f6ce211c0d1ad201ec926a4c50fddd4a6a231af zebra.tar.gz "
-            "| sha256sum -c -\n"
-            "tar -xzf zebra.tar.gz"
-        ),
+        nix_setup=ZEBRA.setup("zebra.tar.gz"),
         # Zebra emits Zig; the release bundles the Zig it was built with.
         # These two steps are what `zebra --release` runs.
         compile=(

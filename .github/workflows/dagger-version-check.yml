@@ -33,6 +33,8 @@ jobs:
         working-directory: pipeline
         env:
           INCLUDE_UNSTABLE: ${{ inputs.include_unstable }}
+          # Release lookups for toolchains pinned to GitHub release assets.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           ARGS=()
           if [ "$INCLUDE_UNSTABLE" = true ]; then ARGS+=(--include-unstable); fi
@@ -56,7 +58,9 @@ jobs:
           commit-message: 'chore(nix): update pinned language packages'
           add-paths: pipeline/languages.py
           body: |
-            Proposes explicit package version updates from the Devbox catalog.
+            Proposes explicit package version updates from the Devbox catalog,
+            and new GitHub releases for toolchains pinned to a release asset
+            (tag and the sha256 GitHub publishes for the asset).
             Configuration tests passed. Run the affected targets in homelab Argo
             before merging; compiler changes may require source updates.
             Immutable flake revisions require a separate review.

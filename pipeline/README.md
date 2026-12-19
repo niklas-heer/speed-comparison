@@ -77,9 +77,13 @@ block sum to `f64`. The largest pairs and any odd tail use `f64`. Goose uses
 Clang's automatic vectorization with reassociation. Odin uses explicit
 vectors and keeps the existing `odin` target as a scalar baseline.
 
-`check_versions.py --json` queries the Devbox catalog. `update_versions.py` applies
-only literal package-version changes, including shared variants, while leaving
-compile/setup commands intact. Proposed upgrades require native validation.
+`check_versions.py --json` queries the Devbox catalog. Toolchains downloaded from a
+GitHub release, such as Goose and Zebra, are declared once in `GITHUB_RELEASES`; the
+checker compares their tag with the newest stable release that ships the same asset
+and reports that asset's sha256 from GitHub. `update_versions.py` applies only
+literal package-version changes, including shared variants, and release tag/sha256
+pairs, while leaving compile/setup commands intact. Proposed upgrades require
+native validation.
 `VERSION_HOLDS` in `languages.py` keeps a pin at its current spec: the checker
 still records the catalog latest, but it does not mark that package as an
 available update. Re-evaluate holds when the blocked version or its reason changes.

@@ -3,9 +3,11 @@
 Check for available package version updates in nixpkgs.
 
 This script queries the Devbox catalog JSON API to find newer versions of packages
-used in languages.py. It handles both:
+used in languages.py. It handles:
 - Devbox packages (nixpkgs with @version syntax)
 - Nix flake packages (pinned to immutable commits)
+- Toolchains pinned to a GitHub release asset (GITHUB_RELEASES), compared with
+  the project's newest stable release on GitHub
 
 Usage:
     python check_versions.py              # Check all packages
@@ -17,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sys
 from dataclasses import dataclass
@@ -26,7 +29,7 @@ from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 from urllib.parse import quote
 
-from languages import LANGUAGES, VERSION_HOLDS, Language
+from languages import GITHUB_RELEASES, LANGUAGES, VERSION_HOLDS, GitHubRelease, Language
 
 
 @dataclass
@@ -38,8 +41,22 @@ class VersionInfo:
     current: str
     latest: Optional[str]
     update_available: bool
-    package_type: str  # "devbox" or "flake"
+    package_type: str  # "devbox", "flake" or "github-release"
     hold: str | None = None
+    # For a GitHub release update: the sha256 GitHub publishes for the new asset.
+    sha256: str | None = None
+
+
+# Packages a target installs only to download a pinned release. Their version
+# says nothing about the language, so they are not reported as its version.
+DOWNLOAD_TOOLS = {"curl"}
+
+# A pre-release marker anywhere in a tag, such as v0.9.0-rc9_zig0.17. GitHub's
+# prerelease flag is not always set for these.
+UNSTABLE_TAG_REGEX = re.compile(
+    r"(?:^|[-._])(?:alpha|beta|rc|pre|preview|dev|nightly|snapshot|canary)\d*(?=[-._+]|$)",
+    re.IGNORECASE,
+)
 
 
 # Patterns that indicate unstable/preview versions
@@ -213,6 +230,74 @@ def check_language_version(target: str, lang: Language, stable_only: bool = True
     )
 
 
+@lru_cache(maxsize=None)
+def get_github_releases(repo: str) -> tuple[dict, ...]:
+    """Return the repository's recent published releases, newest first.
+
+    Each entry has the tag, the prerelease flag and a map from asset name to
+    the sha256 GitHub records for it. Set GITHUB_TOKEN to avoid the
+    unauthenticated rate limit.
+    """
+    url = f"https://api.github.com/repos/{repo}/releases?per_page=30"
+    headers = {
+        "Accept": "application/vnd.github+json",
+        "User-Agent": "speed-comparison-version-checker/1.0",
+    }
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        with urlopen(Request(url, headers=headers), timeout=30) as response:
+            data = json.load(response)
+    except (URLError, HTTPError, ValueError) as e:
+        print(f"Release lookup failed for {repo}: {e}", file=sys.stderr)
+        return ()
+    releases = []
+    for release in data:
+        if release.get("draft"):
+            continue
+        assets = {}
+        for asset in release.get("assets", []):
+            digest = asset.get("digest") or ""
+            if digest.startswith("sha256:"):
+                assets[asset["name"]] = digest.removeprefix("sha256:")
+        releases.append({
+            "tag": release["tag_name"],
+            "prerelease": bool(release.get("prerelease")),
+            "assets": assets,
+        })
+    return tuple(releases)
+
+
+def check_github_release(
+    target: str, release: GitHubRelease, stable_only: bool = True
+) -> VersionInfo:
+    """Compare a pinned release with the newest release that ships the same asset.
+
+    A release counts only if it has the asset the target downloads, with a
+    sha256 digest, so an update can be pinned without downloading it.
+    """
+    candidates = {}
+    for entry in get_github_releases(release.repo):
+        tag = entry["tag"]
+        if stable_only and (entry["prerelease"] or UNSTABLE_TAG_REGEX.search(tag)):
+            continue
+        sha256 = entry["assets"].get(release.asset_for(tag))
+        if sha256 and re.fullmatch(r"[0-9a-f]{64}", sha256):
+            candidates[tag] = sha256
+    latest = max(candidates, key=parse_version) if candidates else None
+    update_available = bool(latest) and compare_versions(release.tag, latest)
+    return VersionInfo(
+        language=target,
+        package=release.repo,
+        current=release.tag,
+        latest=latest,
+        update_available=update_available,
+        package_type="github-release",
+        sha256=candidates[latest] if update_available else None,
+    )
+
+
 def check_all_versions(
     targets: list[str] | None = None, stable_only: bool = True
 ) -> list[VersionInfo]:
@@ -233,8 +318,11 @@ def check_all_versions(
 
     results = []
     for target, lang in languages.items():
-        info = check_language_version(target, lang, stable_only=stable_only)
-        results.append(info)
+        release = GITHUB_RELEASES.get(target)
+        if release is None or lang.primary_package not in DOWNLOAD_TOOLS:
+            results.append(check_language_version(target, lang, stable_only=stable_only))
+        if release is not None:
+            results.append(check_github_release(target, release, stable_only=stable_only))
 
     return results
 
@@ -256,6 +344,7 @@ def print_results(results: list[VersionInfo], as_json: bool = False) -> None:
                 "update_available": r.update_available,
                 "package_type": r.package_type,
                 "hold": r.hold,
+                "sha256": r.sha256,
             }
             for r in results
         ]
@@ -290,6 +379,23 @@ def print_results(results: list[VersionInfo], as_json: bool = False) -> None:
                 f"{r.language:<15} {r.package:<20} {r.current:<15} {r.latest or 'N/A':<15} {status}"
             )
 
+        print()
+
+    release_results = [r for r in results if r.package_type == "github-release"]
+    if release_results:
+        print("=== GitHub Releases ===")
+        print(f"{'Language':<15} {'Repository':<25} {'Current':<18} {'Latest':<18} {'Status'}")
+        print("-" * 90)
+        for r in release_results:
+            if r.update_available:
+                status = "UPDATE AVAILABLE"
+            elif r.latest:
+                status = "up to date"
+            else:
+                status = "(check failed)"
+            print(
+                f"{r.language:<15} {r.package:<25} {r.current:<18} {r.latest or 'N/A':<18} {status}"
+            )
         print()
 
     # Print Nix flake packages
@@ -368,6 +474,7 @@ def main() -> int:
         print(f"Total: {len(updates)} update(s) available")
         print("\nTo update a Devbox package version:")
         print('  Edit languages.py: nixpkgs=("package@NEW_VERSION",)')
+        print("\nupdate_versions.py also applies GitHub release tags and their sha256.")
         print("\nReview and update immutable nix_flakes revisions in languages.py separately.")
 
     return 0
