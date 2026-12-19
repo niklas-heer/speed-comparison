@@ -278,6 +278,9 @@ and new hardware/protocols directly comparable. Read the [project journal](https
 for the stories, or the [migration tracker](docs/nix-migration.md) for implementation
 and validation details.
 
+Tagged versions and their notes are on [GitHub Releases](https://github.com/niklas-heer/speed-comparison/releases).
+Each release is named after the date of its change set, such as `v2026.12.19`.
+
 ## Contributing
 
 Improvements to implementations, methodology, reporting and documentation are all
