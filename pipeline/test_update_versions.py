@@ -17,7 +17,7 @@ def release_row(**overrides):
         "language": "zebra",
         "package": zebra.repo,
         "current": zebra.tag,
-        "latest": "v0.9.1_zig0.17",
+        "latest": "v99.0.0_zig0.17",
         "update_available": True,
         "package_type": "github-release",
         "hold": None,
@@ -39,13 +39,13 @@ def test_release_update_changes_the_pinned_download(monkeypatch):
     assert changed == 2
     languages = load(updated, monkeypatch)
     zebra = languages["LANGUAGES"]["zebra"]
-    assert languages["ZEBRA"].tag == "v0.9.1_zig0.17"
+    assert languages["ZEBRA"].tag == "v99.0.0_zig0.17"
     assert (
-        "releases/download/v0.9.1_zig0.17/zebra-0.9.1_zig0.17-linux-x86_64.tar.gz"
+        "releases/download/v99.0.0_zig0.17/zebra-99.0.0_zig0.17-linux-x86_64.tar.gz"
         in zebra.nix_setup
     )
     assert f"{NEW_SHA} zebra.tar.gz | sha256sum -c -" in zebra.nix_setup
-    assert zebra.compile.startswith("./zebra-0.9.1_zig0.17-linux-x86_64/zebra ")
+    assert zebra.compile.startswith("./zebra-99.0.0_zig0.17-linux-x86_64/zebra ")
     # The other release pin is untouched.
     assert languages["GOOSE"].tag == GITHUB_RELEASES["goose"].tag
     assert languages["GOOSE"].sha256 == GITHUB_RELEASES["goose"].sha256
@@ -57,7 +57,7 @@ def test_release_update_changes_the_pinned_download(monkeypatch):
         {"sha256": None},
         {"sha256": "not-a-digest"},
         {"latest": "v1; rm -rf /"},
-        {"current": "v0.8.0"},
+        {"current": "v0.0.1"},
     ],
 )
 def test_release_update_rejects_unsafe_or_stale_rows(overrides):
