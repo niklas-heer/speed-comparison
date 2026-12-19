@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "engines": {
-    "node": ">=22.12.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
@@ -16,12 +16,15 @@
   },
   "dependencies": {
     "@astrojs/mdx": "8.0.1",
-    "astro": "7.3.3",
+    "astro": "7.5.2",
     "pg": "8.16.3"
   },
   "devDependencies": {
     "@playwright/test": "1.63.0",
     "prettier": "3.9.6",
     "prettier-plugin-astro": "0.14.1"
+  },
+  "overrides": {
+    "css-what": "8.1.0"
   }
 }
