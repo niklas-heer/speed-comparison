@@ -77,15 +77,15 @@ class GitHubRelease:
 
 GOOSE = GitHubRelease(
     repo="aardappel/goose",
-    tag="v2026.4",
+    tag="v2026.6",
     asset_template="goose-{tag}-linux-x64.tar.gz",
-    sha256="559ad7572df89fcd1273512d8679528bcdf876c252ec1f31608d3808b24125b3",
+    sha256="76a4b32b72f8af6e2dbe117a7bcb39318a95781c1f0292e27bc946a83702640b",
 )
 ZEBRA = GitHubRelease(
     repo="torial/zebra-language",
-    tag="v0.9.0_zig0.17",
+    tag="v0.9.1_zig0.17",
     asset_template="zebra-{version}-linux-x86_64.tar.gz",
-    sha256="221de2f20470ca451d6765c33f6ce211c0d1ad201ec926a4c50fddd4a6a231af",
+    sha256="f7fac30be60b5a82f85e44ae9ad7ae6b0492298abf02bc811d15a7e24b996b38",
 )
 # Targets whose toolchain is a GitHub release rather than a Devbox package.
 GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA}
