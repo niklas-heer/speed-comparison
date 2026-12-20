@@ -23,11 +23,10 @@ import os
 import re
 import sys
 from dataclasses import dataclass
-from functools import lru_cache
-from typing import Optional
+from functools import cache
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
 from urllib.parse import quote
+from urllib.request import Request, urlopen
 
 from languages import GITHUB_RELEASES, LANGUAGES, VERSION_HOLDS, GitHubRelease, Language
 
@@ -39,7 +38,7 @@ class VersionInfo:
     language: str
     package: str
     current: str
-    latest: Optional[str]
+    latest: str | None
     update_available: bool
     package_type: str  # "devbox", "flake" or "github-release"
     hold: str | None = None
@@ -113,7 +112,7 @@ def is_stable_version(version: str) -> bool:
     return True
 
 
-@lru_cache(maxsize=None)
+@cache
 def get_nixhub_versions(package: str, stable_only: bool = True) -> list[str]:
     """Query the public Devbox catalog for available package versions.
 
@@ -136,8 +135,12 @@ def get_nixhub_versions(package: str, stable_only: bool = True) -> list[str]:
         )
         with urlopen(request, timeout=30) as response:
             data = json.load(response)
+            if not isinstance(data, dict) or not isinstance(data.get("releases"), list):
+                raise ValueError("missing releases list in Devbox v2 response")
             versions = [
-                r["version"] for r in data.get("releases", []) if r.get("version")
+                r["version"]
+                for r in data["releases"]
+                if isinstance(r, dict) and r.get("version")
             ]
 
             # Filter out unstable versions if requested
@@ -230,7 +233,7 @@ def check_language_version(target: str, lang: Language, stable_only: bool = True
     )
 
 
-@lru_cache(maxsize=None)
+@cache
 def get_github_releases(repo: str) -> tuple[dict, ...]:
     """Return the repository's recent published releases, newest first.
 

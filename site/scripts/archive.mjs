@@ -93,17 +93,24 @@ const insert = (table, row) =>
 
 // Keep one JSON column within the statement budget. Only an oversized nested
 // DevboxLock may be dropped: the unmodified bytes always stay in R2.
-export function fitJsonStatement(build, value, label) {
-  const statement = build(JSON.stringify(value));
-  if (byteLength(statement) <= STATEMENT_BUDGET) return statement;
+function fitJson(build, value, label) {
+  const json = JSON.stringify(value);
+  const statement = build(json);
+  if (byteLength(statement) <= STATEMENT_BUDGET) return { json, statement };
   if (value && typeof value === "object" && "DevboxLock" in value) {
     const { DevboxLock: _omitted, ...rest } = value;
-    const trimmed = build(JSON.stringify({ ...rest, _raw_in_r2: true }));
-    if (byteLength(trimmed) <= STATEMENT_BUDGET) return trimmed;
+    const trimmedJson = JSON.stringify({ ...rest, _raw_in_r2: true });
+    const trimmed = build(trimmedJson);
+    if (byteLength(trimmed) <= STATEMENT_BUDGET)
+      return { json: trimmedJson, statement: trimmed };
   }
   throw new Error(
     `D1 statement exceeds ${STATEMENT_BUDGET} bytes: ${label} (${byteLength(statement)} bytes)`,
   );
+}
+
+export function fitJsonStatement(build, value, label) {
+  return fitJson(build, value, label).statement;
 }
 
 const recorded = (value) =>
@@ -117,21 +124,51 @@ function integer(value, label) {
   return n;
 }
 
+function expectedRunRow({ data, digest }) {
+  const base = {
+    id: data.id,
+    source_revision: data.revision ?? null,
+    snapshot_sha256: digest,
+  };
+  const { json, statement } = fitJson(
+    (metadata) => insert("benchmark_runs", { ...base, metadata }),
+    data.metadata ?? {},
+    `${data.id} metadata`,
+  );
+  return { row: { ...base, metadata: json }, statement };
+}
+
+function expectedResultRows({ data }) {
+  return data.results
+    .filter((r) => r.raw)
+    .map((r) => {
+      const base = {
+        run_id: data.id,
+        target: r.target,
+        language: r.name,
+        version: r.version ?? null,
+        median_seconds: r.median,
+        rounds: integer(r.rounds, `${data.id}/${r.target} rounds`),
+        math_mode: recorded(r.math),
+        algorithm: recorded(r.algorithm),
+        explicit_simd: typeof r.simd === "boolean" ? (r.simd ? 1 : 0) : null,
+        precision: recorded(r.precision),
+      };
+      const { json, statement } = fitJson(
+        (raw) => insert("benchmark_results", { ...base, raw }),
+        r.raw,
+        `${data.id}/${r.target}`,
+      );
+      return { row: { ...base, raw: json }, statement };
+    });
+}
+
 // All rows for one snapshot, run row first so foreign keys hold. No BEGIN or
 // COMMIT: remote `wrangler d1 execute --file` rejects explicit transactions.
-export function runStatements({ data, artifacts, digest }) {
+export function runStatements(entry) {
+  const { data, artifacts } = entry;
   const statements = [
-    fitJsonStatement(
-      (metadata) =>
-        insert("benchmark_runs", {
-          id: data.id,
-          source_revision: data.revision,
-          snapshot_sha256: digest,
-          metadata,
-        }),
-      data.metadata ?? {},
-      `${data.id} metadata`,
-    ),
+    expectedRunRow(entry).statement,
     ...artifacts.map((a) =>
       insert("benchmark_artifacts", {
         run_id: data.id,
@@ -141,28 +178,7 @@ export function runStatements({ data, artifacts, digest }) {
         r2_key: r2Key(data.id, a.path),
       }),
     ),
-    ...data.results
-      .filter((r) => r.raw)
-      .map((r) =>
-        fitJsonStatement(
-          (raw) =>
-            insert("benchmark_results", {
-              run_id: data.id,
-              target: r.target,
-              language: r.name,
-              version: r.version ?? null,
-              median_seconds: r.median,
-              rounds: integer(r.rounds, `${data.id}/${r.target} rounds`),
-              math_mode: recorded(r.math),
-              algorithm: recorded(r.algorithm),
-              explicit_simd: typeof r.simd === "boolean" ? r.simd : null,
-              precision: recorded(r.precision),
-              raw,
-            }),
-          r.raw,
-          `${data.id}/${r.target}`,
-        ),
-      ),
+    ...expectedResultRows(entry).map((r) => r.statement),
   ];
   for (const statement of statements)
     if (byteLength(statement) > STATEMENT_BUDGET)
@@ -195,15 +211,24 @@ export async function loadArchiveState(adapter, id) {
   const where = (column) =>
     id === undefined ? "" : ` WHERE ${column}=${sqlValue(id)}`;
   const saved = await adapter.query(
-    `SELECT id, snapshot_sha256 FROM benchmark_runs${where("id")} ORDER BY id`,
+    `SELECT id, source_revision, snapshot_sha256, metadata FROM benchmark_runs${where("id")} ORDER BY id`,
   );
   const artifacts = await adapter.query(
     `SELECT run_id, path, sha256, size_bytes, r2_key FROM benchmark_artifacts${where("run_id")} ORDER BY run_id, path`,
   );
+  const results = await adapter.query(
+    `SELECT run_id, target, language, version, median_seconds, rounds, math_mode, algorithm, explicit_simd, precision FROM benchmark_results${where("run_id")} ORDER BY run_id, target`,
+  );
   const state = new Map(
     saved.map((r) => [
       r.id,
-      { snapshot_sha256: r.snapshot_sha256, artifacts: [] },
+      {
+        source_revision: r.source_revision ?? null,
+        snapshot_sha256: r.snapshot_sha256,
+        metadata: r.metadata,
+        artifacts: [],
+        results: [],
+      },
     ]),
   );
   for (const a of artifacts) {
@@ -211,29 +236,81 @@ export async function loadArchiveState(adapter, id) {
     if (!run) throw new Error(`Archive integrity mismatch: ${a.run_id}`);
     run.artifacts.push(a);
   }
+  const runsWithResults = new Set();
+  for (const r of results) {
+    const run = state.get(r.run_id);
+    if (!run) throw new Error(`Archive integrity mismatch: ${r.run_id}`);
+    run.results.push(r);
+    runsWithResults.add(r.run_id);
+  }
+  // Fetch raw JSON per run so D1 response payloads stay bounded as history grows.
+  await mapLimit([...runsWithResults], UPLOAD_CONCURRENCY, async (runId) => {
+    const raws = await adapter.query(
+      `SELECT target, raw FROM benchmark_results WHERE run_id=${sqlValue(runId)} ORDER BY target`,
+    );
+    const byTarget = new Map(raws.map((row) => [row.target, row.raw]));
+    const run = state.get(runId);
+    for (const r of run.results) r.raw = byTarget.get(r.target);
+  });
   return state;
 }
 
-// An archived run must match the local snapshot digest and its exact manifest.
+const nullableNumber = (value) =>
+  value === null || value === undefined ? null : Number(value);
+
+// An archived run must match the local snapshot digest, metadata, artifacts,
+// and indexed result rows.
 export function verifyArchived(entry, saved) {
   const id = entry.data.id;
   if (saved.snapshot_sha256 !== entry.digest)
     throw new Error(`Immutable snapshot changed: ${id}`);
-  const expected = new Map(entry.artifacts.map((a) => [a.path, a]));
-  const seen = new Set();
-  const matches =
+  const expectedRun = expectedRunRow(entry).row;
+  if (
+    (saved.source_revision ?? null) !== expectedRun.source_revision ||
+    saved.metadata !== expectedRun.metadata
+  )
+    throw new Error(`Archive integrity mismatch: ${id}`);
+
+  const expectedArtifacts = new Map(entry.artifacts.map((a) => [a.path, a]));
+  const seenArtifacts = new Set();
+  const artifactsMatch =
     saved.artifacts.length === entry.artifacts.length &&
     saved.artifacts.every((s) => {
-      const a = expected.get(s.path);
-      if (!a || seen.has(s.path)) return false;
-      seen.add(s.path);
+      const a = expectedArtifacts.get(s.path);
+      if (!a || seenArtifacts.has(s.path)) return false;
+      seenArtifacts.add(s.path);
       return (
         s.sha256 === a.sha256 &&
         Number(s.size_bytes) === a.size &&
         s.r2_key === r2Key(id, a.path)
       );
     });
-  if (!matches) throw new Error(`Archive integrity mismatch: ${id}`);
+  if (!artifactsMatch) throw new Error(`Archive integrity mismatch: ${id}`);
+
+  const expectedResultsList = expectedResultRows(entry).map((r) => r.row);
+  const expectedResults = new Map(
+    expectedResultsList.map((r) => [r.target, r]),
+  );
+  const seenResults = new Set();
+  const resultsMatch =
+    saved.results.length === expectedResultsList.length &&
+    saved.results.every((s) => {
+      const r = expectedResults.get(s.target);
+      if (!r || seenResults.has(s.target)) return false;
+      seenResults.add(s.target);
+      return (
+        s.language === r.language &&
+        (s.version ?? null) === r.version &&
+        Number(s.median_seconds) === r.median_seconds &&
+        nullableNumber(s.rounds) === r.rounds &&
+        (s.math_mode ?? null) === r.math_mode &&
+        (s.algorithm ?? null) === r.algorithm &&
+        nullableNumber(s.explicit_simd) === r.explicit_simd &&
+        (s.precision ?? null) === r.precision &&
+        s.raw === r.raw
+      );
+    });
+  if (!resultsMatch) throw new Error(`Archive integrity mismatch: ${id}`);
 }
 
 export async function mapLimit(items, limit, fn) {

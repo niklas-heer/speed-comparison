@@ -1,3 +1,6 @@
+import io
+import json
+
 import check_versions
 from languages import LANGUAGES
 
@@ -75,3 +78,63 @@ def test_release_targets_report_the_release_not_the_download_tool(monkeypatch):
         ("goose", "github-release", "aardappel/goose"),
         ("zebra", "github-release", "torial/zebra-language"),
     ]
+
+
+class _FakeResponse:
+    def __init__(self, payload: dict):
+        self._buf = io.BytesIO(json.dumps(payload).encode("utf-8"))
+
+    def read(self, *args, **kwargs):
+        return self._buf.read(*args, **kwargs)
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        return False
+
+
+def test_get_nixhub_versions_parses_v2_pkg_fixture(monkeypatch):
+    seen_urls: list[str] = []
+    payload = {
+        "name": "python314",
+        "summary": "High-level dynamically-typed programming language",
+        "releases": [
+            {"version": "3.14.5-rc1", "last_updated": "2026-12-20T00:00:00Z"},
+            {"version": "3.14.4", "last_updated": "2026-12-10T00:00:00Z"},
+            {"version": "3.14.3", "last_updated": "2026-11-01T00:00:00Z"},
+        ],
+    }
+
+    def fake_urlopen(req, timeout=30):
+        seen_urls.append(req.full_url)
+        return _FakeResponse(payload)
+
+    check_versions.get_nixhub_versions.cache_clear()
+    monkeypatch.setattr(check_versions, "urlopen", fake_urlopen)
+    try:
+        assert check_versions.get_nixhub_versions("python314", stable_only=True) == [
+            "3.14.4",
+            "3.14.3",
+        ]
+        assert check_versions.get_nixhub_versions("python314", stable_only=False) == [
+            "3.14.5-rc1",
+            "3.14.4",
+            "3.14.3",
+        ]
+        assert seen_urls[0] == "https://search.devbox.sh/v2/pkg?name=python314"
+    finally:
+        check_versions.get_nixhub_versions.cache_clear()
+
+
+def test_get_nixhub_versions_warns_when_releases_missing(monkeypatch, capsys):
+    check_versions.get_nixhub_versions.cache_clear()
+    monkeypatch.setattr(
+        check_versions, "urlopen", lambda req, timeout=30: _FakeResponse({"name": "python314"})
+    )
+    try:
+        assert check_versions.get_nixhub_versions("python314") == []
+        err = capsys.readouterr().err
+        assert "missing releases list" in err
+    finally:
+        check_versions.get_nixhub_versions.cache_clear()

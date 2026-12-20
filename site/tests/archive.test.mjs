@@ -212,8 +212,17 @@ test("tampered D1 manifests and R2 objects are rejected loudly", async (t) => {
       "UPDATE benchmark_artifacts SET size_bytes=size_bytes+1 WHERE path='raw/go.json'",
     "changed key":
       "UPDATE benchmark_artifacts SET r2_key='elsewhere' WHERE path='raw/go.json'",
-    "missing row": "DELETE FROM benchmark_artifacts WHERE path='raw/go.json'",
-    "extra row": `INSERT INTO benchmark_artifacts VALUES('${modernId}','extra','s',1,'${modernId}/extra')`,
+    "missing artifact row":
+      "DELETE FROM benchmark_artifacts WHERE path='raw/go.json'",
+    "extra artifact row": `INSERT INTO benchmark_artifacts VALUES('${modernId}','extra','s',1,'${modernId}/extra')`,
+    "deleted all result rows": `DELETE FROM benchmark_results WHERE run_id='${modernId}'`,
+    "missing result row": `DELETE FROM benchmark_results WHERE run_id='${modernId}' AND target='go'`,
+    "extra result row": `INSERT INTO benchmark_results(run_id,target,language,median_seconds,raw) VALUES('${modernId}','phantom','Phantom',1.0,'{}')`,
+    "changed result median": `UPDATE benchmark_results SET median_seconds=median_seconds+0.5 WHERE run_id='${modernId}' AND target='go'`,
+    "changed result math mode": `UPDATE benchmark_results SET math_mode='relaxed' WHERE run_id='${modernId}' AND target='go'`,
+    "changed result raw json": `UPDATE benchmark_results SET raw='{}' WHERE run_id='${modernId}' AND target='go'`,
+    "changed run source_revision": `UPDATE benchmark_runs SET source_revision='deadbeef' WHERE id='${modernId}'`,
+    "changed run metadata": `UPDATE benchmark_runs SET metadata='{}' WHERE id='${modernId}'`,
   };
   for (const [name, sql] of Object.entries(tamper))
     await t.test(name, async () => {
