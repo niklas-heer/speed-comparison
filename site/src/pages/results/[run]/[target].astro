@@ -55,13 +55,13 @@ const known = new Set(["DevboxLock", "Environment", "DevboxConfig", "SourceFiles
     </p><h1>{r.name}<span class="heading-version">{r.version}</span></h1><p
       class="lead"
     >
-      An inspectable measurement, with the exact build and environment evidence
-      retained from this run.
+      Single-threaded Leibniz approximation of π. The times below apply to this
+      program and its recorded environment.
     </p><div class="tags">
       <span class="badge">{r.category}</span><span
         class:list={["badge", r.math === "relaxed" && "badge-orange"]}
         >{r.math === "compiler-default"
-          ? "Default math"
+          ? "Compiler default"
           : r.math === "relaxed"
             ? "Relaxed math"
             : "Math not recorded"}</span

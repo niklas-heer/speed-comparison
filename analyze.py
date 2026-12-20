@@ -251,11 +251,17 @@ def plot_results(
         ax.hlines(y, df["min"], df["max"], color=ink, linewidth=1.2)
         ax.scatter(df["min"], y, color=ink, marker="|", s=14, linewidths=0.9)
         ax.scatter(df["max"], y, color=ink, marker="|", s=14, linewidths=0.9)
+        methods = {
+            "paired-terms": ("P", "Paired terms"),
+            "bounded-vector-sum": ("B", "Batched sums"),
+        }
         labels = []
         for _, row in df.iterrows():
             flags = (" [S]" if row.get("explicit_simd") is True else "") + (
                 " [R]" if row.get("math_mode") == "relaxed" else ""
             )
+            if method := methods.get(row.get("algorithm")):
+                flags += f" [{method[0]}]"
             labels.append(f"{row['name']}  {row['version']}{flags}")
         ax.set_yticks(y, labels, fontsize=8.3, color=ink)
         ax.tick_params(axis="y", length=0, pad=28)
@@ -320,7 +326,7 @@ def plot_results(
         fig.text(
             0.03,
             1 - 0.25 / height,
-            "SPEED COMPARISON / FIELD NOTES",
+            "SPEED COMPARISON",
             fontsize=10,
             color=muted,
             va="top",
@@ -329,7 +335,7 @@ def plot_results(
         fig.text(
             0.03,
             1 - 0.52 / height,
-            "One calculation. Many ways to get there.",
+            "Single-threaded programs approximating π",
             fontsize=23,
             fontweight="bold",
             color=ink,
@@ -349,16 +355,18 @@ def plot_results(
                 [0],
                 color=colors["default"],
                 lw=7,
-                label="Compiler default / see details",
+                label="Compiler default",
             ),
             Line2D([0], [0], color=colors["simd"], lw=7, label="[S] Explicit SIMD"),
             Line2D([0], [0], color=colors["relaxed"], lw=7, label="[R] Relaxed math"),
         ]
+        for code, name in methods.values():
+            legend.append(Line2D([], [], linestyle="none", label=f"[{code}] {name}"))
         fig.legend(
             handles=legend,
             loc="upper left",
             bbox_to_anchor=(0.028, 1 - 1.16 / height),
-            ncol=3,
+            ncol=len(legend),
             frameon=False,
             fontsize=9,
             labelcolor=ink,
@@ -389,7 +397,7 @@ def plot_results(
         fig.text(
             0.03,
             0.30 / height,
-            "A numerical microbenchmark, not a universal language ranking. Conditions and run-clock scope on the website.",
+            "These times apply to the programs and hardware shown here. They cannot predict performance on other workloads.",
             fontsize=8,
             color=muted,
         )

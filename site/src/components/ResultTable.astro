@@ -1,7 +1,11 @@
 ---
-import { timing } from "../lib/results.mjs";
+import { timing, recordedTiming } from "../lib/results.mjs";
 const { results, runId, interactive = true } = Astro.props;
-const max = Math.max(...results.map((r) => r.median), 1);
+const methods = {
+  "leibniz-series": "Direct terms",
+  "paired-terms": "Paired terms",
+  "bounded-vector-sum": "Batched sums",
+};
 ---
 
 {
@@ -14,7 +18,7 @@ const max = Math.max(...results.map((r) => r.median), 1);
             <input
               id="search"
               type="search"
-              placeholder="Find a language, variant or package…"
+              placeholder="Search programs or packages…"
               aria-label="Search results"
             />
           </>
@@ -36,12 +40,21 @@ const max = Math.max(...results.map((r) => r.median), 1);
             <span class="sr-only">Vectorization</span>
             <select id="simd">
               <>
-                <option value="">All implementations</option>
+                <option value="">Any SIMD mode</option>
                 <option value="true">Explicit SIMD</option>
                 <option value="false">No explicit SIMD</option>
               </>
             </select>
           </>
+        </label>
+        <label>
+          <span class="sr-only">Summation method</span>
+          <select id="method">
+            <option value="">All methods</option>
+            {Object.entries(methods).map(([id, name]) => (
+              <option value={id}>{name}</option>
+            ))}
+          </select>
         </label>
         <label>
           <>
@@ -62,35 +75,35 @@ const max = Math.max(...results.map((r) => r.median), 1);
 <div class="table-meta">
   <span id="result-count" aria-live="polite"
     >{results.length} implementations</span
-  ><span>Median wall time · lower is faster · bars use log scale</span>
+  ><span>Lower is faster <span class="scroll-hint">· Scroll for details →</span></span>
 </div>
-<div class="table-scroll">
+<div class="table-scroll" role="region" aria-label="Benchmark results" tabindex="0">
   <table class="results-table">
-    <thead
-      ><tr
-        ><th scope="col">Implementation</th><th scope="col"
-          >Compiler / runtime</th
-        ><th scope="col">Math behavior</th><th scope="col">Median time</th><th
-          scope="col"><span class="sr-only">Inspect</span></th
-        ></tr
-      ></thead
-    ><tbody id="result-rows"
+    <thead>
+      <tr>
+        <th scope="col">Implementation</th>
+        <th scope="col">Median time</th>
+        <th scope="col">Sample range</th>
+        <th scope="col">Method and math</th>
+        <th scope="col">Compiler / runtime</th>
+        <th scope="col"><span class="sr-only">Inspect</span></th>
+      </tr>
+    </thead>
+    <tbody id="result-rows"
       >{
-        results.map((r, i) => (
+        results.map((r) => (
           <tr
             data-name={`${r.name} ${r.target} ${(r.raw?.Nixpkgs ?? []).join(" ")}`.toLowerCase()}
             data-math={r.math}
             data-simd={String(r.simd)}
+            data-method={r.algorithm}
             data-time={r.median}
           >
             <>
               <td>
                 <a class="result-link" href={`/results/${runId}/${r.target}/`}>
                   <>
-                    <span class="row-num">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span class="language-symbol">{r.name.slice(0, 2)}</span>
+                    <span class="language-symbol" aria-hidden="true">{r.name.slice(0, 2)}</span>
                     <span>
                       <>
                         <strong>{r.name}</strong>
@@ -100,31 +113,26 @@ const max = Math.max(...results.map((r) => r.median), 1);
                   </>
                 </a>
               </td>
-              <td>
-                <span class="mono">{r.version || "Not recorded"}</span>
+              <td class="time-cell mono">{timing(r.median)}</td>
+              <td class="sample-range mono">
+                {r.raw?.Min && r.raw?.Max
+                  ? `${recordedTiming(r.raw.Min)} – ${recordedTiming(r.raw.Max)}`
+                  : "Not recorded"}
               </td>
               <td>
-                <span
-                  class:list={["badge", r.math === "relaxed" && "badge-orange"]}
-                >
-                  {r.math === "compiler-default"
-                    ? "Default math"
-                    : r.math === "relaxed"
-                      ? "Relaxed math"
-                      : "Not recorded"}
-                </span>
-                {r.simd && <span class="simd">SIMD</span>}
-              </td>
-              <td class="time-cell">
-                <>
-                  <span class="mono">{timing(r.median)}</span>
-                  <span class="bar-track">
-                    <span
-                      style={`width:${Math.max(2, (Math.log10(1 + r.median * 1000) / Math.log10(1 + max * 1000)) * 100)}%`}
-                    />
+                <div class="method-tags">
+                  <span>{methods[r.algorithm] ?? "Method not recorded"}</span>
+                  <span class:list={["badge", r.math === "relaxed" && "badge-orange"]}>
+                    {r.math === "compiler-default"
+                      ? "Compiler default"
+                      : r.math === "relaxed"
+                        ? "Relaxed math"
+                        : "Math not recorded"}
                   </span>
-                </>
+                  {r.simd && <span class="badge">Explicit SIMD</span>}
+                </div>
               </td>
+              <td class="mono">{r.version || "Not recorded"}</td>
               <td>
                 <a
                   class="inspect"
@@ -149,6 +157,7 @@ const max = Math.max(...results.map((r) => r.median), 1);
   if (rows && search) {
     const math = document.querySelector<HTMLSelectElement>("#math")!;
     const simd = document.querySelector<HTMLSelectElement>("#simd")!;
+    const method = document.querySelector<HTMLSelectElement>("#method")!;
     const sort = document.querySelector<HTMLSelectElement>("#sort")!;
     const update = () => {
       const items = [...rows.querySelectorAll<HTMLTableRowElement>("tr")];
@@ -163,16 +172,17 @@ const max = Math.max(...results.map((r) => r.median), 1);
         row.hidden =
           !row.dataset.name!.includes(search.value.toLowerCase().trim()) ||
           !!(math.value && row.dataset.math !== math.value) ||
+          !!(method.value && row.dataset.method !== method.value) ||
           !!(simd.value && row.dataset.simd !== simd.value);
         if (!row.hidden) count++;
         rows.append(row);
       }
       document.querySelector("#result-count")!.textContent =
-        `${count} implementations`;
+        `${count} implementation${count === 1 ? "" : "s"}`;
       document.querySelector<HTMLElement>("#empty-results")!.hidden =
         count !== 0;
     };
-    for (const input of [search, math, simd, sort])
+    for (const input of [search, math, simd, method, sort])
       input.addEventListener("input", update);
   }
 </script>

@@ -62,10 +62,14 @@ def main() -> None:
         stale.parent.mkdir(parents=True)
         stale.write_text('{}')
         run('publish.py', '--results', str(results), '--docs', str(docs))
-        assert 'Latest full run: not recorded' in (temporary / 'README.md').read_text()
+        readme = (temporary / 'README.md').read_text()
+        assert 'Whole-run time · not recorded' in readme
         manifest = json.loads((docs / 'history/manifest.json').read_text())
         assert len(manifest['runs']) == 1
         assert manifest['runs'][0]['languages'] == len(expected)
+        run_id = manifest['runs'][0]['id']
+        assert f"**{run_id[:10]} · {len(expected)} implementations**" in readme
+        assert f"/runs/{run_id}/" in readme
         for folder in ('latest', manifest['runs'][0]['id']):
             published = docs / 'history' / folder
             assert (published / 'source-revision.txt').read_text().strip() == revision

@@ -72,7 +72,7 @@ document.addEventListener("click", (event) => {
   if (action) countAction(action);
 });
 
-for (const selector of ["#search", "#math", "#simd", "#sort"]) {
+for (const selector of ["#search", "#math", "#simd", "#method", "#sort"]) {
   const control = document.querySelector(selector);
   if (control) control.addEventListener("input", () => countAction("compare"));
 }

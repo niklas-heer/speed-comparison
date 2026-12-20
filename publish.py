@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
-"""Publishes benchmark results to the docs folder for GitHub Pages."""
+"""Publish benchmark snapshots for the static site and update the README."""
 
 import json
 import shutil
@@ -21,16 +21,18 @@ def update_readme(readme: Path, run_id: str, count: int, metadata: dict) -> None
     else:
         seconds = round(elapsed)
         duration = f"{seconds // 3600}h {(seconds % 3600) // 60}m {seconds % 60}s"
+    scope = clock.get("elapsed_scope") or (
+        "Whole-run time was not recorded. Individual samples cannot reconstruct it."
+        if elapsed is None else "Run-clock scope was not recorded."
+    )
     text = (
         "<!-- latest-run:start -->\n"
-        f"**Latest full run: {duration} · {count} implementations.**\n\n"
+        f"**{run_id[:10]} · {count} implementations**\n\n"
         f"[Inspect the run](https://speed-comparison.nheer.io/runs/{run_id}/) · "
-        "[Download the image](https://speed-comparison.nheer.io/report-images/latest.png)\n\n"
-        + (clock.get("elapsed_scope") or (
-            "Whole-run time was not recorded; individual sample times are not a workflow clock."
-            if elapsed is None else "Run-clock scope was not recorded."
-        ))
-        + "\n<!-- latest-run:end -->"
+        "[Download the chart](https://speed-comparison.nheer.io/report-images/latest.png)\n\n"
+        f"<details>\n<summary>Whole-run time · {duration}</summary>\n\n"
+        f"{scope}\n\n</details>\n"
+        "<!-- latest-run:end -->"
     )
     readme.write_text(
         re.sub(

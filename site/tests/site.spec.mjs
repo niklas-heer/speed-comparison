@@ -6,8 +6,8 @@ test("filter, sort, inspect provenance and download original evidence", async ({
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  await expect(page.locator("h1")).toContainText("One calculation.");
-  await expect(page.locator(".run-duration")).toContainText("5h 18m 46s");
+  await expect(page.locator("h1")).toContainText(`${latest.languages} ways`);
+  await expect(page.locator(".hero")).toContainText("Leibniz series");
   await page.locator(".share-chart img").scrollIntoViewIfNeeded();
   await expect(page.locator(".share-chart img")).toBeVisible();
   await expect
@@ -19,6 +19,7 @@ test("filter, sort, inspect provenance and download original evidence", async ({
     latest.languages,
   );
   await page.goto("/runs/2026-09-05T193245/");
+  await expect(page.locator(".run-duration")).toContainText("5h 18m 46s");
   await expect(page.locator("#result-rows tr:visible")).toHaveCount(75);
   await page.getByRole("searchbox").fill("go@1.25.5");
   await expect(page.locator("#result-rows tr:visible")).toHaveCount(1);
@@ -69,6 +70,37 @@ test("filter, sort, inspect provenance and download original evidence", async ({
   expect((await response.json()).Version).toBe("1.25.5");
   expect(errors).toEqual([]);
 });
+test("method filters preserve the observed range and combine with SIMD", async ({ page }) => {
+  await page.goto("/runs/2026-09-05T193245/");
+  const rows = page.locator("#result-rows tr:visible");
+  const method = page.getByLabel("Summation method");
+  await method.selectOption("paired-terms");
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText("Swift");
+  await expect(rows).toContainText("Paired terms");
+  await expect(rows.locator(".sample-range")).toHaveText("288.21 ms – 291.54 ms");
+  await page.locator("#simd").selectOption("true");
+  await expect(page.locator("#empty-results")).toBeVisible();
+  await method.selectOption("bounded-vector-sum");
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText("Octave");
+  await expect(rows).toContainText("Batched sums");
+});
+
+test("the Rust example links to the measured loops without JavaScript", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  const run = runData("2026-09-05T193245");
+  for (const id of ["rust", "rust-simd"]) {
+    await page.goto("/");
+    const result = run.results.find((r) => r.target === id);
+    const link = page.locator(`.mini-chart a[href="/results/${run.id}/${id}/#source"]`);
+    await expect(link).toContainText(`${(result.median * 1000).toFixed(2)} ms`);
+    await link.click();
+    await expect(page.locator("#source code").first()).toHaveText(result.sources[0].content);
+  }
+  await page.close();
+});
+
 test("only the results table scrolls horizontally on narrow screens", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
@@ -76,6 +108,9 @@ test("only the results table scrolls horizontally on narrow screens", async ({ p
     await page.setViewportSize({ width, height: 840 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
     const table = page.locator(".table-scroll");
+    await table.evaluate((element) => { element.scrollLeft = 0; });
+    const firstTime = await page.locator(".time-cell").first().boundingBox();
+    expect(firstTime.x + firstTime.width).toBeLessThanOrEqual(width);
     await table.evaluate((element) => { element.scrollLeft = element.scrollWidth; });
     expect(await table.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
   }
