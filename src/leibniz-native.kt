@@ -3,22 +3,30 @@
 import kotlinx.cinterop.*
 import platform.posix.*
 
-fun main(): Unit = memScoped {
+private fun readRounds(): Int = memScoped {
     val file = fopen("rounds.txt", "r") ?: error("Cannot open rounds.txt")
     val buffer = allocArray<ByteVar>(64)
-    val text = try {
+    try {
         fgets(buffer, 64, file) ?: error("Cannot read rounds.txt")
-        buffer.toKString().trim()
+        buffer.toKString().trim().toInt()
     } finally {
         fclose(file)
     }
-    val rounds = text.toInt()
+}
+
+fun computePi(rounds: Int): Double {
+    val end = rounds + 2
     var pi = 1.0
-    var sign = 1.0
-    for (i in 2 until rounds + 2) {
-        sign = -sign
-        pi += sign / (2 * i - 1)
+    var i = 2
+    while (i < end) {
+        val x = -1.0 + 2.0 * (i and 1)
+        pi += x / (2 * i - 1)
+        i += 1
     }
-    printf("%.16f\n", pi * 4.0)
-    Unit
+    return pi * 4.0
+}
+
+fun main() {
+    val rounds = readRounds()
+    printf("%.16f\n", computePi(rounds))
 }

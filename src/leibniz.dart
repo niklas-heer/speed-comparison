@@ -1,16 +1,21 @@
 import 'dart:io';
 
-void main() {
-  final rounds = int.parse(File('rounds.txt').readAsStringSync().trim());
-
+double computePi(int rounds) {
+  final int end = rounds + 1;
   double pi = 1.0;
   double x = 1.0;
+  double d = 3.0;
 
-  for (int i = 2; i <= rounds + 1; i++) {
+  for (int i = 2; i <= end; i++) {
     x = -x;
-    pi += x / (2 * i - 1);
+    pi += x / d;
+    d += 2.0;
   }
 
-  pi *= 4.0;
-  print(pi.toStringAsFixed(16));
+  return pi * 4.0;
+}
+
+void main() {
+  final int rounds = int.parse(File('rounds.txt').readAsStringSync().trim());
+  print(computePi(rounds).toStringAsFixed(16));
 }
