@@ -351,8 +351,8 @@ LANGUAGES: dict[str, Language] = {
     "mojo": Language(
         name="Mojo", nixpkgs=("python3@3.12.8", "uv@0.5.11", "gcc@16.2.0", "patchelf@0.15.2"),
         file="leibniz.mojo", extra_files=("mojo-requirements.txt",),
-        compile="uv venv /app/.mojo && uv pip install --python /app/.mojo/bin/python --require-hashes -r mojo-requirements.txt && /app/.mojo/bin/mojo build -O3 leibniz.mojo -o leibniz && patchelf --force-rpath --set-interpreter \"$(cat $NIX_CC/nix-support/dynamic-linker)\" --set-rpath \"$(patchelf --print-rpath leibniz):$(dirname $(g++ -print-file-name=libstdc++.so.6))\" leibniz",
-        run="./leibniz", version_cmd="/app/.mojo/bin/mojo --version",
+        compile="uv venv .mojo && uv pip install --python .mojo/bin/python --require-hashes -r mojo-requirements.txt && .mojo/bin/mojo build -O3 leibniz.mojo -o leibniz && patchelf --force-rpath --set-interpreter \"$(cat $NIX_CC/nix-support/dynamic-linker)\" --set-rpath \"$(patchelf --print-rpath leibniz):$(dirname $(g++ -print-file-name=libstdc++.so.6))\" leibniz",
+        run="./leibniz", version_cmd=".mojo/bin/mojo --version",
         base="mojo", category="compiled",
     ),
     "nasm": Language(
@@ -772,17 +772,17 @@ LANGUAGES: dict[str, Language] = {
     "mypyc": Language(
         name="Python (mypyc)",
         nixpkgs=("python3@3.12.8", "gcc@14.2.0", "uv@0.5.11"),
-        nix_setup="uv venv /app/.venv && . /app/.venv/bin/activate && uv pip install mypy==2.3.1 setuptools==84.0.0 ast-serialize==0.9.0 librt==0.15.0 mypy-extensions==1.1.0 pathspec==1.1.1 typing-extensions==4.16.0",
+        nix_setup="uv venv .venv && . .venv/bin/activate && uv pip install mypy==2.3.1 setuptools==84.0.0 ast-serialize==0.9.0 librt==0.15.0 mypy-extensions==1.1.0 pathspec==1.1.1 typing-extensions==4.16.0",
         file="leibniz_mypyc.py",
         compile=(
-            '. /app/.venv/bin/activate && '
+            '. .venv/bin/activate && '
             "CFLAGS='-O3 -march=native -mtune=native -fomit-frame-pointer "
             "-fno-signed-zeros -fno-trapping-math -fassociative-math' "
             'mypyc leibniz_mypyc.py && python -c "import leibniz_mypyc"'
         ),
         # Importing only loads the compiled extension; main() runs the benchmark.
         # Use double quotes to avoid conflict with hyperfine's single quotes.
-        run='. /app/.venv/bin/activate && python -c "import leibniz_mypyc; leibniz_mypyc.main()"',
+        run='. .venv/bin/activate && python -c "import leibniz_mypyc; leibniz_mypyc.main()"',
         version_cmd="python --version",
         base="python",
         category="compiled",

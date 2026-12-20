@@ -96,6 +96,7 @@ jobs:
         env:
           TARGET: ${{ matrix.target }}
           ROUNDS: ${{ inputs.rounds || '7 1000000' }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/smoke_target.py "$TARGET" --rounds "$ROUNDS" --output smoke-results
       - uses: actions/upload-artifact@v4
         if: always()

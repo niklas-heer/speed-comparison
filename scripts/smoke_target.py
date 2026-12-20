@@ -36,10 +36,12 @@ mkdir -p /tmp/bootstrap
 cd /tmp/bootstrap
 devbox init
 devbox add python3@3.12.8
-devbox run -- sh -c 'command -v python3' | tail -n1 > /tmp/python-path
+out="$(devbox run -- sh -c 'command -v python3')"
+python_bin="$(printf '%s\n' "$out" | tail -n1)"
+test -x "$python_bin"
 for rounds in $ROUNDS; do
   echo "::group::$TARGET with $rounds rounds"
-  "$(cat /tmp/python-path)" /workspace/repo/pipeline/native.py "$TARGET" \
+  "$python_bin" /workspace/repo/pipeline/native.py "$TARGET" \
     --rounds "$rounds" --workspace "/tmp/app-$rounds" --output "/workspace/results/$rounds"
   echo "::endgroup::"
 done
@@ -78,6 +80,10 @@ def main() -> int:
     command = [
         "docker", "run", "--rm",
         "-e", f"TARGET={args.target}", "-e", "ROUNDS=" + " ".join(rounds),
+    ]
+    if token := os.environ.get("GITHUB_TOKEN"):
+        command += ["-e", f"NIX_CONFIG=access-tokens = github.com={token}"]
+    command += [
         "-v", f"{ROOT}:/workspace/repo:ro", "-v", f"{output}:/workspace/results",
         os.environ.get("DEVBOX_IMAGE", DEFAULT_DEVBOX_IMAGE), "sh", "-ec", CONTAINER_SCRIPT,
     ]
