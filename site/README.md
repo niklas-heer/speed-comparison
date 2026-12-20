@@ -21,6 +21,19 @@ Every `/history/...`, `/report-images/...`, `/report-evidence/...`, `/runs/...`,
 `/results/...`, and `/journal/...` URL stays intact on both hosts. Published Git
 snapshots remain the portable source of truth.
 
+## Refresh the README banner and tab icon
+
+Run these commands from `site/` with Playwright Chromium and ImageMagick installed.
+The banner uses the same artwork and local fonts as the homepage. The tab icon
+uses a simplified π so the strokes stay visible at 16 pixels.
+
+```sh
+npx playwright screenshot --viewport-size 2400,688 \
+  "file://$PWD/scripts/readme-banner.html" ../assets/readme-banner.png
+magick -background none -density 384 public/favicon.svg \
+  -define icon:auto-resize=48,32,16 public/favicon.ico
+```
+
 ## Daily totals
 
 The site can report seven fixed actions, each at most once per visible page load:

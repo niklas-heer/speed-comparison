@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Speed Comparison</title>
+<style>
+  @font-face {
+    font-family: Inter;
+    src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2");
+  }
+  @font-face {
+    font-family: Mono;
+    src: url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2");
+  }
+  body {
+    zoom: 2;
+    margin: 0;
+    width: 1200px;
+    height: 344px;
+    color: #f8f8fa;
+    background:
+      radial-gradient(ellipse 290px 240px at 85% 26%, #8832ff30, transparent),
+      radial-gradient(ellipse 340px 220px at 75% 73%, #ff533224, transparent),
+      #0c0c10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(#aca4c959 1px, transparent 1px) center / 16px 16px;
+    mask-image: linear-gradient(90deg, transparent 42%, black 84%);
+  }
+  main {
+    margin-left: 60px;
+    position: relative;
+  }
+  header {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+    font: 520 16px Mono;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #ff916b;
+  }
+  h1 {
+    margin: 20px 0 26px;
+    font: 740 79px/1.1 Inter;
+    letter-spacing: -.06em;
+  }
+  span {
+    background: linear-gradient(105deg, #ff9850, #ff6250 55%, #ff4d90);
+    background-clip: text;
+    color: transparent;
+  }
+  p {
+    margin: 0;
+    color: #c4c2d0;
+    font: 450 21px Mono;
+  }
+  .art {
+    margin-right: 47px;
+    position: relative;
+  }
+</style>
+<main>
+  <header><img src="../public/mark.svg" width="45" alt="">Single-threaded benchmark</header>
+  <h1>Speed <span>Comparison</span></h1>
+  <p>π ≈ 4 × (1 − 1/3 + 1/5 − 1/7 + …)</p>
+</main>
+<img class="art" src="../public/pi.svg" width="395" alt="">
+</html>

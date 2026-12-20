@@ -1,5 +1,23 @@
 import { test, expect } from "@playwright/test";
 import { latest, runData } from "../src/lib/results.mjs";
+
+test("the tab icon and its fallback both load on a nested page", async ({ page }) => {
+  await page.goto("/methodology/");
+  const icons = page.locator('link[rel="icon"]');
+  await expect(icons).toHaveCount(2);
+  for (const extension of ["svg", "ico"]) {
+    const icon = page.locator(`link[rel="icon"][href*=".${extension}"]`);
+    const size = await icon.evaluate(async (link) => {
+      const image = new Image();
+      image.src = link.href;
+      await image.decode();
+      return [image.naturalWidth, image.naturalHeight];
+    });
+    expect(size[0]).toBeGreaterThanOrEqual(16);
+    expect(size[1]).toBe(size[0]);
+  }
+});
+
 test("filter, sort, inspect provenance and download original evidence", async ({
   page,
 }, testInfo) => {

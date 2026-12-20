@@ -1,6 +1,4 @@
-# Speed Comparison
-
-<img align="right" src="site/public/pi.svg" alt="" width="175">
+# [![Speed Comparison](assets/readme-banner.png)](https://speed-comparison.nheer.io/)
 
 [![CI](https://github.com/niklas-heer/speed-comparison/actions/workflows/ci.yml/badge.svg)](https://github.com/niklas-heer/speed-comparison/actions/workflows/ci.yml)
 

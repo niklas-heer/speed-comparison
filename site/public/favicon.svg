@@ -1,5 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 32">
-  <path fill="#9564ff" d="M0 29 11 3h8L8 29z"/>
-  <path fill="#ff407f" d="M11.5 29 22.5 3h8l-11 26z"/>
-  <path fill="#ff6a3d" d="M23 29 34 3h8L31 29z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="64" height="64" viewBox="0 0 64 64">
+  <title>Speed Comparison</title>
+  <defs>
+    <linearGradient id="face" x1="0" y1="0" x2=".45" y2="1">
+      <stop stop-color="#ffab51"/>
+      <stop offset=".48" stop-color="#ff683d"/>
+      <stop offset="1" stop-color="#ff377d"/>
+    </linearGradient>
+    <path id="pi" d="M5 29Q7 17 18 17H53L51 25H45L42 38Q40 45 50 42L48 50Q29 55 33 37L36 25H27Q24 41 18 51H7Q15 39 18 25Q13 25 11 29Z"/>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#100e18"/>
+  <use xlink:href="#pi" x="6" y="-6" fill="#9564ff"/>
+  <use xlink:href="#pi" x="3" y="-3" fill="#ed3daa"/>
+  <use xlink:href="#pi" fill="url(#face)"/>
 </svg>
