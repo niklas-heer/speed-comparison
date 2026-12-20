@@ -229,8 +229,8 @@ def plot_results(
     df = df.sort_values("median").copy()
     count = len(df)
     height = max(7, count * 0.30 + 3.3)
-    bg, ink, muted = "#f5f4ed", "#203e36", "#596e64"
-    colors = {"default": "#467762", "simd": "#cf682e", "relaxed": "#79669e"}
+    bg, ink, muted = "#fafafd", "#14141c", "#595966"
+    colors = {"default": "#7960db", "simd": "#f35a27", "relaxed": "#d43179"}
     with plt.rc_context({"font.family": "DejaVu Sans", "savefig.facecolor": bg}):
         fig, ax = plt.subplots(figsize=(15, height))
         fig.patch.set_facecolor(bg)
@@ -310,7 +310,7 @@ def plot_results(
         ax.xaxis.set_major_locator(LogLocator(base=10))
         ax.xaxis.set_major_formatter(FuncFormatter(lambda value, _: format_time(value)))
         ax.tick_params(axis="x", labelsize=9, colors=muted)
-        ax.grid(axis="x", which="major", color="#c8d0c6", linewidth=0.7)
+        ax.grid(axis="x", which="major", color="#d4d4de", linewidth=0.7)
         ax.set_axisbelow(True)
         for spine in ax.spines.values():
             spine.set_visible(False)

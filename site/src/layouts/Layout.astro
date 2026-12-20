@@ -1,4 +1,6 @@
 ---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/geist-mono";
 import "../styles/global.css";
 const {
   title = "Speed comparison",
@@ -24,7 +26,7 @@ const shareImage = Astro.site
       content="width=device-width, initial-scale=1"
     /><meta name="description" content={description} /><meta
       name="theme-color"
-      content="#111a17"
+      content="#0c0c10"
     /><title>{title} · Speed comparison</title>{
       canonicalUrl && <link rel="canonical" href={canonicalUrl} />
     }<meta property="og:type" content="website" />{
@@ -47,7 +49,7 @@ const shareImage = Astro.site
         }
       } catch { /* The default works even when storage is unavailable. */ }
       document.querySelector('meta[name="theme-color"]').content =
-        document.documentElement.dataset.theme === "light" ? "#f5f4ee" : "#111a17";
+        document.documentElement.dataset.theme === "light" ? "#fafafd" : "#0c0c10";
     </script>
     </head
   >
@@ -56,9 +58,8 @@ const shareImage = Astro.site
       class="site-header"
     >
       <a class="brand" href="/" aria-label="Speed comparison home"
-        ><span class="brand-mark">s<span>c</span></span><span
-          >speed<br />comparison<span class="brand-dot">.</span></span
-        ></a
+        ><img src="/favicon.svg" width="39" height="30" alt="" />
+        Speed Comparison</a
       ><nav aria-label="Main navigation">
         {
           [
@@ -87,7 +88,7 @@ const shareImage = Astro.site
       </button><a
         class="github-link"
         href="https://github.com/niklas-heer/speed-comparison"
-        data-count="github">View source ↗</a></div>
+        data-count="github">GitHub <span aria-hidden="true">↗</span></a></div>
     </header>
     <script is:inline>
       const themeToggle = document.querySelector(".theme-toggle");
@@ -96,7 +97,7 @@ const shareImage = Astro.site
         const label = `Switch to ${isDark ? "light" : "dark"} theme`;
         themeToggle.setAttribute("aria-label", label);
         themeToggle.title = label;
-        document.querySelector('meta[name="theme-color"]').content = isDark ? "#111a17" : "#f5f4ee";
+        document.querySelector('meta[name="theme-color"]').content = isDark ? "#0c0c10" : "#fafafd";
       };
       updateThemeControl();
       themeToggle.hidden = false;
@@ -108,7 +109,7 @@ const shareImage = Astro.site
       });
     </script>
     <main id="main" data-page-count={pageCount}><slot /></main><footer>
-      <div class="footer-title">Speed comparison · A single-threaded π benchmark</div><div
+      <div class="footer-title"><img src="/favicon.svg" width="30" height="23" alt="" /> Speed Comparison</div><div
         class="footer-bottom"
       >
         <span
@@ -118,7 +119,7 @@ const shareImage = Astro.site
             href="https://github.com/niklas-heer/speed-comparison/blob/master/LICENSE"
             data-count="github"
             >MIT licensed</a
-          > · <a href="https://youtu.be/MXUVgy7btSo" data-count="video">Watch the 59-second film</a> · <a href="https://nheer.io/?v=1">More projects</a></span>
+          > · <a href="/font-licenses.txt">Font licenses</a> · <a href="https://youtu.be/MXUVgy7btSo" data-count="video">Watch the 59-second film</a> · <a href="https://nheer.io/?v=1">More projects</a></span>
       </div><p class="footer-counts">
         This site keeps daily totals of page loads, comparisons, source views,
         methodology visits and clicks on downloads, GitHub and the video.

@@ -22,7 +22,7 @@
   background: var(--white);
 }
 .story-card:hover {
-  border-color: var(--orange);
+  border-color: var(--accent);
 }
 .story-card-copy {
   padding: 32px;
@@ -87,8 +87,7 @@
   gap: 15px;
   color: var(--muted);
   font:
-    9px/1.6 "IBM Plex Mono",
-    monospace;
+    9px/1.6 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.7px;
 }
@@ -103,7 +102,7 @@
 }
 .art-focus {
   fill: var(--badge);
-  stroke: var(--orange);
+  stroke: var(--accent);
   stroke-width: 2;
 }
 .art-ink {
@@ -114,8 +113,7 @@
 .journal-art text {
   fill: var(--ink);
   font:
-    24px "IBM Plex Mono",
-    monospace;
+    24px var(--font-mono);
 }
 .journal-art .art-label {
   fill: var(--muted);
@@ -124,18 +122,18 @@
 }
 .journal-art .art-number {
   font:
-    48px "Manrope",
+    48px "Inter Variable",
     sans-serif;
 }
 .journal-art .art-formula {
   font:
     italic 98px Georgia,
     serif;
-  fill: var(--orange);
+  fill: var(--accent);
 }
 .art-dot,
 .art-median {
-  fill: var(--orange) !important;
+  fill: var(--accent) !important;
 }
 .art-bar {
   fill: var(--bar);
@@ -212,10 +210,9 @@
   text-underline-offset: 4px;
 }
 .story-toc a span {
-  color: var(--orange);
+  color: var(--accent);
   font:
-    10px/2 "IBM Plex Mono",
-    monospace;
+    10px/2 var(--font-mono);
 }
 .story-prose {
   min-width: 0;
@@ -261,12 +258,12 @@
 .story-prose blockquote {
   margin: 38px 0;
   max-width: 690px;
-  border-left: 3px solid var(--orange);
+  border-left: 3px solid var(--accent);
   padding: 8px 0 8px 26px;
 }
 .story-prose blockquote p {
   font:
-    500 25px/1.5 "Manrope",
+    500 25px/1.5 "Inter Variable",
     sans-serif;
   letter-spacing: -0.6px;
   margin: 0;
@@ -290,7 +287,7 @@
 }
 .story-next strong {
   font:
-    500 24px/1.35 "Manrope",
+    500 24px/1.35 "Inter Variable",
     sans-serif;
   letter-spacing: -0.6px;
   display: block;
@@ -299,7 +296,7 @@
   position: absolute;
   right: 0;
   bottom: 0;
-  color: var(--orange);
+  color: var(--accent);
 }
 .story-next a:hover strong {
   text-decoration: underline;
@@ -331,7 +328,7 @@
 }
 .explainer h4 {
   font:
-    500 20px/1.4 "Manrope",
+    500 20px/1.4 "Inter Variable",
     sans-serif;
   letter-spacing: -0.5px;
   margin: 0 0 12px;
@@ -350,10 +347,9 @@
   color: var(--muted);
 }
 .figure-tag {
-  color: var(--orange);
+  color: var(--accent);
   font:
-    11px/1.6 "IBM Plex Mono",
-    monospace;
+    11px/1.6 var(--font-mono);
   white-space: nowrap;
 }
 .figure-control {
@@ -368,7 +364,7 @@
   flex-shrink: 0;
 }
 .figure-control:hover {
-  border-color: var(--orange);
+  border-color: var(--accent);
 }
 .pipeline-track {
   padding: 0;
@@ -413,14 +409,13 @@
   opacity: 1;
 }
 .pipeline-track button[aria-pressed="true"] {
-  border-color: var(--orange);
+  border-color: var(--accent);
   background: var(--notice);
 }
 .pipeline-track .step-number {
   display: block;
   font:
-    10px "IBM Plex Mono",
-    monospace;
+    10px var(--font-mono);
   color: var(--muted);
   margin-bottom: 8px;
 }
@@ -463,7 +458,7 @@
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent);
   top: -2px;
 }
 .is-playing .is-active .flow-connector i {
@@ -586,9 +581,9 @@
 .work-total strong {
   display: block;
   font:
-    500 29px/1.2 "Manrope",
+    500 29px/1.2 "Inter Variable",
     sans-serif;
-  color: var(--orange);
+  color: var(--accent);
 }
 .work-total small {
   display: block;
@@ -609,13 +604,12 @@
 }
 .evidence-sample strong {
   font:
-    11px "IBM Plex Mono",
-    monospace;
+    11px var(--font-mono);
   text-align: right;
 }
 .evidence-sample small {
   font-size: 10px;
-  color: var(--orange);
+  color: var(--accent);
 }
 .evidence-bar {
   height: 8px;
@@ -628,7 +622,7 @@
   border-radius: 1px;
 }
 .median-sample .evidence-bar i {
-  background: var(--orange);
+  background: var(--accent);
 }
 .evidence-links {
   display: grid;
@@ -643,7 +637,7 @@
   border-radius: 5px;
 }
 .evidence-links a:hover {
-  border-color: var(--orange);
+  border-color: var(--accent);
 }
 .evidence-links strong {
   display: block;
@@ -665,7 +659,7 @@
   overflow: hidden;
 }
 .share-0 {
-  background: var(--orange);
+  background: var(--accent);
 }
 .share-1 {
   background: var(--bar);
@@ -694,8 +688,7 @@
 .workload-legend strong {
   margin-left: auto;
   font:
-    12px "IBM Plex Mono",
-    monospace;
+    12px var(--font-mono);
 }
 .evolution {
   list-style: none;
@@ -716,20 +709,19 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: var(--orange);
+  background: var(--accent);
   box-shadow: 0 0 0 5px var(--paper);
 }
 .evolution .planned::before {
   background: var(--paper);
-  border: 1px solid var(--orange);
+  border: 1px solid var(--accent);
 }
 .evolution time,
 .evolution .milestone-date {
   display: block;
-  color: var(--orange);
+  color: var(--accent);
   font:
-    10px/1.8 "IBM Plex Mono",
-    monospace;
+    10px/1.8 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.7px;
   margin-bottom: 8px;
@@ -737,7 +729,7 @@
 .evolution strong {
   display: block;
   font:
-    500 20px/1.4 "Manrope",
+    500 20px/1.4 "Inter Variable",
     sans-serif;
   margin-bottom: 7px;
 }
@@ -760,9 +752,9 @@
 .cache-comparison strong {
   display: block;
   font:
-    500 34px "Manrope",
+    500 34px "Inter Variable",
     sans-serif;
-  color: var(--orange);
+  color: var(--accent);
 }
 .cache-comparison span {
   display: block;

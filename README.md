@@ -1,4 +1,6 @@
-# Speed comparison
+# Speed Comparison
+
+<img align="right" src="site/public/pi.svg" alt="" width="175">
 
 [![CI](https://github.com/niklas-heer/speed-comparison/actions/workflows/ci.yml/badge.svg)](https://github.com/niklas-heer/speed-comparison/actions/workflows/ci.yml)
 

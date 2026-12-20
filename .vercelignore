@@ -1,6 +1,8 @@
 *
 !site
 !site/**
+!icons
+!icons/*.png
 !docs
 !docs/history
 !docs/history/**

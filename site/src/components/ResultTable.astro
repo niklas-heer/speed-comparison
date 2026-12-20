@@ -1,6 +1,19 @@
 ---
 import { timing, recordedTiming } from "../lib/results.mjs";
 const { results, runId, interactive = true } = Astro.props;
+const icons = import.meta.glob<ImageMetadata>("../../../icons/*.png", {
+  eager: true,
+  import: "default",
+});
+const aliases: Record<string, string> = {
+  cpp: "cplusplus", objc: "objectivec", sbcl: "lisp", deno: "denojs",
+  cpython: "python", mypyc: "python", pypy: "python", micropython: "python",
+  luajit: "lua",
+};
+const iconFor = (target: string) => {
+  const [base] = target.split("-");
+  return icons[`../../../icons/${aliases[base] ?? base}.png`];
+};
 const methods = {
   "leibniz-series": "Direct terms",
   "paired-terms": "Paired terms",
@@ -14,7 +27,10 @@ const methods = {
       <>
         <label class="search-label">
           <>
-            <span>⌕</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="7" />
+              <path d="m16 16 5 5" />
+            </svg>
             <input
               id="search"
               type="search"
@@ -103,7 +119,11 @@ const methods = {
               <td>
                 <a class="result-link" href={`/results/${runId}/${r.target}/`}>
                   <>
-                    <span class="language-symbol" aria-hidden="true">{r.name.slice(0, 2)}</span>
+                    <span class="language-symbol" aria-hidden="true">
+                      {iconFor(r.target) ? (
+                        <img src={iconFor(r.target).src} width="21" height="21" alt="" loading="lazy" />
+                      ) : r.name.slice(0, 2)}
+                    </span>
                     <span>
                       <>
                         <strong>{r.name}</strong>

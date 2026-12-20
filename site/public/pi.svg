@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 540 400" fill="none">
+  <title>Pi in layers of orange, pink and violet</title>
+  <defs>
+    <path id="pi" d="M39 219C51 165 80 135 137 135H390L376 190H329L305 281C299 307 306 316 329 316C341 316 355 311 372 303L357 359C341 369 321 375 299 375C243 375 221 344 235 287L260 190H194C179 269 159 323 128 369H47C81 322 107 264 122 191C99 191 84 200 75 219Z"/>
+    <linearGradient id="face" x1="0.22" y1="0" x2="0.56" y2="1">
+      <stop stop-color="#ffab51"/>
+      <stop offset=".38" stop-color="#ff6637"/>
+      <stop offset=".72" stop-color="#ff4150"/>
+      <stop offset="1" stop-color="#ff347a"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2=".42" y2="1">
+      <stop stop-color="#ffd59b"/>
+      <stop offset="1" stop-color="#ff6f94"/>
+    </linearGradient>
+    <pattern id="screen" width="3" height="3" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".65" fill="#460822" opacity=".23"/>
+    </pattern>
+  </defs>
+  <g stroke-width="2" stroke-linejoin="round" fill="#150e24">
+    <use xlink:href="#pi" x="125" y="-110" stroke="#483ba6"/>
+    <use xlink:href="#pi" x="120" y="-105.6" stroke="#5845d2"/>
+    <use xlink:href="#pi" x="115" y="-101.2" stroke="#7457ff"/>
+    <use xlink:href="#pi" x="110" y="-96.8" stroke="#815aff"/>
+    <use xlink:href="#pi" x="105" y="-92.4" stroke="#9858ff"/>
+    <use xlink:href="#pi" x="100" y="-88" stroke="#ab54fc"/>
+    <use xlink:href="#pi" x="95" y="-83.6" stroke="#bc4ffc"/>
+    <use xlink:href="#pi" x="90" y="-79.2" stroke="#cb4af3"/>
+    <use xlink:href="#pi" x="85" y="-74.8" stroke="#d647e9"/>
+    <use xlink:href="#pi" x="80" y="-70.4" stroke="#e142de"/>
+    <use xlink:href="#pi" x="75" y="-66" stroke="#ea3ed1"/>
+    <use xlink:href="#pi" x="70" y="-61.6" stroke="#f239c4"/>
+    <use xlink:href="#pi" x="65" y="-57.2" stroke="#f835b7"/>
+    <use xlink:href="#pi" x="60" y="-52.8" stroke="#ff31aa"/>
+    <use xlink:href="#pi" x="55" y="-48.4" stroke="#ff309d"/>
+    <use xlink:href="#pi" x="50" y="-44" stroke="#ff3090"/>
+    <use xlink:href="#pi" x="45" y="-39.6" stroke="#ff3283"/>
+    <use xlink:href="#pi" x="40" y="-35.2" stroke="#ff3576"/>
+    <use xlink:href="#pi" x="35" y="-30.8" stroke="#ff396a"/>
+    <use xlink:href="#pi" x="30" y="-26.4" stroke="#ff405f"/>
+    <use xlink:href="#pi" x="25" y="-22" stroke="#ff4754"/>
+    <use xlink:href="#pi" x="20" y="-17.6" stroke="#ff4e4b"/>
+    <use xlink:href="#pi" x="15" y="-13.2" stroke="#ff5843"/>
+    <use xlink:href="#pi" x="10" y="-8.8" stroke="#ff623c"/>
+    <use xlink:href="#pi" x="5" y="-4.4" stroke="#ff6c36"/>
+    <use xlink:href="#pi" fill="url(#face)" stroke="url(#edge)" stroke-width="1.25"/>
+    <use xlink:href="#pi" fill="url(#screen)"/>
+  </g>
+</svg>

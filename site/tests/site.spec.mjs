@@ -2,12 +2,13 @@ import { test, expect } from "@playwright/test";
 import { latest, runData } from "../src/lib/results.mjs";
 test("filter, sort, inspect provenance and download original evidence", async ({
   page,
-}) => {
+}, testInfo) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page.locator("h1")).toContainText(`${latest.languages} ways`);
-  await expect(page.locator(".hero")).toContainText("Leibniz series");
+  await expect(page.locator(".hero")).toContainText("terms of the Leibniz series");
+  await expect.poll(() => page.locator(".pi-art img").evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
   await page.locator(".share-chart img").scrollIntoViewIfNeeded();
   await expect(page.locator(".share-chart img")).toBeVisible();
   await expect
@@ -20,6 +21,11 @@ test("filter, sort, inspect provenance and download original evidence", async ({
   );
   await page.goto("/runs/2026-09-05T193245/");
   await expect(page.locator(".run-duration")).toContainText("5h 18m 46s");
+  if (testInfo.project.name === "desktop") {
+    const rustIcon = page.locator('a[href$="/rust-simd/"] img');
+    await rustIcon.scrollIntoViewIfNeeded();
+    await expect.poll(() => rustIcon.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  }
   await expect(page.locator("#result-rows tr:visible")).toHaveCount(75);
   await page.getByRole("searchbox").fill("go@1.25.5");
   await expect(page.locator("#result-rows tr:visible")).toHaveCount(1);
@@ -179,7 +185,7 @@ test("dark is the default and the reader's theme survives navigation", async ({
   await expect(token).not.toHaveCSS("color", lightToken);
   await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
     "content",
-    "#111a17",
+    "#0c0c10",
   );
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");

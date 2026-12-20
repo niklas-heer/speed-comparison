@@ -1,7 +1,7 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import ResultTable from "../components/ResultTable.astro";
-import { current, latest, runData, timing, duration } from "../lib/results.mjs";
+import { current, latest, runData, timing } from "../lib/results.mjs";
 
 const first = current.results[0];
 const environment = first?.raw?.Environment ?? {};
@@ -29,66 +29,66 @@ const longest = Math.max(...variants.map((r) => r.median));
 
 <Layout title="A single-threaded π benchmark">
   <section class="hero">
-    <div>
-      <p class="eyebrow"><span class="status-dot"></span>Single-threaded benchmark</p>
-      <h1>{current.results.length} ways to<br />approximate <em>π</em></h1>
+    <div class="hero-copy">
+      <p class="eyebrow">Single-threaded benchmark</p>
+      <h1>One formula.<br /><em>{current.results.length} ways</em> to run it.</h1>
       <p class="hero-description">
-        In the latest run, each program evaluated {terms ? `${terms} terms` : "terms"} of the Leibniz series
-        on one thread. We build before timing. Startup and just-in-time compilation count toward the time.
-      </p>
-      <p class="hero-scope">
-        Each result describes one program on one machine.
-        It can’t tell you which language will run your application fastest.
+        Each program approximates π on one thread using
+        {terms ? ` ${terms} terms` : " terms"} of the Leibniz series.
+        These timings can’t tell you which language will run your application fastest.
       </p>
       <div class="hero-actions">
-        <a class="button" href="#results">Compare results <span aria-hidden="true">↓</span></a>
-        <a class="text-link" href="/methodology/">How we measure ↗</a>
+        <a class="button" href="#results">
+          Compare results
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M10 3v14m-6-6 6 6 6-6"/>
+          </svg>
+        </a>
+        <a class="text-link" href="/methodology/">How we measure <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-    <aside class="hero-figure" aria-labelledby="example-title">
-      <div class="figure-top">
-        <span class="eyebrow">From the 5 Sep 2026 run</span>
-        <span class="mono">1 billion terms</span>
-      </div>
-      <div class="formula" aria-label="Pi is approximately four times the sum of alternating odd reciprocals" role="math">
-        <em>π</em> ≈ 4 (1 −
-        <span class="fraction"><span>1</span><span>3</span></span> +
-        <span class="fraction"><span>1</span><span>5</span></span> −
-        <span class="fraction"><span>1</span><span>7</span></span> + …)
-      </div>
-      <h2 id="example-title">Two loops in Rust</h2>
-      <p>Both used Rust {variants[0].version} with the same compiler flags.
-        The SIMD loop processes several values per instruction and keeps multiple sums in parallel.</p>
-      <div class="mini-chart">
-        {variants.map((r) => (
-          <a href={`/results/${example.id}/${r.target}/#source`}>
-            <span>{r.name} ↗</span>
-            <strong class="mono">{timing(r.median)}</strong>
-            <span class="track"><span style={`width:${100 * r.median / longest}%`}></span></span>
-          </a>
-        ))}
-      </div>
-      <p class="figure-caption">Median of three executions. Select a loop to read its source.</p>
-    </aside>
+    <figure class="pi-art">
+      <img src="/pi.svg" width="540" height="400" alt="" fetchpriority="high" />
+      <figcaption class="mono">π ≈ 4 × (1 − 1/3 + 1/5 − 1/7 + …)</figcaption>
+    </figure>
   </section>
+  <aside class="example" aria-labelledby="example-title">
+    <div>
+      <h2 id="example-title">Why the implementation matters</h2>
+      <p>These Rust loops used the same compiler and flags. The SIMD version
+        processes several values per instruction and keeps multiple sums in parallel.
+        Select either loop to see its source.</p>
+    </div>
+    <div class="mini-chart">
+      <div class="chart-key mono">
+        <span>Rust {variants[0].version} · 5 Sep 2026</span>
+        <span>Median time</span>
+      </div>
+      {variants.map((r) => (
+        <a href={`/results/${example.id}/${r.target}/#source`}>
+          <span>{r.name} <span aria-hidden="true">↗</span></span>
+          <span class="track"><span style={`width:${100 * r.median / longest}%`}></span></span>
+          <strong class="mono">{timing(r.median)}</strong>
+        </a>
+      ))}
+    </div>
+  </aside>
   <section id="results" class="section">
     <div class="section-title">
       <div>
-        <p class="eyebrow">Latest published run · {dateLabel}</p>
-        <h2>Compare implementations</h2>
+        <h2>Benchmark results</h2>
+        <div class="run-strip">
+          <time datetime={latest.id.slice(0, 10)}>{dateLabel}</time>
+          <span>{environment.arch ?? "Architecture not recorded"}{latest.id === "2026-09-05T193245"
+            ? " shared VM" : virtualized ? " virtual machine" : ""}</span>
+          {uniformSamples && <span>{sampleCount} samples per program</span>}
+        </div>
       </div>
       <a class="text-link" href={`/runs/${latest.id}/`}>Run details and downloads ↗</a>
     </div>
-    <div class="run-strip">
-      <span>{environment.arch ?? "Architecture not recorded"}{latest.id === "2026-09-05T193245"
-        ? " · shared virtual machine" : virtualized ? " · virtual machine" : ""}</span>
-      {uniformSamples && <span>{sampleCount} timed executions per program</span>}
-      {current.execution.elapsed_seconds != null && <span>{duration(current.execution.elapsed_seconds)} for the whole run</span>}
-    </div>
     <p class="reading-note">
-      Open a program to see its source, build commands and individual times.
-      Small gaps can be noise.{" "}
-      <a class="text-link" href="/methodology/#methods">What do the labels mean? ↗</a>
+      We build before timing. Startup and just-in-time compilation count toward the time. Small gaps can be noise.{" "}
+      <a href="/methodology/#methods">Guide to the labels</a>
     </p>
     <ResultTable results={current.results} runId={latest.id} />
   </section>
