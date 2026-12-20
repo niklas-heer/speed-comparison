@@ -20,7 +20,7 @@ flowchart LR
     Dagger --> Samples[Fresh benchmark samples]
     Samples --> S3[Immutable result bundles in object storage]
     S3 --> Published[Validated published Git snapshot]
-    Published --> Index[Private Postgres archive and run index]
+    Published --> Index[Private Cloudflare D1 + R2 archive and run index]
     Published --> Astro[Astro static build and browser checks]
     Astro --> Site[Public static site and downloadable data]
 ```
@@ -157,9 +157,9 @@ measurement protocol tests, has 137 passing cases at this design revision.
 ## Results, database and website
 
 Follow nheer.io's separation between private data access and tested static deployment.
-An Astro build reads a validated snapshot in the cluster, emits static assets and
+An Astro build reads a validated snapshot, emits static assets and
 public JSON/CSV, passes browser checks, and only then publishes. Browsers never need
-Postgres credentials. A website change rebuilds the website, not the benchmarks.
+database credentials. A website change rebuilds the website, not the benchmarks.
 The Astro site now serves these snapshots from a Cloudflare Worker at
 https://speed-comparison.nheer.io/ (Vercel fallback), and the GitHub Pages address
 redirects there. It must keep preserving historical links and downloadable datasets.
@@ -172,7 +172,11 @@ runner identity, per-sample times/exit codes/output checks, timestamps and workl
 status. Check that generated result bundles remain retrievable before promoting a
 public snapshot. A version label without its resolved environment is insufficient.
 
-Use a private `speed_comparison` database on the existing Postgres cluster with
+(Updated December 2026: the archive moved from the homelab Postgres cluster to
+Cloudflare D1 (`speed-comparison`) and R2 (`speed-comparison-archive`); see
+`site/README.md`.)
+
+Originally designed as a private `speed_comparison` database on the existing Postgres cluster with
 separate writer and read-only site roles. Start with a small schema:
 
 - `runs`: immutable revision, profile/protocol, environment, timestamps and status.

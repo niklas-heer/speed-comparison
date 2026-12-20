@@ -14,7 +14,7 @@ npm run dev
 If another project is using port 4321, run browser checks with
 `PLAYWRIGHT_PORT=4341 npm run test:browser`.
 
-Vercel uses `vercel.json` at the repository root. Keep that directory as its project root. It needs no PostgreSQL credential and stays active as a static
+Vercel uses `vercel.json` at the repository root. Keep that directory as its project root. It needs no archive credential and stays active as a static
 fallback at https://speed-comparison.vercel.app. The primary site runs at
 https://speed-comparison.nheer.io/ on a Cloudflare Worker named `speed-comparison`.
 Every `/history/...`, `/report-images/...`, `/report-evidence/...`, `/runs/...`,
@@ -81,8 +81,8 @@ The build includes the original snapshots, charts and workflow evidence.
    ```
 4. Verify the bundle with a dry run, then deploy with Wrangler 4.171.0:
    ```sh
-   npx --yes wrangler@4.171.0 deploy --config .wrangler/production.json --dry-run
-   npx --yes wrangler@4.171.0 deploy --config .wrangler/production.json
+   npx --yes wrangler@4.176.0 deploy --config .wrangler/production.json --dry-run
+   npx --yes wrangler@4.176.0 deploy --config .wrangler/production.json
    ```
 5. Open a historical run, filter the table and download a raw result. Compare
    the download with the matching file in `docs/history/`. Keep the Vercel site
@@ -114,25 +114,33 @@ These components use plain browser JavaScript, without a client UI framework.
 All explanations remain readable without JavaScript; reduced-motion readers get
 manual pipeline steps. Browser tests cover those paths and both colour themes.
 
-## Private Postgres archive
+## Cloudflare D1 + R2 archive
 
-The optional archive stores original artifacts as bytes and indexes raw target
-JSON in JSONB. It never publishes benchmark results and never promotes partial
-runs. Database failure does not prevent the site from serving existing snapshots.
+The optional private archive keeps every original snapshot file in the R2 bucket
+`speed-comparison-archive`, stored at `<run id>/<path>`. The D1 database
+`speed-comparison` indexes runs, artifact hashes and each target's raw JSON,
+including math mode, algorithm, explicit SIMD and precision. The archive never
+publishes results or promotes partial runs, and the site never reads it.
 
 ```sh
-npm run archive -- plan
-# Inside the homelab or over an operator port-forward, using 1Password-backed
-# PGHOST, PGPORT, PGDATABASE, PGUSER and PGPASSWORD environment variables:
-npm run archive -- import
+npm run archive -- plan    # local only: snapshots, file counts, raw results, digests
+npm run archive -- import  # apply archive.sql, upload new runs, write their rows
+npm run archive -- verify  # compare D1 and every R2 object with local snapshots
 ```
 
-`archive.sql` creates three application-owned tables. Import is transactional per
-snapshot, serialized with an advisory lock and idempotent. An existing run ID with
-different artifacts is rejected instead of overwritten. Repeated import checks
-stored artifact hashes against original bytes. The private database lives in the
-shared CNPG cluster and uses its existing backup policy. Git remains an independent
-recovery source. Never put database credentials into Vercel or client JavaScript.
+`import` and `verify` call `wrangler` through `npx` with your Wrangler login or a
+`CLOUDFLARE_API_TOKEN`. Set `CLOUDFLARE_D1_DATABASE` or `CLOUDFLARE_R2_BUCKET` to
+use other resources. Keep account IDs and tokens out of the repository.
+
+Archived snapshots are immutable. Import first checks every archived run against
+its local snapshot digest and its exact list of file paths, hashes, sizes and R2
+keys. Any difference stops the import with `Immutable snapshot changed` or
+`Archive integrity mismatch` before anything is uploaded or written. For a new run,
+all files reach R2 before D1 gets its rows, so an interrupted upload never looks
+complete. Repeated imports write nothing. D1 rejects statements over 100 KB, so
+import keeps each one under 80 KB. If a target's raw JSON would exceed that, D1
+stores it without the nested `DevboxLock` and marks it `"_raw_in_r2": true`; the
+untouched file stays in R2. Git remains an independent recovery source.
 
 ## Evidence and limitations
 

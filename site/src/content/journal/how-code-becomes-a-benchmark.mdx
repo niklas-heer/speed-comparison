@@ -93,7 +93,7 @@ Publication checks the bundle, derives the summary and commits a validated snaps
 
 ## The website lives downstream of the experiment
 
-Astro reads committed snapshots during its build. That produces static result pages, source views, charts and JSON/CSV downloads. Cloudflare serves those assets to your browser. The private Postgres archive is a separate index of historical data, not a live dependency of the public page.
+Astro reads committed snapshots during its build. That produces static result pages, source views, charts and JSON/CSV downloads. Cloudflare serves those assets to your browser. The private Cloudflare D1 and R2 archive is a separate index of historical data, not a live dependency of the public page.
 
 This separation proved useful in the September baseline: the original workflow completed measurement but failed during publication. The results could be recovered and published later without repeating the calculation. The [run page](/runs/2026-09-05T193245/) retains the original workflow clock and its scope.
 

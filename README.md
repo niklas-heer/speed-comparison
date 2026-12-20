@@ -181,7 +181,7 @@ flowchart TD
     Report --> Git["Published Git snapshots"]
     Git --> Astro["Astro static build"]
     Astro --> Browser["Website and downloads on Cloudflare Workers"]
-    Git --> Archive["Separate private Postgres archive"]
+    Git --> Archive["Separate private Cloudflare D1 + R2 archive"]
 ```
 
 [Language definitions](pipeline/languages.py) pair each program with its toolchain,

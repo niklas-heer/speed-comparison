@@ -203,10 +203,10 @@ runner checkpoint. The Argo adapter must supply and verify this identity and hol
 a global runner mutex; this CLI alone does not enable the suspended schedule.
 
 The separate Astro site builds from immutable published snapshots and deploys to
-the Cloudflare Worker, with the Vercel build as a fallback. The homelab Postgres
-archive indexes those snapshots for queries without
-putting a database request in the public page path. Publication, archive import
-and website deployment can each be retried without repeating measurements.
+the Cloudflare Worker, with the Vercel build as a fallback. The Cloudflare D1 and
+R2 archive (migrated from homelab Postgres in December 2026) indexes those snapshots
+for queries without putting a database request in the public page path. Publication,
+archive import and website deployment can each be retried without repeating measurements.
 
 Pass the same `RUNNER.json` with `benchmark.py --runner-environment RUNNER.json`.
 The runner checks required container-visible hardware/OS/cgroup fields, rounds,
