@@ -232,3 +232,18 @@ def test_exact_rounds_convention_and_approx_reciprocal_tolerance():
     assert check_finite_sum(
         {"CalculatedPi": f"{exact_33 + 8.3e-10:.16f}"}, "csharp-avx512", 32
     ) == "rounds+1"
+
+
+def test_parity_metadata_and_precompilation_contracts():
+    from result_metadata import methodology
+
+    for target in ("cpython-numpy", "r", "octave-vectorised"):
+        meta = methodology(target, LANGUAGES[target])
+        assert meta["Algorithm"] == "bounded-vector-sum"
+        assert meta["ExplicitSIMD"] is False
+
+    assert LANGUAGES["scala"].category == "compiled"
+    assert LANGUAGES["janet-compiled"].category == "interpreted"
+    for target in ("groovy", "clojure", "dart", "gleam"):
+        assert LANGUAGES[target].compile, f"{target} should precompile outside timing"
+    assert "--yjit-call-threshold=1" in LANGUAGES["ruby"].run

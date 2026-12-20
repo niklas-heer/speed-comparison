@@ -409,7 +409,7 @@ LANGUAGES: dict[str, Language] = {
         name="Odin",
         nixpkgs=("odin@2026-09",),
         file="leibniz.odin",
-        compile="odin build leibniz.odin -file -o:speed -no-bounds-check -disable-assert -out:leibniz",
+        compile="odin build leibniz.odin -file -o:speed -no-bounds-check -disable-assert -microarch:native -out:leibniz",
         run="./leibniz",
         version_cmd="odin version",
         base="odin",
@@ -432,7 +432,7 @@ LANGUAGES: dict[str, Language] = {
         name="Zig",
         nixpkgs=("zig@0.16.0",),
         file="leibniz.zig",
-        compile="zig build-exe -OReleaseFast leibniz.zig -fno-stack-check",
+        compile="zig build-exe -OReleaseFast -mcpu=native leibniz.zig -fno-stack-check",
         run="./leibniz",
         version_cmd="zig version",
         base="zig",
@@ -495,9 +495,9 @@ LANGUAGES: dict[str, Language] = {
         file="leibniz.d",
         compile=(
             # Avoid static link mode in nixpkgs hosted environments where libc static
-            # artifacts are not available by default.
-            # Keep codegen flags deterministic across hosts (no native CPU probing).
-            "ldc2 leibniz.d -of=leibniz -O3 -release -flto=thin -ffast-math"
+            # artifacts are not available by default. Match native CPU targeting used
+            # by other compiled targets (including D/GDC) on the fixed x86_64 worker.
+            "ldc2 leibniz.d -of=leibniz -O3 -release -flto=thin -ffast-math -mcpu=native"
         ),
         run="./leibniz",
         version_cmd="ldc2 --version",
@@ -563,7 +563,7 @@ LANGUAGES: dict[str, Language] = {
         name="Crystal",
         nixpkgs=("crystal@1.19.1",),
         file="leibniz.cr",
-        compile="crystal build leibniz.cr --release",
+        compile="crystal build leibniz.cr --release --mcpu=native",
         run="./leibniz",
         version_cmd="crystal -v",
         base="crystal",
@@ -704,17 +704,22 @@ LANGUAGES: dict[str, Language] = {
         name="Scala",
         nixpkgs=("scala-cli@1.17.1", "clang@21.1.8", "gcc@14.2.0"),
         file="leibniz.scala",
-        compile="scala-cli package leibniz.scala -o leibniz --native --native-mode release-full --power",
+        compile="scala-cli package leibniz.scala -o leibniz --native --native-mode release-full --native-compile=-march=native --power",
         run="./leibniz",
         version_cmd="scala-cli version --scala",
         base="scala",
-        category="jvm",
+        category="compiled",
     ),
     "clojure": Language(
         name="Clojure",
         nixpkgs=("clojure@1.12.6.1673", "jdk@25+36"),
         file="leibniz.clj",
-        run="clj leibniz.clj",
+        compile=(
+            "mkdir -p classes && "
+            'clj -Sdeps \'{:paths ["." "classes"]}\' -M -e "(binding [*compile-path* \\"classes\\"] (compile \'leibniz))" && '
+            "clj -Spath > .clj-cp"
+        ),
+        run='java -cp "classes:$(cat .clj-cp)" leibniz',
         version_cmd="clj --version",
         base="clojure",
         category="jvm",
@@ -723,7 +728,12 @@ LANGUAGES: dict[str, Language] = {
         name="Groovy",
         nixpkgs=("groovy@5.0.4", "jdk@25+36"),
         file="leibniz.groovy",
-        run="groovy leibniz.groovy",
+        compile=(
+            "groovyc leibniz.groovy && "
+            'groovy -e \'println(new File(System.getProperty("groovy.home"), "lib").listFiles()'
+            '.findAll { it.name.endsWith(".jar") }.collect { it.absolutePath }.join(":"))\' > .groovy-cp'
+        ),
+        run='java -cp ".:$(cat .groovy-cp)" Leibniz',
         version_cmd="groovy --version",
         base="groovy",
         category="jvm",
@@ -801,7 +811,8 @@ LANGUAGES: dict[str, Language] = {
         name="Ruby",
         nixpkgs=("ruby@4.0.7",),
         file="leibniz.rb",
-        run="ruby --yjit leibniz.rb",
+        # Single-entry script never reaches YJIT's default call threshold without threshold=1.
+        run="ruby --yjit --yjit-call-threshold=1 leibniz.rb",
         version_cmd="ruby --version",
         base="ruby",
         category="interpreted",
@@ -966,10 +977,10 @@ LANGUAGES: dict[str, Language] = {
         nixpkgs=("gleam@1.19.0", "erlang@27.2"),
         nix_setup="gleam new leibniz_app && cd leibniz_app && sed -i 's/\\[dependencies\\]/[dependencies]\\nsimplifile = \"~> 2.0\"/' gleam.toml && gleam deps download",
         file="leibniz.gleam",
-        # Build in leibniz_app, then run with output to /app level
-        compile="cp leibniz.gleam leibniz_app/src/leibniz_app.gleam && cp rounds.txt leibniz_app/ && cd leibniz_app && gleam build",
-        # Use subshell so cd doesn't affect pi.txt location for scmeta
-        run="(cd leibniz_app && gleam run)",
+        # Build in leibniz_app and symlink rounds.txt so later workload updates take effect.
+        compile="cp leibniz.gleam leibniz_app/src/leibniz_app.gleam && ln -sf ../rounds.txt leibniz_app/rounds.txt && cd leibniz_app && gleam build",
+        # Launch compiled BEAM modules directly via erl to avoid gleam run's per-run build check.
+        run='(cd leibniz_app && erl -noshell -pa build/dev/erlang/*/ebin -eval "leibniz_app:main(), halt().")',
         version_cmd="gleam --version",
         base="gleam",
         category="functional",
@@ -1014,7 +1025,9 @@ LANGUAGES: dict[str, Language] = {
         name="Dart",
         nixpkgs=("dart@3.13.0",),
         file="leibniz.dart",
-        run="dart run leibniz.dart",
+        # Precompile kernel bytecode outside timing while keeping JIT execution in the Dart VM.
+        compile="dart compile kernel leibniz.dart -o leibniz.dill",
+        run="dart leibniz.dill",
         version_cmd="dart --version",
         base="dart",
         category="interpreted",
@@ -1050,7 +1063,8 @@ LANGUAGES: dict[str, Language] = {
         run="./leibniz",
         version_cmd="janet -v",
         base="janet",
-        category="compiled",
+        # jpm quickbin bundles bytecode with the Janet VM rather than compiling to native code.
+        category="interpreted",
     ),
     "julia": Language(
         name="Julia",

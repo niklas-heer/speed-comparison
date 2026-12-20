@@ -20,7 +20,6 @@ EXPLICIT_SIMD = {
     "swift-simd",
     "sbcl-simd",
     "zig-simd",
-    "octave-vectorised",
 }
 SOURCE_RELAXED_MATH = {"zig", "zig-simd", "julia", "cpython-numba", "swift-relaxed"}
 # Approximate reciprocals refined by one Newton-Raphson step are not IEEE division.
