@@ -20,6 +20,8 @@ import {
   releaseTags,
   iconName,
   sourceLanguage,
+  isStandardComparison,
+  precisionLabel,
 } from "../src/lib/results.mjs";
 import { GET as fontLicenses } from "../src/pages/font-licenses.txt.ts";
 
@@ -161,6 +163,93 @@ test("search covers displayed versions, packages, flakes and release tags", () =
   assert.match(
     searchText({ name: "C", target: "c", summary: { nixpkgs: ["gcc@13"] } }),
     /gcc@13/,
+  );
+});
+
+test("the standard comparison is the direct, default-math, non-SIMD f64 cohort", () => {
+  const september = runData("2026-09-05T193245").results;
+  const standard = september.filter(isStandardComparison).map((r) => r.target);
+  // Checked against the recorded fields, not the helper, so the two cannot drift together.
+  const expected = september
+    .filter(
+      ({ raw }) =>
+        raw.MathMode === "compiler-default" &&
+        raw.Algorithm === "leibniz-series" &&
+        raw.ExplicitSIMD === false &&
+        raw.Precision !== "mixed-f32-f64",
+    )
+    .map((r) => r.target);
+  assert.deepEqual(standard, expected);
+  assert.equal(standard.length, 47);
+  for (const target of ["go", "rust", "java"])
+    assert.ok(standard.includes(target), target);
+  // Relaxed math, explicit SIMD, paired terms and batched sums all stay out.
+  for (const target of [
+    "c",
+    "rust-fastmath",
+    "rust-simd",
+    "zig-simd",
+    "swift",
+    "r",
+    "octave-vectorised",
+  ]) {
+    assert.ok(september.some((r) => r.target === target), target);
+    assert.ok(!standard.includes(target), target);
+  }
+  const base = {
+    math: "compiler-default",
+    algorithm: "leibniz-series",
+    simd: false,
+    precision: "f64",
+  };
+  assert.equal(isStandardComparison(base), true);
+  assert.equal(isStandardComparison({ ...base, precision: null }), true);
+  for (const change of [
+    { precision: "mixed-f32-f64" },
+    { math: "relaxed" },
+    { simd: true },
+    { algorithm: "paired-terms" },
+    { algorithm: "bounded-vector-sum" },
+    // Legacy rows that never recorded their methodology.
+    { math: "unrecorded" },
+    { algorithm: "unrecorded" },
+    { simd: null },
+  ])
+    assert.equal(isStandardComparison({ ...base, ...change }), false, JSON.stringify(change));
+});
+
+test("mixed precision rows get a badge, search terms and leave the standard cohort", () => {
+  const raw = (target, Precision) => ({
+    Target: target,
+    Median: "1.5s",
+    MathMode: "compiler-default",
+    Algorithm: "leibniz-series",
+    ExplicitSIMD: false,
+    Precision,
+  });
+  withFixture(
+    modernId,
+    {
+      summary: [row("goose"), row("go")],
+      raw: {
+        "goose.json": raw("goose", "mixed-f32-f64"),
+        "go.json": raw("go", "f64"),
+      },
+    },
+    (roots) => {
+      const { results } = runData(modernId, roots);
+      const goose = results.find((r) => r.target === "goose");
+      const go = results.find((r) => r.target === "go");
+      assert.equal(goose.precision, "mixed-f32-f64");
+      assert.equal(precisionLabel(goose.precision), "Mixed f32/f64");
+      assert.equal(precisionLabel(go.precision), null);
+      assert.equal(precisionLabel(null), null);
+      assert.equal(isStandardComparison(goose), false);
+      assert.equal(isStandardComparison(go), true);
+      for (const term of ["mixed-f32-f64", "mixed f32/f64", "mixed precision"])
+        assert.ok(searchText(goose).includes(term), term);
+      assert.ok(!searchText(go).includes("mixed"));
+    },
   );
 });
 

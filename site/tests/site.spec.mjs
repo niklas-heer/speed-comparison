@@ -111,6 +111,67 @@ test("method filters preserve the observed range and combine with SIMD", async (
   await expect(rows).toContainText("Batched sums");
 });
 
+test("the standard comparison filter narrows to like-for-like rows and composes", async ({ page }) => {
+  const run = runData("2026-09-05T193245");
+  const expected = run.results
+    .filter(
+      ({ raw }) =>
+        raw.MathMode === "compiler-default" &&
+        raw.Algorithm === "leibniz-series" &&
+        raw.ExplicitSIMD === false &&
+        raw.Precision !== "mixed-f32-f64",
+    )
+    .map((r) => r.target)
+    .sort();
+  await page.goto(`/runs/${run.id}/`);
+  const rows = page.locator("#result-rows tr:visible");
+  const toggle = page.getByRole("checkbox", { name: "Standard only" });
+  await expect(toggle).toHaveAccessibleDescription(/compiler-default math/);
+  await expect(page.locator(".standard-toggle")).toHaveAttribute("title", /no explicit SIMD/);
+  await expect(rows).toHaveCount(75);
+  await toggle.check();
+  await expect(rows).toHaveCount(expected.length);
+  await expect(page.locator("#result-count")).toHaveText(`${expected.length} implementations`);
+  const visible = async () =>
+    (await rows.evaluateAll((all) => all.map((r) => r.querySelector("small").textContent))).sort();
+  expect(await visible()).toEqual(expected);
+  for (const row of await rows.evaluateAll((all) => all.map((r) => ({ ...r.dataset })))) {
+    expect(row.math).toBe("compiler-default");
+    expect(row.method).toBe("leibniz-series");
+    expect(row.simd).toBe("false");
+    expect(row.precision).not.toBe("mixed-f32-f64");
+  }
+  for (const target of ["c", "rust-fastmath", "rust-simd", "zig-simd", "swift", "r", "octave-vectorised"])
+    await expect(page.locator(`#result-rows a[href$="/${target}/"]`)).toBeHidden();
+  // It combines with the other filters instead of replacing them.
+  await page.getByRole("searchbox").fill("rust");
+  await expect(rows).toHaveCount(expected.filter((t) => t.startsWith("rust")).length);
+  await page.getByRole("searchbox").fill("");
+  await page.locator("#simd").selectOption("true");
+  await expect(page.locator("#empty-results")).toBeVisible();
+  await page.locator("#simd").selectOption("");
+  await page.getByLabel("Summation method").selectOption("paired-terms");
+  await expect(page.locator("#empty-results")).toBeVisible();
+  await page.getByLabel("Summation method").selectOption("");
+  await expect(rows).toHaveCount(expected.length);
+  await toggle.uncheck();
+  await expect(rows).toHaveCount(75);
+  await expect(page.locator("#result-count")).toHaveText("75 implementations");
+});
+
+test("mixed precision rows show a badge and stay out of the standard comparison", async ({ page }) => {
+  const run = runData("2026-09-05T193245");
+  const mixed = run.results.filter((r) => r.precision === "mixed-f32-f64").map((r) => r.target);
+  await page.goto(`/runs/${run.id}/`);
+  const badges = page.locator("#result-rows .badge", { hasText: "Mixed f32/f64" });
+  await expect(badges).toHaveCount(mixed.length);
+  await expect(page.locator('#result-rows tr[data-precision="mixed-f32-f64"]')).toHaveCount(mixed.length);
+  await page.getByRole("checkbox", { name: "Standard only" }).check();
+  await expect(page.locator('#result-rows tr[data-precision="mixed-f32-f64"]:visible')).toHaveCount(0);
+  // Every row carries its precision, even where the run never recorded one.
+  await expect(page.locator("#result-rows tr:not([data-precision])")).toHaveCount(0);
+});
+
 test("the Rust example links to the measured loops without JavaScript", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false });
   const run = runData("2026-09-05T193245");

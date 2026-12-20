@@ -410,6 +410,30 @@ input {
 input::placeholder {
   color: var(--muted);
 }
+.standard-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: none;
+  cursor: pointer;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0 10px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.standard-toggle:has(input:checked) {
+  border-color: var(--violet);
+  background: var(--badge);
+}
+.standard-toggle input {
+  width: auto;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--violet);
+  cursor: pointer;
+}
 select {
   max-width: 100%;
   cursor: pointer;

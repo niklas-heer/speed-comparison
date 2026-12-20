@@ -1,5 +1,12 @@
 ---
-import { timing, recordedTiming, searchText, iconName } from "../lib/results.mjs";
+import {
+  timing,
+  recordedTiming,
+  searchText,
+  iconName,
+  isStandardComparison,
+  precisionLabel,
+} from "../lib/results.mjs";
 const { results, runId, interactive = true } = Astro.props;
 const icons = import.meta.glob<ImageMetadata>("../../../icons/*.png", {
   eager: true,
@@ -65,6 +72,18 @@ const methods = {
             ))}
           </select>
         </label>
+        <label
+          class="standard-toggle"
+          title="Compiler-default math, direct Leibniz terms, no explicit SIMD and full f64 precision. Hides rows without recorded methodology."
+        >
+          <input id="standard" type="checkbox" aria-describedby="standard-help" />
+          <span>Standard only</span>
+          <span id="standard-help" class="sr-only">
+            Show only the standard comparison: compiler-default math, direct
+            Leibniz terms, no explicit SIMD and full f64 precision. Rows without
+            recorded methodology are hidden.
+          </span>
+        </label>
         <label>
           <>
             <span class="sr-only">Sort results</span>
@@ -106,6 +125,8 @@ const methods = {
             data-math={r.math}
             data-simd={String(r.simd)}
             data-method={r.algorithm}
+            data-precision={r.precision ?? ""}
+            data-standard={String(isStandardComparison(r))}
             data-time={r.median}
           >
             <th scope="row">
@@ -144,6 +165,9 @@ const methods = {
                       : "Math not recorded"}
                 </span>
                 {r.simd && <span class="badge">Explicit SIMD</span>}
+                {precisionLabel(r.precision) && (
+                  <span class="badge badge-orange">{precisionLabel(r.precision)}</span>
+                )}
               </div>
             </td>
             <td class="mono">{r.version || "Not recorded"}</td>
@@ -163,6 +187,7 @@ const methods = {
     const math = document.querySelector<HTMLSelectElement>("#math")!;
     const simd = document.querySelector<HTMLSelectElement>("#simd")!;
     const method = document.querySelector<HTMLSelectElement>("#method")!;
+    const standard = document.querySelector<HTMLInputElement>("#standard")!;
     const sort = document.querySelector<HTMLSelectElement>("#sort")!;
     const update = () => {
       const items = [...rows.querySelectorAll<HTMLTableRowElement>("tr")];
@@ -178,7 +203,8 @@ const methods = {
           !row.dataset.search!.includes(search.value.toLowerCase().trim()) ||
           !!(math.value && row.dataset.math !== math.value) ||
           !!(method.value && row.dataset.method !== method.value) ||
-          !!(simd.value && row.dataset.simd !== simd.value);
+          !!(simd.value && row.dataset.simd !== simd.value) ||
+          (standard.checked && row.dataset.standard !== "true");
         if (!row.hidden) count++;
         rows.append(row);
       }
@@ -187,7 +213,7 @@ const methods = {
       document.querySelector<HTMLElement>("#empty-results")!.hidden =
         count !== 0;
     };
-    for (const input of [search, math, simd, method, sort])
+    for (const input of [search, math, simd, method, standard, sort])
       input.addEventListener("input", update);
     // The table works without JavaScript; the controls only appear once they can act.
     filters.hidden = false;

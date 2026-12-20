@@ -212,6 +212,29 @@ export function releaseTags(setup) {
     tag: decodeURIComponent(tag),
   }));
 }
+export const mixedPrecision = "mixed-f32-f64";
+// The like-for-like cohort: one direct Leibniz loop in full f64 under the
+// compiler's default floating-point rules. Rows that never recorded their math
+// mode, method or SIMD use cannot show they belong, so they stay out. Precision
+// was recorded later, so a missing value counts as the f64 default.
+export function isStandardComparison(result) {
+  return (
+    result.math === "compiler-default" &&
+    result.algorithm === "leibniz-series" &&
+    result.simd === false &&
+    result.precision !== mixedPrecision
+  );
+}
+// The table badge for a row's precision; plain f64 needs none.
+export function precisionLabel(precision) {
+  return precision === mixedPrecision ? "Mixed f32/f64" : null;
+}
+function precisionTerms(precision) {
+  if (!precision) return [];
+  return precision === mixedPrecision
+    ? [precision, precisionLabel(precision), "mixed precision"]
+    : [precision];
+}
 // Everything the table shows or links for a row, so readers can find a row by
 // the compiler version, package, flake or release they see on its detail page.
 export function searchText(result) {
@@ -222,6 +245,7 @@ export function searchText(result) {
     result.name,
     result.target,
     result.version,
+    ...precisionTerms(result.precision),
     ...list(raw.Nixpkgs ?? row.nixpkgs),
     ...list(raw.NixFlakes ?? row.nix_flakes),
     ...releaseTags(raw.NixSetup ?? row.nix_setup).flatMap(({ repo, tag }) => [
