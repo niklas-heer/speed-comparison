@@ -1,13 +1,23 @@
 #!/usr/bin/env python
 # coding=utf-8
 
+try:
+    from mypy_extensions import i64
+except ImportError:  # plain CPython without mypy_extensions
+    i64 = int  # type: ignore
 
-def leibniz(rounds: int) -> float:
+
+def leibniz(rounds: i64) -> float:
     pi: float = 1.0
     x: float = 1.0
-    for i in range(2, rounds + 2):
+    # A float denominator avoids an int-to-float conversion per term.
+    d: float = 3.0
+    i: i64
+    # rounds terms after the initial 1: rounds + 1 in all.
+    for i in range(rounds):
         x = -x
-        pi += x / (2 * i - 1)
+        pi += x / d
+        d += 2.0
     return pi * 4.0
 
 

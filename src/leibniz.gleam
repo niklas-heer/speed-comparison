@@ -17,7 +17,8 @@ fn leibniz(stop: Int, i: Int, x: Float, pi: Float) -> Float {
   case i > stop {
     True -> pi
     False -> {
-      let new_x = float.negate(x)
+      // Inline subtraction avoids a function call that boxes the float on the BEAM.
+      let new_x = 0.0 -. x
       let new_pi = pi +. new_x /. int.to_float(2 * i - 1)
       leibniz(stop, i + 1, new_x, new_pi)
     }

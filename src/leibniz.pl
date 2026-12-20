@@ -9,7 +9,8 @@ $rounds += 0;  # Force numeric conversion
 my $x = 1.0;
 my $pi = 1.0;
 
-for (my $i = 2; $i <= $rounds + 2; $i++) {
+# A counting range loop does not build a list and avoids a manual increment and compare.
+for my $i (2 .. $rounds + 2) {
     $x = -$x;
     $pi += $x / (2 * $i - 1);
 }

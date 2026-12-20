@@ -1,15 +1,19 @@
 <?php
-ini_set("precision", 17);
-$rounds = (int) file_get_contents("./rounds.txt", true);
-$stop = $rounds + 2;
+// A typed function lets OPcache JIT compile the loop; top-level code stays interpreted.
+function leibniz(int $rounds): float
+{
+    $x = 1.0;
+    $pi = 1.0;
+    // Denominators 3, 5, ..., 2 * (rounds + 2) - 1: rounds + 2 terms with the initial 1.
+    $stop = 2.0 * $rounds + 3.0;
 
-$x = 1.0;
-$pi = 1.0;
+    for ($d = 3.0; $d <= $stop; $d += 2.0) {
+        $x = -$x;
+        $pi += $x / $d;
+    }
 
-for ($i = 2; $i <= $stop; $i++) {
-    $x = -$x;
-    $pi += $x / (2 * $i - 1);
+    return $pi * 4.0;
 }
 
-$pi *= 4.0;
-print $pi;
+$rounds = (int) file_get_contents("./rounds.txt", true);
+printf("%.16f", leibniz($rounds));
