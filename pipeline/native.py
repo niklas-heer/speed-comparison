@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Run one benchmark in a disposable Devbox container (for Argo Workflows).
 
-Uses the same language definitions, hyperfine and scmeta as the Dagger adapter.
-The container must provide a writable /app and a Python interpreter. No Docker
-socket, registry credentials, or privileged container is needed.
+Uses the same language definitions, hyperfine and scmeta as the Dagger adapter,
+and records the same provenance fields (see evidence.py). The container must
+provide a writable /app and a Python interpreter. No Docker socket, registry
+credentials, or privileged container is needed.
 """
 
 from __future__ import annotations
@@ -16,10 +17,22 @@ import platform
 import shlex
 import shutil
 import subprocess
+import uuid
 
-from languages import LANGUAGES, get_devbox_image, get_tool_packages
+from evidence import (
+    ENVIRONMENT_COMMAND,
+    collect_source_files,
+    complete_environment,
+    default_tooling,
+    parse_environment,
+    provenance,
+    resolved_tooling,
+)
+from languages import LANGUAGES, get_tool_packages
 from result_metadata import enrich_result
 from measurement import measurement_command, measurement_metadata
+
+RUNNER = "homelab-argo"
 
 
 def execute(command: list[str], cwd: Path, *, capture: bool = False) -> str:
@@ -29,8 +42,29 @@ def execute(command: list[str], cwd: Path, *, capture: bool = False) -> str:
     return result.stdout or ""
 
 
-def run(target: str, source: Path, workspace: Path, output: Path, rounds: int) -> None:
+def observe_environment() -> dict:
+    """Observe hardware and limits with the same collector the Dagger adapter uses."""
+    try:
+        output = execute(["sh", "-c", ENVIRONMENT_COMMAND], Path.cwd(), capture=True)
+    except (OSError, subprocess.CalledProcessError):
+        output = ""
+    return complete_environment(parse_environment(output), runner=RUNNER)
+
+
+def run(
+    target: str,
+    source: Path,
+    workspace: Path,
+    output: Path,
+    rounds: int,
+    *,
+    source_revision: str | None = None,
+    suite_run_id: str | None = None,
+) -> None:
     lang = LANGUAGES[target]
+    tooling = resolved_tooling(lang, default_tooling())
+    # Read the declared implementation before compilation can modify its inputs.
+    source_files = collect_source_files(source, lang)
     workspace.mkdir(parents=True, exist_ok=True)
     # One target per disposable container: setup commands can use /app directly.
     packages = list(
@@ -38,7 +72,11 @@ def run(target: str, source: Path, workspace: Path, output: Path, rounds: int) -
             (
                 *lang.nixpkgs,
                 *lang.nix_flakes,
-                *get_tool_packages(lang),
+                *get_tool_packages(
+                    lang,
+                    hyperfine_version=tooling["hyperfine"],
+                    micropython_version=tooling["micropython"],
+                ),
             )
         )
     )
@@ -82,7 +120,10 @@ def run(target: str, source: Path, workspace: Path, output: Path, rounds: int) -
     if lang.compile:
         devbox(lang.compile)
     version = lang.extract_version(devbox(f"{lang.version_cmd or 'echo unknown'} 2>&1", True))
-    devbox(measurement_command(lang.run, show_output=True))
+    measurement_id = uuid.uuid4().hex
+    os.environ["BENCHMARK_MEASUREMENT_ID"] = measurement_id
+    environment = observe_environment()
+    devbox(measurement_command(lang.run))
     args = [
         "micropython",
         "scmeta.py",
@@ -95,25 +136,25 @@ def run(target: str, source: Path, workspace: Path, output: Path, rounds: int) -
     ]
     devbox(shlex.join(args))
     result = json.loads((workspace / "result.json").read_text())
-    cpuinfo = Path("/proc/cpuinfo").read_text() if Path("/proc/cpuinfo").exists() else ""
-    cpu = dict(line.split(":", 1) for line in cpuinfo.splitlines() if ":" in line)
-    cpu = {k.strip(): v.strip() for k, v in cpu.items()}
-    environment = {
-        "arch": platform.machine(),
-        "kernel": platform.release(),
-        "cpu_model": cpu.get("model name", ""),
-        "cpu_flags": cpu.get("flags", ""),
-        "cpu_threads": str(os.cpu_count()),
-        "runner": "homelab-argo",
-    }
+    enrich_result(result, target, lang, rounds)
+    result.update(measurement_metadata())
+    result.update(
+        provenance(
+            lang=lang,
+            source_files=source_files,
+            tooling=tooling,
+            adapter="native",
+            source_revision=source_revision,
+            suite_run_id=suite_run_id,
+            measurement_id=measurement_id,
+        )
+    )
     result.update(
         Environment=environment,
         BuildSource="native-devbox",
-        DevboxImage=get_devbox_image(),
+        DevboxImage=tooling["devbox_image"],
         AllowNativeFlags=allow_native,
     )
-    enrich_result(result, target, lang, rounds)
-    result.update(measurement_metadata())
     # Preserve the actual resolved transitive Nix inputs for reproducing the run.
     lock = workspace / "devbox.lock"
     if lock.exists():
@@ -131,6 +172,16 @@ def main() -> None:
     parser.add_argument("--workspace", type=Path, default=Path("/app"))
     parser.add_argument("--output", type=Path, default=Path("/workspace/results"))
     parser.add_argument("--rounds", type=int, default=10000)
+    parser.add_argument(
+        "--revision",
+        default=os.environ.get("SOURCE_REVISION") or None,
+        help="Source commit being measured (default: $SOURCE_REVISION)",
+    )
+    parser.add_argument(
+        "--suite-run-id",
+        default=os.environ.get("SUITE_RUN_ID") or None,
+        help="Identifier shared by every target of one suite (default: $SUITE_RUN_ID)",
+    )
     args = parser.parse_args()
     if not 1 <= args.rounds <= 1_000_000_000:
         parser.error("rounds must be between 1 and 1,000,000,000")
@@ -140,6 +191,8 @@ def main() -> None:
         args.workspace.resolve(),
         args.output.resolve(),
         args.rounds,
+        source_revision=args.revision,
+        suite_run_id=args.suite_run_id,
     )
 
 

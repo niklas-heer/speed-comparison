@@ -25,26 +25,37 @@ ICON_MAP = {
     "C++ (AVX2)": "cplusplus",
     "C#": "csharp",
     "C# (SIMD)": "csharp",
+    "C# (AVX-512)": "csharp",
     "Objective-C": "objectivec",
     "Rust": "rust",
     "Rust (nightly)": "rust",
+    "Rust (nightly SIMD)": "rust",
+    "Rust (SIMD)": "rust",
+    "Rust (fast-math)": "rust",
     "Go": "go",
     "Zig": "zig",
+    "Zig (SIMD)": "zig",
     "Nim": "nim",
     "D (GDC)": "d",
     "D (LDC)": "d",
     "Odin": "odin",
+    "Odin (SIMD)": "odin",
+    "Hare": "hare",
     "V": "v",
     "Java": "java",
     "Java graalvm": "java",
     "Java (GraalVM)": "java",
     "Java (Vec Ops)": "java",
     "Kotlin": "kotlin",
+    "Kotlin (Native)": "kotlin",
     "Scala": "scala",
     "Clojure": "clojure",
     "Groovy": "groovy",
     "F#": "fsharp",
+    "F# (SIMD)": "fsharp",
     "Python (CPython)": "python",
+    "Python (CPython paired terms)": "python",
+    "Python (Numba)": "python",
     "Python (PyPy)": "python",
     "Python (NumPy)": "python",
     "Python (MyPyC)": "python",
@@ -66,6 +77,7 @@ ICON_MAP = {
     "Gleam": "gleam",
     "Racket": "racket",
     "Common Lisp (SBCL)": "lisp",
+    "Common Lisp (SBCL SIMD)": "lisp",
     "Swift": "swift",
     "Swift (relaxed)": "swift",
     "Swift (SIMD)": "swift",
@@ -87,6 +99,32 @@ ICON_MAP = {
     "Janet (compiled)": "janet",
     "WASM (C via Wasmtime)": "wasm",
 }
+# Target-based icons, matching the website's rule: the target's first word,
+# with these aliases. For example csharp-avx512 uses csharp.
+TARGET_ICON_ALIASES = {
+    "cpp": "cplusplus",
+    "objc": "objectivec",
+    "sbcl": "lisp",
+    "deno": "denojs",
+    "cpython": "python",
+    "mypyc": "python",
+    "pypy": "python",
+    "micropython": "python",
+    "luajit": "lua",
+}
+ICONS_DIR = Path(__file__).parent / "icons"
+# Files that share a results folder with the per-target results.
+NON_TARGET_FILES = {"combined_results.json", "run_metadata.json", "run.json"}
+
+
+def icon_name(name: str, target: str | None = None) -> str:
+    """Return the icon file stem for a display name, or for its target if known."""
+    if name in ICON_MAP:
+        return ICON_MAP[name]
+    if isinstance(target, str) and target:
+        base = target.split("-")[0]
+        return TARGET_ICON_ALIASES.get(base, base)
+    return str(name).split(" (")[0].lower()
 
 
 def add_drop_shadow(
@@ -124,9 +162,9 @@ def add_drop_shadow(
     return shadow
 
 
-def load_icon(icon_name: str) -> Image.Image | None:
+def load_icon(name: str) -> Image.Image | None:
     """Load a PNG icon from the icons directory with drop shadow."""
-    icon_path = Path(__file__).parent / "icons" / f"{icon_name}.png"
+    icon_path = ICONS_DIR / f"{name}.png"
     if not icon_path.exists():
         return None
 
@@ -152,29 +190,39 @@ def parse_time_value(value: str) -> float:
 
 
 def load_raw_results(folder: str) -> list[dict]:
-    """Load raw JSON results (per-language) from a folder."""
-    folder_path = Path(folder)
+    """Load raw per-target JSON results from a folder, in file name order."""
     results = []
-    for file_path in folder_path.glob("*.json"):
-        if file_path.name in ("combined_results.json", "run_metadata.json", "run.json"):
+    for file_path in sorted(Path(folder).glob("*.json")):
+        if file_path.name in NON_TARGET_FILES:
             continue
-        with open(file_path, "r") as f:
-            results.append(json.load(f))
+        result = json.loads(file_path.read_text())
+        if isinstance(result, dict) and result.get("Language"):
+            # Retain compatibility with older per-file exports without Target.
+            result.setdefault("Target", file_path.stem)
+            results.append(result)
     return results
 
 
+def sort_by_median(df: pd.DataFrame) -> pd.DataFrame:
+    """Order rows as the chart and website do: fastest median first."""
+    keys = ["median", "target"] if "target" in df.columns else ["median"]
+    return df.sort_values(by=keys, ascending=True, kind="stable").reset_index(drop=True)
+
+
 def load_results(folder: str) -> pd.DataFrame:
-    """Load all JSON result files from a folder into a DataFrame."""
+    """Load per-target results, falling back to a CSV only without raw files.
+
+    Raw files always win: re-running the analysis must not read a stale
+    combined_results.csv left from an earlier run.
+    """
     folder_path = Path(folder)
+    raw_results = load_raw_results(folder)
+    if not raw_results:
+        preferred = folder_path / "combined_results.csv"
+        csv_files = sorted(folder_path.glob("*.csv"))
+        if csv_files:
+            return sort_by_median(pd.read_csv(preferred if preferred.exists() else csv_files[0]))
 
-    # Check if there's a CSV file (pre-processed results)
-    csv_files = list(folder_path.glob("*.csv"))
-    if csv_files:
-        df = pd.read_csv(csv_files[0])
-        df.sort_values(by=["min"], inplace=True, ascending=True)
-        return df
-
-    # Otherwise load from JSON files
     data = {
         "name": [],
         "target": [],
@@ -185,14 +233,9 @@ def load_results(folder: str) -> pd.DataFrame:
         "accuracy": [],
     }
 
-    for file_path in folder_path.glob("*.json"):
-        if file_path.name in {"combined_results.json", "run_metadata.json", "run.json"}:
-            continue
-        result = json.loads(file_path.read_text())
+    for result in raw_results:
         data["name"].append(result["Language"])
-        # Retain compatibility with older per-file exports without Target.
-        target = result.get("Target") or file_path.stem
-        data["target"].append(target)
+        data["target"].append(result["Target"])
         data["version"].append(result["Version"])
         # Convert to milliseconds
         data["median"].append(round(parse_time_value(result["Median"]) * 1000, 2))
@@ -200,9 +243,7 @@ def load_results(folder: str) -> pd.DataFrame:
         data["min"].append(round(parse_time_value(result["Min"]) * 1000, 2))
         data["accuracy"].append(round(result["Accuracy"], 4))
 
-    df = pd.DataFrame(data)
-    df.sort_values(by=["min"], inplace=True, ascending=True)
-    return df
+    return sort_by_median(pd.DataFrame(data))
 
 
 def format_time(ms: float) -> str:
@@ -266,22 +307,7 @@ def plot_results(
         ax.set_yticks(y, labels, fontsize=8.3, color=ink)
         ax.tick_params(axis="y", length=0, pad=28)
         for index, (_, row) in enumerate(df.iterrows()):
-            base_name = str(row["name"]).split(" (")[0]
-            fallback = {
-                "Common Lisp": "lisp",
-                "F#": "fsharp",
-                "Python": "python",
-                "Kotlin": "kotlin",
-                "Rust": "rust",
-                "Zig": "zig",
-                "Hare": "hare",
-            }.get(base_name, base_name.lower())
-            icon_name = ICON_MAP.get(row["name"], fallback)
-            icon = (
-                load_icon(icon_name)
-                if (Path(__file__).parent / "icons" / f"{icon_name}.png").exists()
-                else None
-            )
+            icon = load_icon(icon_name(str(row["name"]), row.get("target")))
             if icon:
                 ax.add_artist(
                     AnnotationBbox(
@@ -491,6 +517,7 @@ def build_combined_results(raw_results: list[dict]) -> list[dict]:
                 "math_mode": result.get("MathMode", "unknown"),
                 "explicit_simd": result.get("ExplicitSIMD"),
                 "algorithm": result.get("Algorithm", "unknown"),
+                "precision": result.get("Precision"),
                 "devbox_lock": result.get("DevboxLock", {}),
                 "devbox_config": result.get("DevboxConfig", {}),
                 "image_tag": result.get("ImageTag", ""),
@@ -501,7 +528,7 @@ def build_combined_results(raw_results: list[dict]) -> list[dict]:
             }
         )
 
-    combined.sort(key=lambda r: float(r["min"]))
+    combined.sort(key=lambda r: (float(r["median"]), r["target"]))
     return combined
 
 

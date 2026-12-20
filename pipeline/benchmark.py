@@ -49,6 +49,14 @@ from time import perf_counter
 
 import dagger
 
+from evidence import (
+    ENVIRONMENT_COMMAND,
+    declared_source_paths,
+    parse_environment,
+    provenance,
+    resolved_tooling,
+    source_entry,
+)
 from languages import (
     HYPERFINE_VERSION,
     LANGUAGES,
@@ -56,6 +64,7 @@ from languages import (
     Language,
     get_base_image_name,
     get_devbox_image,
+    get_tool_packages,
     language_image_fingerprint,
     language_image_version_tag,
 )
@@ -67,12 +76,6 @@ from suite import run_phases
 # Configuration
 # =============================================================================
 
-# Benchmark settings
-HYPERFINE_SHOW_OUTPUT = os.environ.get("HYPERFINE_SHOW_OUTPUT", "0").lower() in (
-    "1",
-    "true",
-    "yes",
-)
 # Keep native optimization flags enabled by default on x86_64 for parity with legacy benchmarks.
 HOST_ARCH = platform.machine().lower()
 DEFAULT_ALLOW_NATIVE_FLAGS = HOST_ARCH in ("x86_64", "amd64")
@@ -109,6 +112,7 @@ def get_scmeta_script(client: dagger.Client) -> dagger.File:
 
 
 def default_tooling() -> dict[str, str]:
+    # Read this module's names so checks can prove a resolved catalog's tooling wins.
     return {
         "devbox_image": get_devbox_image(),
         "hyperfine": HYPERFINE_VERSION,
@@ -162,10 +166,11 @@ async def build_local_devbox_container(
             "NIX_CONFIG", f"extra-allowed-insecure-packages = {insecure_list}"
         )
 
-    packages = list(lang.nixpkgs) + [
-        f"hyperfine@{tooling['hyperfine']}",
-        f"micropython@{tooling['micropython']}",
-    ]
+    packages = list(lang.nixpkgs) + get_tool_packages(
+        lang,
+        hyperfine_version=tooling["hyperfine"],
+        micropython_version=tooling["micropython"],
+    )
     container = container.with_workdir("/app").with_exec(["devbox", "init"])
 
     if packages:
@@ -239,41 +244,11 @@ def ensure_app_writable(container: dagger.Container) -> dagger.Container:
 
 async def collect_environment(container: dagger.Container) -> dict[str, str]:
     """Collect host environment details from inside the container."""
-    env_cmd = (
-        "cpu_model=$(awk -F': ' '/model name/{print $2; exit}' /proc/cpuinfo); "
-        "cpu_flags=$(awk -F': ' '/flags/{print $2; exit}' /proc/cpuinfo); "
-        "cpu_cores=$(awk -F': ' '/cpu cores/{print $2; exit}' /proc/cpuinfo); "
-        "cpu_threads=$(grep -c '^processor' /proc/cpuinfo 2>/dev/null || nproc); "
-        "arch=$(uname -m); "
-        "kernel=$(uname -sr); "
-        'os_release=$(awk -F= \'/^PRETTY_NAME=/{gsub(/"/,"",$2); '
-        "print $2; exit}' /etc/os-release); "
-        "libc=$(getconf GNU_LIBC_VERSION 2>/dev/null || ldd --version 2>&1 | head -n1); "
-        'echo "cpu_model=$cpu_model"; '
-        'echo "cpu_cores=$cpu_cores"; '
-        'echo "cpu_threads=$cpu_threads"; '
-        'echo "cpu_flags=$cpu_flags"; '
-        'echo "arch=$arch"; '
-        'echo "kernel=$kernel"; '
-        'echo "os_release=$os_release"; '
-        'echo "libc=$libc"; '
-        "for field in cpu.max memory.max pids.max cpuset.cpus.effective; do "
-        'key=$(echo "$field" | tr . _); '
-        'value=$(cat "/sys/fs/cgroup/$field" 2>/dev/null || true); '
-        'echo "$key=$value"; done; '
-        "echo \"process_limits=$(ulimit -a 2>/dev/null | tr '\\n' ';')\""
-    )
     try:
-        output = await container.with_exec(["sh", "-c", env_cmd]).stdout()
+        output = await container.with_exec(["sh", "-c", ENVIRONMENT_COMMAND]).stdout()
     except Exception:
         return {}
-    info: dict[str, str] = {}
-    for line in output.splitlines():
-        if "=" not in line:
-            continue
-        key, value = line.split("=", 1)
-        info[key.strip()] = value.strip()
-    return info
+    return parse_environment(output)
 
 
 # =============================================================================
@@ -308,17 +283,13 @@ async def prepare_benchmark(
     """Finish environment setup and compilation before the measurement barrier."""
     tooling = dict(tooling or default_tooling())
     # Read the declared implementation before compilation can modify its inputs.
-    source_files = {}
-    source_paths = set((lang.file, *lang.extra_files))
+    tree = []
     if "/" in lang.file:
-        prefix = lang.file.split("/")[0]
-        source_paths.update(p for p in await src_dir.glob(f"{prefix}/**/*") if not p.endswith("/"))
-    for name in sorted(source_paths):
-        content = await src_dir.file(name).contents()
-        source_files[f"src/{name}"] = {
-            "content": content,
-            "sha256": hashlib.sha256(content.encode()).hexdigest(),
-        }
+        tree = await src_dir.glob(f"{lang.file.split('/')[0]}/**/*")
+    source_files = {
+        f"src/{name}": source_entry(await src_dir.file(name).contents())
+        for name in declared_source_paths(lang, tree)
+    }
     # Get container (from registry or build locally)
     container = await get_container(client, target, lang, use_local, registry, tooling)
 
@@ -398,7 +369,7 @@ async def measure_benchmark(prepared: PreparedBenchmark, *, timeout_seconds=None
     measurement_id = uuid.uuid4().hex
     container = container.with_env_variable("BENCHMARK_MEASUREMENT_ID", measurement_id)
     env_info = await collect_environment(container)
-    hyperfine_cmd = measurement_command(lang.run, show_output=HYPERFINE_SHOW_OUTPUT)
+    hyperfine_cmd = measurement_command(lang.run)
     if timeout_seconds is not None:
         if timeout_seconds <= 0:
             raise ValueError("Measurement timeout must be positive")
@@ -426,20 +397,21 @@ async def measure_benchmark(prepared: PreparedBenchmark, *, timeout_seconds=None
     result_content = await container.file("/app/result.json").contents()
     result = json.loads(result_content)
     enrich_result(result, target, lang, rounds)
-    result.update(measurement_metadata(), MeasurementID=measurement_id)
+    result.update(measurement_metadata())
+    result.update(
+        provenance(
+            lang=lang,
+            source_files=prepared.source_files,
+            tooling=resolved_tooling(lang, tooling),
+            adapter="dagger",
+            source_revision=None,
+            suite_run_id=None,
+            measurement_id=measurement_id,
+        )
+    )
     result["Environment"] = env_info
-    result["ExecutionAdapter"] = "dagger"
     result["DaggerSDKVersion"] = package_version("dagger-io")
     result["MeasurementTimeoutSeconds"] = timeout_seconds
-    result["SourceFile"] = f"src/{lang.file}"
-    result["SourceFiles"] = prepared.source_files
-    result["NixSetup"] = lang.nix_setup
-    result["Tooling"] = tooling
-    result["Compile"] = lang.compile or ""
-    result["Run"] = lang.run
-    result["Nixpkgs"] = list(lang.nixpkgs)
-    result["NixFlakes"] = list(lang.nix_flakes)
-    result["Category"] = lang.category
     result["ImageTag"] = (
         get_image_tag(prepared.registry, target, lang, tooling) if not prepared.use_local else None
     )
@@ -551,6 +523,7 @@ async def main(
                 "runner_identity.py",
                 "scmeta.py",
                 "result_metadata.py",
+                "evidence.py",
                 "languages.py",
                 "catalog_manifest.py",
                 "catalog_resolver.py",

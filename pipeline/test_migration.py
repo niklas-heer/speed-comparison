@@ -52,7 +52,15 @@ def test_cpython_variants_share_runtime_but_report_distinct_algorithms():
         "Algorithm": "paired-terms",
         "MathMode": "compiler-default",
         "ExplicitSIMD": False,
+        "Precision": "f64",
     }
+
+
+def test_goose_mixed_precision_is_recorded_as_relaxed_by_source():
+    goose = methodology("goose", LANGUAGES["goose"])
+    assert goose["MathMode"] == "relaxed"
+    assert goose["Precision"] == "mixed-f32-f64"
+    assert methodology("odin-simd", LANGUAGES["odin-simd"])["Precision"] == "mixed-f32-f64"
 
 
 def test_flake_revisions_are_not_compiler_versions(monkeypatch):
@@ -163,28 +171,8 @@ def test_publication_rejects_missing_targets(tmp_path):
         validate(tmp_path)
 
 
-def test_publication_accepts_complete_suite_and_rejects_mixed_hardware(tmp_path):
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-    from validate_publish import validate
-
-    for target in LANGUAGES:
-        result = {
-            "Target": target,
-            "Rounds": 1000000000,
-            "CalculatedPi": str(math.pi),
-            "Min": "1s",
-            "Median": "2s",
-            "Max": "3s",
-            "Environment": {"cpu_model": "Test CPU", "arch": "x86_64", "runner": "homelab-argo"},
-        }
-        (tmp_path / f"{target}.json").write_text(json.dumps(result))
-    validate(tmp_path)
-    path = tmp_path / "rust.json"
-    result = json.loads(path.read_text())
-    result["Environment"]["cpu_model"] = "Different CPU"
-    path.write_text(json.dumps(result))
-    with pytest.raises(ValueError, match="mix different hardware"):
-        validate(tmp_path)
+# The complete-suite, malformed-evidence and publication checks live in
+# test_publication.py.
 
 
 def test_argo_rejects_publishing_unreviewed_or_partial_input():

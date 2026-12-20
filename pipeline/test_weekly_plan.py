@@ -136,17 +136,24 @@ def test_delayed_checkpoint_uses_exact_measured_targets(repo, catalog_dir, monke
     (raw / "source-revision.txt").write_text(source)
     result = {
         "Rounds": 1_000_000_000, "CalculatedPi": 3.141592653,
-        "Min": "1s", "Median": "2s", "Max": "3s",
-        "Environment": {"cpu_model": "test", "arch": "x86_64"},
+        "TimesPerRun": [1, 3, 2], "ExitCodesPerRun": [0, 0, 0],
+        "Min": "1s", "Median": "2s", "Max": "3s", "Version": "1.0", "Run": "./leibniz",
+        "Environment": {"cpu_model": "test", "arch": "x86_64", "runner": "homelab-argo"},
         "SourceRevision": source, "RunnerEnvironmentSHA256": environment_digest(ENV),
         "MeasurementProfile": ENV["profile"],
     }
+    from languages import LANGUAGES
+    from result_metadata import methodology
+
     for target in ("go", "rust"):
-        (raw / f"{target}.json").write_text(json.dumps(dict(result, Target=target)))
+        declared = methodology(target, LANGUAGES[target])
+        (raw / f"{target}.json").write_text(json.dumps(dict(result, Target=target, **declared)))
     if catalog_dir == "pipeline":
         with monkeypatch.context() as publisher:
             publisher.setattr(validate_publish, "ROOT", root)
-            publisher.setattr(validate_publish, "LANGUAGES", {"go": None, "rust": None})
+            publisher.setattr(
+                validate_publish, "LANGUAGES", {t: LANGUAGES[t] for t in ("go", "rust")}
+            )
             validate_publish.validate(raw)
     publication = commit()
     catalog.write_text("LANGUAGES = {'go': Language(file='go.go')}\n")

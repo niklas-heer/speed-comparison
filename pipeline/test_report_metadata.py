@@ -68,10 +68,7 @@ def test_readme_publication_accepts_nullable_clock_scope(tmp_path, elapsed, scop
     result = readme.read_text()
     assert result.startswith("Intro\n") and result.endswith("\nEnd")
     assert "75 implementations" in result
-    expected_scope = scope or (
-        "Whole-run time was not recorded" if elapsed is None
-        else "Run-clock scope was not recorded."
-    )
-    assert expected_scope in result
-    if elapsed == 0:
-        assert "0h 0m 0s" in result
+    if elapsed is None:
+        assert "The whole-run time was not recorded." in result
+    else:
+        assert f"explain the 0h {int(elapsed) // 60}m {round(elapsed) % 60}s spent" in result

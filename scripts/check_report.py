@@ -2,6 +2,8 @@
 """Exercise report rendering and local publication using recorded samples only."""
 
 import csv
+from datetime import datetime
+import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
@@ -35,10 +37,15 @@ def main() -> None:
         (results / 'source-revision.txt').write_text(revision + '\n')
         rounds = results / 'rounds.txt'
         rounds.write_text('100000000\n')
+        # A stale summary from an earlier analysis must not shadow the raw results.
+        (results / 'combined_results.csv').write_text(
+            'name,target,version,median,min,max,accuracy\nStale,stale,0,1,1,1,1\n'
+        )
         run('analyze.py', '--folder', str(results), '--out', str(results), '--rounds', str(rounds))
 
         rows = json.loads((results / 'combined_results.json').read_text())
         assert {row['target'] for row in rows} == set(expected)
+        assert [row['median'] for row in rows] == sorted(row['median'] for row in rows)
         for row in rows:
             source = expected[row['target']]
             for public, raw in (
@@ -50,7 +57,9 @@ def main() -> None:
             ):
                 assert row[public] == source.get(raw), (row['target'], public)
         with (results / 'combined_results.csv').open() as stream:
-            assert len(list(csv.DictReader(stream))) == len(expected)
+            table = list(csv.DictReader(stream))
+        assert {row['target'] for row in table} == set(expected)
+        assert [row['target'] for row in table] == [row['target'] for row in rows]
         with Image.open(results / 'combined_results.png') as chart:
             chart.verify()
         metadata = json.loads((results / 'run_metadata.json').read_text())
@@ -63,13 +72,21 @@ def main() -> None:
         stale.write_text('{}')
         run('publish.py', '--results', str(results), '--docs', str(docs))
         readme = (temporary / 'README.md').read_text()
-        assert 'Whole-run time · not recorded' in readme
         manifest = json.loads((docs / 'history/manifest.json').read_text())
         assert len(manifest['runs']) == 1
         assert manifest['runs'][0]['languages'] == len(expected)
         run_id = manifest['runs'][0]['id']
-        assert f"**{run_id[:10]} · {len(expected)} implementations**" in readme
-        assert f"/runs/{run_id}/" in readme
+        date = datetime.strptime(run_id[:10], '%Y-%m-%d')
+        heading = (f"**{date.day} {date:%B} {date.year} · {len(expected)} implementations"
+                   " · 100 million terms per execution**")
+        assert heading in readme, readme
+        samples = {len(source['TimesPerRun']) for source in expected.values()}
+        assert len(samples) == 1
+        assert f"We timed each program {['', 'once', 'twice', 'three times'][samples.pop()]} on one" in readme
+        assert f"[run details](https://speed-comparison.nheer.io/runs/{run_id}/)" in readme
+        assert 'The whole-run time was not recorded.' in readme
+        assert '(https://speed-comparison.nheer.io/report-images/latest.png)' in readme
+        assert '[Why a billion terms?](https://speed-comparison.nheer.io/journal/why-a-billion-terms/)' in readme
         for folder in ('latest', manifest['runs'][0]['id']):
             published = docs / 'history' / folder
             assert (published / 'source-revision.txt').read_text().strip() == revision
@@ -83,6 +100,13 @@ def main() -> None:
                 assert (published / 'raw' / f'{target}.json').read_bytes() == (
                     results / f'{target}.json'
                 ).read_bytes()
+            # SHA256SUMS lists every other raw file, sorted, in sha256sum format.
+            raw = published / 'raw'
+            listed = [line.split('  ', 1) for line in (raw / 'SHA256SUMS').read_text().splitlines()]
+            names = sorted(path.name for path in raw.iterdir() if path.name != 'SHA256SUMS')
+            assert [name for _, name in listed] == names
+            for digest, name in listed:
+                assert hashlib.sha256((raw / name).read_bytes()).hexdigest() == digest
 
         # download_icons.py uses this conversion; the check needs no network/downloads.
         svg = (b'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16">'
@@ -90,7 +114,7 @@ def main() -> None:
         with Image.open(BytesIO(cairosvg.svg2png(bytestring=svg))) as icon:
             assert icon.size == (16, 16)
             icon.load()
-    print('Report check passed: rendering, samples, raw evidence, provenance and local publication')
+    print('Report check passed: rendering, samples, raw evidence, checksums, provenance and local publication')
 
 
 if __name__ == '__main__':

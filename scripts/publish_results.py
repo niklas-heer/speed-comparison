@@ -21,6 +21,11 @@ def main() -> None:
     parser.add_argument(
         "--push", action="store_true", help="Commit and push docs/history to master"
     )
+    parser.add_argument(
+        "--approved-promotion",
+        action="store_true",
+        help="Publish a run whose run.json marks it ineligible, after explicit approval",
+    )
     args = parser.parse_args()
     results = args.results.resolve()
     revision = (results / "source-revision.txt").read_text().strip()
@@ -28,7 +33,7 @@ def main() -> None:
         raise SystemExit("Checkout must match the benchmark source revision")
     if git("status", "--porcelain"):
         raise SystemExit("Use a clean checkout before publishing")
-    validate(results)
+    validate(results, approved_promotion=args.approved_promotion)
     if args.push:
         git("fetch", "origin", "master")
         if revision != git("rev-parse", "origin/master"):
