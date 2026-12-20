@@ -113,7 +113,7 @@ def main() -> int:
         # A program must sum the same number of terms for odd and even workloads.
         errors.append(f"{args.target}: term count changes with the workload: "
                       + ", ".join(sorted(conventions)))
-    lines += ["", "Exact sum names the term count matched: n+1 or n+2 terms for n rounds.",
+    lines += ["", "Exact sum names the term count matched: n, n+1 or n+2 terms for n rounds.",
               "CI runner timings show the program ran; they are not benchmark results.", ""]
     summary = "\n".join(lines)
     print(summary)

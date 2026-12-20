@@ -222,3 +222,13 @@ def test_compiled_avx2_matches_exact_sums(tmp_path):
     for rounds in [*FINITE_SUM_BOUNDARY_ROUNDS, 1000]:
         output = run_source([str(binary)], tmp_path, rounds)
         assert finite_sum_convention(output, rounds) == "rounds+1", (rounds, output)
+
+
+def test_exact_rounds_convention_and_approx_reciprocal_tolerance():
+    # Mojo and Octave sum exactly n terms (for example 7 terms -> 3.2837384837384844).
+    assert check_finite_sum({"CalculatedPi": "3.2837384837384844"}, "mojo", 7) == "rounds"
+    # C# AVX-512 refines an approximate reciprocal with one Newton step (~8.3e-10 error at 32).
+    exact_33 = leibniz_finite_sum(33)
+    assert check_finite_sum(
+        {"CalculatedPi": f"{exact_33 + 8.3e-10:.16f}"}, "csharp-avx512", 32
+    ) == "rounds+1"

@@ -66,12 +66,16 @@ def validate_pi(result: dict, target: str, rounds: int) -> None:
 #
 # validate_pi only checks convergence, so a program that counts a boundary term
 # twice still passes it. The helpers below compare short runs with the exact
-# finite sum instead. Programs have historically used two term counts for the
-# same `rounds`: pi/4 = sum over k = 0..rounds (rounds + 1 terms, for example
-# C# SIMD and C++ AVX2) or k = 0..rounds + 1 (rounds + 2 terms, for example
-# CPython). A correct program matches one of them exactly.
+# finite sum instead. Programs have historically used three term counts for the
+# same `rounds`: pi/4 = sum over k = 0..rounds - 1 (rounds terms, for example
+# Mojo and Octave), k = 0..rounds (rounds + 1 terms, for example Rust, C# SIMD
+# and C++ AVX2), or k = 0..rounds + 1 (rounds + 2 terms, for example CPython).
+# A correct program matches one of them consistently across workloads.
 
-TERM_COUNT_CONVENTIONS = {"rounds+1": 1, "rounds+2": 2}
+TERM_COUNT_CONVENTIONS = {"rounds": 0, "rounds+1": 1, "rounds+2": 2}
+# Targets using approximate reciprocals (one Newton-Raphson refinement) instead
+# of IEEE division; their finite-sum rounding error is ~1e-9 rather than ~1e-12.
+APPROXIMATE_RECIPROCAL = {"csharp-avx512"}
 # Boundary inputs: smallest workloads, odd/even tails, 4- and 8-lane vector
 # remainders, and the inputs around Goose's and Odin's switch to f32 blocks
 # (2 * (2**20 + 512) = 2,098,176 rounds).
@@ -111,15 +115,18 @@ def finite_sum_convention(value: float | str, rounds: int, mode: str = "f64") ->
     number = float(value)
     if not math.isfinite(number):
         return None
+    best: tuple[float, str] | None = None
     for name, extra in TERM_COUNT_CONVENTIONS.items():
-        if abs(number - leibniz_finite_sum(rounds + extra)) <= tolerance:
-            return name
-    return None
+        diff = abs(number - leibniz_finite_sum(rounds + extra))
+        if diff <= tolerance and (best is None or diff < best[0]):
+            best = (diff, name)
+    return best[1] if best is not None else None
 
 
 def check_finite_sum(result: dict, target: str, rounds: int) -> str:
     """Raise unless a run's result equals an exact finite sum; return its convention."""
-    convention = finite_sum_convention(str(result["CalculatedPi"]), rounds, precision(target))
+    mode = "mixed-f32-f64" if target in APPROXIMATE_RECIPROCAL else precision(target)
+    convention = finite_sum_convention(str(result["CalculatedPi"]), rounds, mode)
     if convention is None:
         raise ValueError(
             f"{target}: {result['CalculatedPi']} for {rounds} rounds matches no exact "
