@@ -344,14 +344,14 @@ LANGUAGES: dict[str, Language] = {
         run="./leibniz", version_cmd="sbcl --version", base="lisp", category="functional",
     ),
     "cpython-numba": Language(
-        name="Python (Numba)", nixpkgs=("python314@3.14.4", "python314Packages.numba@0.67.0"),
+        name="Python (Numba)", nixpkgs=("python314@3.14.4", "python314Packages.numba@0.63.1"),
         file="leibniz_numba.py", run="python3 leibniz_numba.py",
         version_cmd="python3 --version", base="python", category="jit",
     ),
     "mojo": Language(
         name="Mojo", nixpkgs=("python314@3.14.4", "uv@0.12.22", "gcc@16.2.0", "patchelf@0.15.2"),
         file="leibniz.mojo", extra_files=("mojo-requirements.txt",),
-        compile="uv venv .mojo && uv pip install --python .mojo/bin/python --require-hashes -r mojo-requirements.txt && .mojo/bin/mojo build -O3 leibniz.mojo -o leibniz && patchelf --force-rpath --set-interpreter \"$(cat $NIX_CC/nix-support/dynamic-linker)\" --set-rpath \"$(patchelf --print-rpath leibniz):$(dirname $(g++ -print-file-name=libstdc++.so.6))\" leibniz",
+        compile="uv venv --clear .mojo && uv pip install --python .mojo/bin/python --require-hashes -r mojo-requirements.txt && .mojo/bin/mojo build -O3 leibniz.mojo -o leibniz && patchelf --force-rpath --set-interpreter \"$(cat $NIX_CC/nix-support/dynamic-linker)\" --set-rpath \"$(patchelf --print-rpath leibniz):$(dirname $(g++ -print-file-name=libstdc++.so.6))\" leibniz",
         run="./leibniz", version_cmd=".mojo/bin/mojo --version",
         base="mojo", category="compiled",
     ),
@@ -772,7 +772,7 @@ LANGUAGES: dict[str, Language] = {
     "cpython-numpy": Language(
         name="Python (NumPy)",
         algorithm="bounded-vector-sum",
-        nixpkgs=("python314@3.14.4", "python314Packages.numpy@2.5.2"),
+        nixpkgs=("python314@3.14.4", "python314Packages.numpy@2.4.4"),
         file="leibniz_np.py",
         run="python3 leibniz_np.py",
         version_cmd="python3 --version",
@@ -782,7 +782,7 @@ LANGUAGES: dict[str, Language] = {
     "mypyc": Language(
         name="Python (mypyc)",
         nixpkgs=("python314@3.14.4", "gcc@16.2.0", "uv@0.12.22"),
-        nix_setup="uv venv .venv && . .venv/bin/activate && uv pip install mypy==2.5.0 setuptools==84.2.1 ast-serialize==0.13.1 librt==0.17.0 mypy-extensions==1.2.0 pathspec==1.1.1 typing-extensions==4.16.0",
+        nix_setup="uv venv --clear .venv && . .venv/bin/activate && uv pip install mypy==2.5.0 setuptools==84.2.1 ast-serialize==0.13.1 librt==0.17.0 mypy-extensions==1.2.0 pathspec==1.1.1 typing-extensions==4.16.0",
         file="leibniz_mypyc.py",
         compile=(
             '. .venv/bin/activate && '
