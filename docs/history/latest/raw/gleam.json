@@ -1,50 +1,80 @@
 {
-  "Mean": "37.14840281618667s",
-  "Max": "37.37346006252s",
+  "Mean": "36.75508744414s",
+  "Max": "36.85733034414s",
   "Target": "gleam",
-  "Stddev": "0.2188046220284797s",
-  "Version": "1.14.0",
+  "Stddev": "0.09064762587144271s",
+  "Version": "1.19.0",
   "Language": "Gleam",
-  "UserTime": "36.02443546666667s",
-  "SystemTime": "0.1802669s",
-  "Median": "37.13530954652s",
+  "UserTime": "35.64463948s",
+  "SystemTime": "0.2662445533333333s",
+  "Median": "36.72337692214s",
   "Command": "(cd leibniz_app && gleam run)",
   "TimesPerRun": [
-    36.93643883952,
-    37.13530954652,
-    37.37346006252
+    36.85733034414,
+    36.72337692214,
+    36.68455506614
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "36.93643883952s",
+  "Min": "36.68455506614s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
   "CalculatedPi": "3.1415926525880504",
+  "MathMode": "compiler-default",
+  "ExplicitSIMD": false,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "cp leibniz.gleam leibniz_app/src/leibniz_app.gleam && cp rounds.txt leibniz_app/ && cd leibniz_app && gleam build",
+  "Run": "(cd leibniz_app && gleam run)",
+  "Nixpkgs": [
+    "gleam@1.19.0",
+    "erlang@27.2"
+  ],
+  "NixFlakes": [],
+  "Category": "functional",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz.gleam",
+  "SourceFiles": {
+    "src/leibniz.gleam": {
+      "content": "import gleam/io\nimport gleam/int\nimport gleam/float\nimport gleam/string\nimport simplifile\n\npub fn main() {\n  let assert Ok(content) = simplifile.read(\"rounds.txt\")\n  let assert Ok(rounds) = int.parse(string.trim(content))\n  let stop = rounds + 2\n\n  let pi = leibniz(stop, 2, 1.0, 1.0)\n  io.println(float.to_string(pi *. 4.0))\n}\n\nfn leibniz(stop: Int, i: Int, x: Float, pi: Float) -> Float {\n  case i > stop {\n    True -> pi\n    False -> {\n      let new_x = float.negate(x)\n      let new_pi = pi +. new_x /. int.to_float(2 * i - 1)\n      leibniz(stop, i + 1, new_x, new_pi)\n    }\n  }\n}\n",
+      "sha256": "e214200c9a24b33c1c8b750a88c943d6bf8427f81087bb6345295e91a41d2f28"
+    }
+  },
+  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
+  "SuiteRunID": "speed-comparison-manual-625vl",
+  "MeasurementID": "2b18ec2e075747df92cc868940053b1d",
+  "ExecutionAdapter": "native",
+  "NixSetup": "gleam new leibniz_app && cd leibniz_app && sed -i 's/\\[dependencies\\]/[dependencies]\\nsimplifile = \"~> 2.0\"/' gleam.toml && gleam deps download",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.18.0",
+    "micropython": "1.24.1"
+  },
   "Environment": {
-    "arch": "x86_64",
-    "kernel": "6.18.38-talos",
     "cpu_model": "AMD EPYC-Genoa Processor",
     "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
     "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
   "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
   "AllowNativeFlags": true,
-  "MathMode": "compiler-default",
-  "ExplicitSIMD": false,
-  "Algorithm": "leibniz-series",
-  "Rounds": 1000000000,
-  "Compile": "cp leibniz.gleam leibniz_app/src/leibniz_app.gleam && cp rounds.txt leibniz_app/ && cd leibniz_app && gleam build",
-  "Run": "(cd leibniz_app && gleam run)",
-  "Nixpkgs": [
-    "gleam@1.14.0",
-    "erlang@27.2"
-  ],
-  "NixFlakes": [],
-  "Category": "functional",
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
@@ -97,54 +127,44 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-09-03T10:26:31Z",
-        "resolved": "github:NixOS/nixpkgs/9b9402b959a2276982ddd5ad3652a38b97f7c40b?lastModified=1788431191&narHash=sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA%3D"
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "gleam@1.14.0": {
-        "last_modified": "2026-03-15T17:58:12Z",
-        "resolved": "github:NixOS/nixpkgs/a07d4ce6bee67d7c838a8a5796e75dff9caa21ef#gleam",
+      "gleam@1.19.0": {
+        "last_modified": "2026-10-06T17:11:02Z",
+        "resolved": "github:NixOS/nixpkgs/e2ccecbf30866802b1db536246e0939eccbd7bfb#gleam",
         "source": "devbox-search",
-        "version": "1.14.0",
+        "version": "1.19.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/c9rpml4l4nss0dqyq4grkrha0w7yh9f4-gleam-1.14.0",
+                "path": "/nix/store/kiw07jif33zfl88fwg7prwqdvadxb5n2-gleam-1.19.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/c9rpml4l4nss0dqyq4grkrha0w7yh9f4-gleam-1.14.0"
+            "store_path": "/nix/store/kiw07jif33zfl88fwg7prwqdvadxb5n2-gleam-1.19.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/pcn2fw3brsk78nh22xxxi0b3l0ln0pn1-gleam-1.14.0",
+                "path": "/nix/store/4pi8cawp3qn6lh8fjc0ahgwivc2yv4ry-gleam-1.19.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/pcn2fw3brsk78nh22xxxi0b3l0ln0pn1-gleam-1.14.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/2qi4cs452dajbzfk14w7shmacf05acdy-gleam-1.14.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/2qi4cs452dajbzfk14w7shmacf05acdy-gleam-1.14.0"
+            "store_path": "/nix/store/4pi8cawp3qn6lh8fjc0ahgwivc2yv4ry-gleam-1.19.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/72pcqh367p7bymd4w2spwh6mpri170qn-gleam-1.14.0",
+                "path": "/nix/store/bfxzwbcxykymjxm4jdrja739m3bh02yj-gleam-1.19.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/72pcqh367p7bymd4w2spwh6mpri170qn-gleam-1.14.0"
+            "store_path": "/nix/store/bfxzwbcxykymjxm4jdrja739m3bh02yj-gleam-1.19.0"
           }
         }
       },
@@ -249,7 +269,7 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "gleam@1.14.0",
+      "gleam@1.19.0",
       "erlang@27.2",
       "hyperfine@1.18.0",
       "micropython@1.24.1"

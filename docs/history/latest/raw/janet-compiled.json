@@ -1,52 +1,82 @@
 {
-  "Mean": "13.77539094960667s",
-  "Max": "13.83751973594s",
+  "Mean": "14.13897383708667s",
+  "Max": "14.22651279742s",
   "Target": "janet-compiled",
-  "Stddev": "0.06746442949494598s",
-  "Version": "1.39.1",
+  "Stddev": "0.07687480066194142s",
+  "Version": "1.41.2",
   "Language": "Janet (compiled)",
-  "UserTime": "13.74513060666667s",
-  "SystemTime": "0.01273736666666667s",
-  "Median": "13.78502618394s",
+  "UserTime": "14.04544265333333s",
+  "SystemTime": "0.00999238666666667s",
+  "Median": "14.10794926942s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    13.83751973594,
-    13.70362692894,
-    13.78502618394
+    14.10794926942,
+    14.08245944442,
+    14.22651279742
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "13.70362692894s",
+  "Min": "14.08245944442s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
   "CalculatedPi": "3.1415926525880504",
-  "Environment": {
-    "arch": "x86_64",
-    "kernel": "6.18.38-talos",
-    "cpu_model": "AMD EPYC-Genoa Processor",
-    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
-    "cpu_threads": "4",
-    "runner": "homelab-argo"
-  },
-  "BuildSource": "native-devbox",
-  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-  "AllowNativeFlags": true,
   "MathMode": "compiler-default",
   "ExplicitSIMD": false,
   "Algorithm": "leibniz-series",
+  "Precision": "f64",
   "Rounds": 1000000000,
   "Compile": "mkdir -p /tmp/janet-modules && JANET_PATH=/tmp/janet-modules /tmp/jpm-prefix/bin/jpm quickbin leibniz_compiled.janet leibniz",
   "Run": "./leibniz",
   "Nixpkgs": [
-    "janet@1.39.1",
+    "janet@1.41.2",
     "git@2.47.1",
     "gcc@14.2.0",
     "gnumake@4.4.1"
   ],
   "NixFlakes": [],
   "Category": "compiled",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz_compiled.janet",
+  "SourceFiles": {
+    "src/leibniz_compiled.janet": {
+      "content": "(defn main [&]\n  (def rounds (-> (slurp \"rounds.txt\") string/trim scan-number))\n  (def stop (+ rounds 2))\n  (var pi 1.0)\n  (var x 1.0)\n  (for i 2 (+ stop 1)\n    (set x (- x))\n    (set pi (+ pi (/ x (- (* 2 i) 1)))))\n  (set pi (* pi 4.0))\n  (printf \"%.16f\" pi))\n",
+      "sha256": "8d2b941c87a4940b04121389ae07a8a8d7194b234942a37213c493461fa37bfd"
+    }
+  },
+  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
+  "SuiteRunID": "speed-comparison-manual-625vl",
+  "MeasurementID": "a8760b1d118f405db854371fdf1fd793",
+  "ExecutionAdapter": "native",
+  "NixSetup": "rm -rf /tmp/jpm /tmp/janet-modules /tmp/jpm-prefix && mkdir -p /tmp/janet-modules /tmp/jpm-prefix && git clone https://github.com/janet-lang/jpm.git /tmp/jpm && git -C /tmp/jpm checkout --detach 2430dec269f485473502bcdc2049ee332bc63908 && cd /tmp/jpm && JANET_PATH=/tmp/janet-modules JANET_PREFIX=/tmp/jpm-prefix janet bootstrap.janet && mkdir -p /tmp/jpm-prefix/bin /tmp/jpm-prefix/lib /tmp/jpm-prefix/include && cp -r \"$(dirname $(readlink -f $(command -v janet)))/../include/\"* /tmp/jpm-prefix/include/ && ln -sf \"$(command -v janet)\" /tmp/jpm-prefix/bin/janet && ln -sf \"$(dirname $(command -v janet))/../lib/libjanet.a\" /tmp/jpm-prefix/lib/libjanet.a",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.18.0",
+    "micropython": "1.24.1"
+  },
+  "Environment": {
+    "cpu_model": "AMD EPYC-Genoa Processor",
+    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
+    "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
+    "runner": "homelab-argo"
+  },
+  "BuildSource": "native-devbox",
+  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "AllowNativeFlags": true,
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
@@ -207,12 +237,12 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-09-03T10:26:31Z",
-        "resolved": "github:NixOS/nixpkgs/9b9402b959a2276982ddd5ad3652a38b97f7c40b?lastModified=1788431191&narHash=sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA%3D"
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "gnumake@4.4.1": {
-        "last_modified": "2026-08-27T07:16:00Z",
-        "resolved": "github:NixOS/nixpkgs/c27cdad491a991b11ed731760aa2ef8db0cb0410#gnumake",
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#gnumake",
         "source": "devbox-search",
         "version": "4.4.1",
         "systems": {
@@ -220,51 +250,51 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vw6ljpyd8nnql72sbf8nx6dgvdvgnwml-gnumake-4.4.1",
+                "path": "/nix/store/8l4wgxmhdxfvc9g18y76bnxl1ghgcp7n-gnumake-4.4.1",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/z2xa5yy1xhq30sasnbmwi0l8n84zqwpb-gnumake-4.4.1-man",
+                "path": "/nix/store/3h4fr0vcwhn62lppmwz2kr4z1qrl5g10-gnumake-4.4.1-man",
                 "default": true
               },
               {
                 "name": "doc",
-                "path": "/nix/store/dfbwcmnw5jvmij32y6ir6xrsgay96q85-gnumake-4.4.1-doc"
+                "path": "/nix/store/6xc12mfjdpps4gryzw1vba0kinx7mg5r-gnumake-4.4.1-doc"
               },
               {
                 "name": "info",
-                "path": "/nix/store/1pg3wc0xxajpirhqjrdnvvndirh49bcw-gnumake-4.4.1-info"
+                "path": "/nix/store/vri43a3jysfvlr7yyhw1qa6rvzzsc3hw-gnumake-4.4.1-info"
               }
             ],
-            "store_path": "/nix/store/vw6ljpyd8nnql72sbf8nx6dgvdvgnwml-gnumake-4.4.1"
+            "store_path": "/nix/store/8l4wgxmhdxfvc9g18y76bnxl1ghgcp7n-gnumake-4.4.1"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/clk5g7jn42zc3ydwz2xrv50wjvswh2j7-gnumake-4.4.1",
+                "path": "/nix/store/q07jxvck60qgrg4p1ywypddh5zz6i9s2-gnumake-4.4.1",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/aqbbbk5k348k0g1nfv15153rvdmml3dh-gnumake-4.4.1-man",
+                "path": "/nix/store/4yqlxwxva5hvnknzx4iiilmgjy2qy35q-gnumake-4.4.1-man",
                 "default": true
               },
               {
-                "name": "debug",
-                "path": "/nix/store/6ay3jj11iqkbab7309vssz67r6mr0c0p-gnumake-4.4.1-debug"
-              },
-              {
                 "name": "doc",
-                "path": "/nix/store/r1a35igf2l6b6r02qvpiayfsw3nssi2w-gnumake-4.4.1-doc"
+                "path": "/nix/store/5d1cpj29hkw3pky3cs89gbkgpsgb4mz5-gnumake-4.4.1-doc"
               },
               {
                 "name": "info",
-                "path": "/nix/store/mvl7q4ww27zhlcbgq4fbn68h3ms76isa-gnumake-4.4.1-info"
+                "path": "/nix/store/h2xl525mjqr9wyqfb51z85hglhy07hsg-gnumake-4.4.1-info"
+              },
+              {
+                "name": "debug",
+                "path": "/nix/store/h3d6nz3ihl1jarlhppmckfqx048d6mri-gnumake-4.4.1-debug"
               }
             ],
-            "store_path": "/nix/store/clk5g7jn42zc3ydwz2xrv50wjvswh2j7-gnumake-4.4.1"
+            "store_path": "/nix/store/q07jxvck60qgrg4p1ywypddh5zz6i9s2-gnumake-4.4.1"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -293,28 +323,28 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7ydf0dzbsq7w35bxifci2mslm76pw1qf-gnumake-4.4.1",
+                "path": "/nix/store/z565rgmn9vccv2h0g87z725pw610jmm8-gnumake-4.4.1",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/hnx4nm22wyl3qs52d66syyldypfyc88q-gnumake-4.4.1-man",
+                "path": "/nix/store/pfqv0fpdf48lj1x0a4ws49kjx6wbqa8q-gnumake-4.4.1-man",
                 "default": true
               },
               {
                 "name": "debug",
-                "path": "/nix/store/hplrxi8g1pxnr6s17s369vwcy3382q33-gnumake-4.4.1-debug"
+                "path": "/nix/store/y063fsa1m3f09v1j7vkzf9vciknp64jf-gnumake-4.4.1-debug"
               },
               {
                 "name": "doc",
-                "path": "/nix/store/ajv6150dm72i5w9y0p23mgnghdp5h9m5-gnumake-4.4.1-doc"
+                "path": "/nix/store/2hv3gf67ig7r1rz910l0chxkm8y5jx31-gnumake-4.4.1-doc"
               },
               {
                 "name": "info",
-                "path": "/nix/store/59p81ss2y7c2gc1khjr26z4ygzrmmymz-gnumake-4.4.1-info"
+                "path": "/nix/store/c2hmvqb78656k2w3lq7vzvpmkj2ysbda-gnumake-4.4.1-info"
               }
             ],
-            "store_path": "/nix/store/7ydf0dzbsq7w35bxifci2mslm76pw1qf-gnumake-4.4.1"
+            "store_path": "/nix/store/z565rgmn9vccv2h0g87z725pw610jmm8-gnumake-4.4.1"
           }
         }
       },
@@ -366,51 +396,51 @@
           }
         }
       },
-      "janet@1.39.1": {
-        "last_modified": "2025-11-23T21:50:36Z",
-        "resolved": "github:NixOS/nixpkgs/ee09932cedcef15aaf476f9343d1dea2cb77e261#janet",
+      "janet@1.41.2": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#janet",
         "source": "devbox-search",
-        "version": "1.39.1",
+        "version": "1.41.2",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/ys6n04fbamfdi76acaxvb68bx2nd3lcj-janet-1.39.1",
+                "path": "/nix/store/fym5kbigwyxmbq2xik975p1127035fzv-janet-1.41.2",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/ys6n04fbamfdi76acaxvb68bx2nd3lcj-janet-1.39.1"
+            "store_path": "/nix/store/fym5kbigwyxmbq2xik975p1127035fzv-janet-1.41.2"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/jd5qbwgyd5bb4crld1fz33l88azdzmrk-janet-1.39.1",
+                "path": "/nix/store/9wdmn076lmlhfirrj326xlc4ghk6r7j5-janet-1.41.2",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/jd5qbwgyd5bb4crld1fz33l88azdzmrk-janet-1.39.1"
+            "store_path": "/nix/store/9wdmn076lmlhfirrj326xlc4ghk6r7j5-janet-1.41.2"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/97hyl2i228xg449rcyh3a1ssr9xlin20-janet-1.39.1",
+                "path": "/nix/store/mk5nzmjqsx97w3yi7qbnqdzcagpshy03-janet-1.41.2",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/97hyl2i228xg449rcyh3a1ssr9xlin20-janet-1.39.1"
+            "store_path": "/nix/store/mk5nzmjqsx97w3yi7qbnqdzcagpshy03-janet-1.41.2"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/ksd28na3hjk77i12bqyclhcqsyz8dzsr-janet-1.39.1",
+                "path": "/nix/store/88iwhlk94pbpsbzlz5840y17b2xkrgf4-janet-1.41.2",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/ksd28na3hjk77i12bqyclhcqsyz8dzsr-janet-1.39.1"
+            "store_path": "/nix/store/88iwhlk94pbpsbzlz5840y17b2xkrgf4-janet-1.41.2"
           }
         }
       },
@@ -467,7 +497,7 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "janet@1.39.1",
+      "janet@1.41.2",
       "git@2.47.1",
       "gcc@14.2.0",
       "gnumake@4.4.1",

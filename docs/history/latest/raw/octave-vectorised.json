@@ -1,55 +1,85 @@
 {
-  "Mean": "17.33552070023334s",
-  "Max": "17.8918405059s",
+  "Mean": "16.57589542133333s",
+  "Max": "16.949473316s",
   "Target": "octave-vectorised",
-  "Stddev": "0.550356402242455s",
-  "Version": "10.3.0",
+  "Stddev": "0.3509539148126019s",
+  "Version": "11.3.0",
   "Language": "Octave (Vectorised)",
-  "UserTime": "9.415477433333333s",
-  "SystemTime": "7.78689966s",
-  "Median": "17.3233934549s",
+  "UserTime": "8.984912039999999s",
+  "SystemTime": "7.391104066666667s",
+  "Median": "16.525114995s",
   "Command": "octave leibniz_octave_vectorised.m",
   "TimesPerRun": [
-    17.3233934549,
-    16.7913281399,
-    17.8918405059
+    16.253097953,
+    16.525114995,
+    16.949473316
   ],
   "Accuracy": 9.497064080443327,
-  "Min": "16.7913281399s",
+  "Min": "16.253097953s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
   "CalculatedPi": "3.1415926525895954",
+  "MathMode": "compiler-default",
+  "ExplicitSIMD": true,
+  "Algorithm": "bounded-vector-sum",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "",
+  "Run": "octave leibniz_octave_vectorised.m",
+  "Nixpkgs": [
+    "octave@11.3.0"
+  ],
+  "NixFlakes": [],
+  "Category": "interpreted",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz_octave_vectorised.m",
+  "SourceFiles": {
+    "src/leibniz_octave_vectorised.m": {
+      "content": "% Calculate Pi using the Leibniz formula (vectorised)\n\nrounds = csvread('rounds.txt');\n\n% Bound the temporary vectors while preserving the signed denominator sequence.\ntotal = 0;\nfor first = (1 + mod(rounds,2) * 2 - 2 * rounds):(4 * 1000000):(2 * rounds)\n    last = min(first + 4 * (1000000 - 1), 2 * rounds);\n    total = total + sum(1 ./ (first:4:last));\nend\npi = 4 * total;\n\nfprintf('%0.16f\\n', pi)\n\n",
+      "sha256": "4f3de64d990842294b4d46ec74190ba4e311ca63decaec7fe403c16549133edb"
+    }
+  },
+  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
+  "SuiteRunID": "speed-comparison-manual-625vl",
+  "MeasurementID": "686169170e4141b684050a6813ab3c84",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.18.0",
+    "micropython": "1.24.1"
+  },
   "Environment": {
-    "arch": "x86_64",
-    "kernel": "6.18.38-talos",
     "cpu_model": "AMD EPYC-Genoa Processor",
     "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
     "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
   "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
   "AllowNativeFlags": true,
-  "MathMode": "compiler-default",
-  "ExplicitSIMD": true,
-  "Algorithm": "bounded-vector-sum",
-  "Rounds": 1000000000,
-  "Compile": "",
-  "Run": "octave leibniz_octave_vectorised.m",
-  "Nixpkgs": [
-    "octave@10.3.0"
-  ],
-  "NixFlakes": [],
-  "Category": "interpreted",
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-09-03T10:26:31Z",
-        "resolved": "github:NixOS/nixpkgs/9b9402b959a2276982ddd5ad3652a38b97f7c40b?lastModified=1788431191&narHash=sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA%3D"
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.18.0": {
         "last_modified": "2024-11-03T14:18:04Z",
@@ -147,51 +177,51 @@
           }
         }
       },
-      "octave@10.3.0": {
-        "last_modified": "2026-02-23T15:40:43Z",
-        "resolved": "github:NixOS/nixpkgs/80d901ec0377e19ac3f7bb8c035201e2e098cc97#octave",
+      "octave@11.3.0": {
+        "last_modified": "2026-10-07T09:43:42Z",
+        "resolved": "github:NixOS/nixpkgs/39ad350a0602fa0a58a544344e3e9187526ea45c#octave",
         "source": "devbox-search",
-        "version": "10.3.0",
+        "version": "11.3.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/yy317q9a9j4hnr525im4pw5b2qmlslzk-octave-10.3.0",
+                "path": "/nix/store/3bjl0475w2935nv70szildhb8866pjlr-octave-11.3.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/yy317q9a9j4hnr525im4pw5b2qmlslzk-octave-10.3.0"
+            "store_path": "/nix/store/3bjl0475w2935nv70szildhb8866pjlr-octave-11.3.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/c18h19c07icn3692cmq3wkgjj7aqfv93-octave-10.3.0",
+                "path": "/nix/store/734m57fsfl9brfx6spzl4vq116g454d3-octave-11.3.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/c18h19c07icn3692cmq3wkgjj7aqfv93-octave-10.3.0"
+            "store_path": "/nix/store/734m57fsfl9brfx6spzl4vq116g454d3-octave-11.3.0"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/dcqf63hgn8n0a0x0wiz8vwd9mdxa5g13-octave-10.3.0",
+                "path": "/nix/store/5iz507vjjrrqvyl73sp2asv70lm14c00-octave-11.3.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/dcqf63hgn8n0a0x0wiz8vwd9mdxa5g13-octave-10.3.0"
+            "store_path": "/nix/store/5iz507vjjrrqvyl73sp2asv70lm14c00-octave-11.3.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/ws9xwl01mhqzgap8l0n1m62j8dcbp7jq-octave-10.3.0",
+                "path": "/nix/store/936ymmzqzfiqqi6d8vwvi30wl3dwkbj9-octave-11.3.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/ws9xwl01mhqzgap8l0n1m62j8dcbp7jq-octave-10.3.0"
+            "store_path": "/nix/store/936ymmzqzfiqqi6d8vwvi30wl3dwkbj9-octave-11.3.0"
           }
         }
       }
@@ -200,7 +230,7 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "octave@10.3.0",
+      "octave@11.3.0",
       "hyperfine@1.18.0",
       "micropython@1.24.1"
     ],

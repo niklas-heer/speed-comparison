@@ -1,55 +1,85 @@
 {
-  "Mean": "1.13176552954s",
-  "Max": "1.14481964554s",
+  "Mean": "1.147320033273333s",
+  "Max": "1.15388208694s",
   "Target": "ocaml",
-  "Stddev": "0.01628997526402327s",
-  "Version": "5.3.0",
+  "Stddev": "0.005756656247517307s",
+  "Version": "5.5.0",
   "Language": "OCaml",
-  "UserTime": "1.130673066666667s",
-  "SystemTime": "0.001130406666666667s",
-  "Median": "1.13696689154s",
+  "UserTime": "1.14183536s",
+  "SystemTime": "0.00096974s",
+  "Median": "1.14495752694s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.13696689154,
-    1.14481964554,
-    1.11351005154
+    1.15388208694,
+    1.14495752694,
+    1.14312048594
   ],
   "Accuracy": 9.497116635483644,
-  "Min": "1.11351005154s",
+  "Min": "1.14312048594s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
   "CalculatedPi": "3.1415926525897171",
+  "MathMode": "compiler-default",
+  "ExplicitSIMD": false,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "ocamlopt -O3 -o leibniz leibniz.ml",
+  "Run": "./leibniz",
+  "Nixpkgs": [
+    "ocaml@5.5.0"
+  ],
+  "NixFlakes": [],
+  "Category": "functional",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz.ml",
+  "SourceFiles": {
+    "src/leibniz.ml": {
+      "content": "let calc rounds =\n  let sum = ref 0. in\n  let double = 2 * rounds in\n  (* Negative terms are summed as 1/(-d), so start at the most negative\n     denominator that is 1 mod 4. For odd rounds that is 3 - 2n, not 1 - 2n. *)\n  let curr = ref (1 - double + (if rounds land 1 = 1 then 2 else 0)) in\n  let upto = double + 1 in\n  while !curr < upto do\n    sum := !sum +. 1. /. float_of_int !curr;\n    curr := !curr + 4\n  done;\n  !sum\n\nlet () =\n  let rounds_txt = open_in_bin \"rounds.txt\" in\n  let rounds = int_of_string (input_line rounds_txt) in\n  close_in rounds_txt;\n\n  let pi = 4. *. calc rounds in\n  Printf.printf \"%.16f\\n\" pi\n\n",
+      "sha256": "2628e87efd7d0762c06add1f239135fda0ef0fbf165999b5a23fc86f159b7475"
+    }
+  },
+  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
+  "SuiteRunID": "speed-comparison-manual-625vl",
+  "MeasurementID": "cce990b993014303b501fe9e23729312",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.18.0",
+    "micropython": "1.24.1"
+  },
   "Environment": {
-    "arch": "x86_64",
-    "kernel": "6.18.38-talos",
     "cpu_model": "AMD EPYC-Genoa Processor",
     "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
     "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
   "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
   "AllowNativeFlags": true,
-  "MathMode": "compiler-default",
-  "ExplicitSIMD": false,
-  "Algorithm": "leibniz-series",
-  "Rounds": 1000000000,
-  "Compile": "ocamlopt -O3 -o leibniz leibniz.ml",
-  "Run": "./leibniz",
-  "Nixpkgs": [
-    "ocaml@5.3.0"
-  ],
-  "NixFlakes": [],
-  "Category": "functional",
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-09-03T10:26:31Z",
-        "resolved": "github:NixOS/nixpkgs/9b9402b959a2276982ddd5ad3652a38b97f7c40b?lastModified=1788431191&narHash=sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA%3D"
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.18.0": {
         "last_modified": "2024-11-03T14:18:04Z",
@@ -147,51 +177,41 @@
           }
         }
       },
-      "ocaml@5.3.0": {
-        "last_modified": "2026-01-23T17:20:52Z",
-        "resolved": "github:NixOS/nixpkgs/a1bab9e494f5f4939442a57a58d0449a109593fe#ocaml",
+      "ocaml@5.5.0": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#ocaml",
         "source": "devbox-search",
-        "version": "5.3.0",
+        "version": "5.5.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7idlml26ki8xbjb6v1pp6xn7m6y90g8h-ocaml-5.3.0",
+                "path": "/nix/store/a9y37f3afx6ga8fjn7gvlkvyhmsiyaqg-ocaml-5.5.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7idlml26ki8xbjb6v1pp6xn7m6y90g8h-ocaml-5.3.0"
+            "store_path": "/nix/store/a9y37f3afx6ga8fjn7gvlkvyhmsiyaqg-ocaml-5.5.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/3dc0a16xicqab7lsbkgfl8n7licxzx5j-ocaml-5.3.0",
+                "path": "/nix/store/xk94mm9848590nrcsl222rq9mqi2nfbg-ocaml-5.5.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/3dc0a16xicqab7lsbkgfl8n7licxzx5j-ocaml-5.3.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/xs8z7iyxp1l4i3nl0z99vvv75ffgc9bb-ocaml-5.3.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/xs8z7iyxp1l4i3nl0z99vvv75ffgc9bb-ocaml-5.3.0"
+            "store_path": "/nix/store/xk94mm9848590nrcsl222rq9mqi2nfbg-ocaml-5.5.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/hd2plb973mayw96bmw0fhayx5sski345-ocaml-5.3.0",
+                "path": "/nix/store/64a10wg1zxrvbap3q33ls59y99mwq03f-ocaml-5.5.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/hd2plb973mayw96bmw0fhayx5sski345-ocaml-5.3.0"
+            "store_path": "/nix/store/64a10wg1zxrvbap3q33ls59y99mwq03f-ocaml-5.5.0"
           }
         }
       }
@@ -200,7 +220,7 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "ocaml@5.3.0",
+      "ocaml@5.5.0",
       "hyperfine@1.18.0",
       "micropython@1.24.1"
     ],

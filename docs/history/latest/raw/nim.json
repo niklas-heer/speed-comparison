@@ -1,55 +1,85 @@
 {
-  "Mean": "0.1463955792266667s",
-  "Max": "0.15457516456s",
+  "Mean": "0.1424861061666667s",
+  "Max": "0.1446569195s",
   "Target": "nim",
-  "Stddev": "0.007084848114157595s",
-  "Version": "2.2.4",
+  "Stddev": "0.00193480394557622s",
+  "Version": "2.2.12",
   "Language": "Nim",
-  "UserTime": "0.1415273s",
-  "SystemTime": "0.00472608s",
-  "Median": "0.14243172556s",
+  "UserTime": "0.1421912733333333s",
+  "SystemTime": "0.0s",
+  "Median": "0.1418580215s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.15457516456,
-    0.14217984756,
-    0.14243172556
+    0.1409433775,
+    0.1418580215,
+    0.1446569195
   ],
   "Accuracy": 9.49510877379133,
-  "Min": "0.14217984756s",
+  "Min": "0.1409433775s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
   "CalculatedPi": "3.1415926525850821",
+  "MathMode": "relaxed",
+  "ExplicitSIMD": false,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "nim c --verbosity:0 -d:danger -d:lto --gc:arc --passC:'-march=native -fno-signed-zeros -fno-trapping-math -fassociative-math' --passL:'-s' -o:leibniz leibniz.nim",
+  "Run": "./leibniz",
+  "Nixpkgs": [
+    "nim@2.2.12"
+  ],
+  "NixFlakes": [],
+  "Category": "systems",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz.nim",
+  "SourceFiles": {
+    "src/leibniz.nim": {
+      "content": "import strutils\n\nlet rounds = readFile(\"rounds.txt\").strip().parseInt()\nvar pi = 1.0\n\n# -fno-signed-zeros -fno-trapping-math -fassociative-math gcc options and 32bit int loop counter allows vectorizing this loop.\n# Use cuint type so that it uses the same unsigned int type used in leibniz.c.\nfor i in 2.cuint..(rounds.cuint + 2):\n    pi += (if i mod 2 == 0: -1.0 else: 1.0) / float(2 * i - 1)\n\npi *= 4.0\necho pi.formatFloat(ffDecimal, 16)\n",
+      "sha256": "b39f2a08cb1cd40a3d94015e82ff6512da439db1562c8712a0618562767242ff"
+    }
+  },
+  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
+  "SuiteRunID": "speed-comparison-manual-625vl",
+  "MeasurementID": "5843d7afe316492a8cef5c3d38e6b088",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.18.0",
+    "micropython": "1.24.1"
+  },
   "Environment": {
-    "arch": "x86_64",
-    "kernel": "6.18.38-talos",
     "cpu_model": "AMD EPYC-Genoa Processor",
     "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
     "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
   "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
   "AllowNativeFlags": true,
-  "MathMode": "relaxed",
-  "ExplicitSIMD": false,
-  "Algorithm": "leibniz-series",
-  "Rounds": 1000000000,
-  "Compile": "nim c --verbosity:0 -d:danger -d:lto --gc:arc --passC:'-march=native -fno-signed-zeros -fno-trapping-math -fassociative-math' --passL:'-s' -o:leibniz leibniz.nim",
-  "Run": "./leibniz",
-  "Nixpkgs": [
-    "nim@2.2.4"
-  ],
-  "NixFlakes": [],
-  "Category": "systems",
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-09-03T10:26:31Z",
-        "resolved": "github:NixOS/nixpkgs/9b9402b959a2276982ddd5ad3652a38b97f7c40b?lastModified=1788431191&narHash=sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA%3D"
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.18.0": {
         "last_modified": "2024-11-03T14:18:04Z",
@@ -147,51 +177,41 @@
           }
         }
       },
-      "nim@2.2.4": {
-        "last_modified": "2026-06-27T07:37:20Z",
-        "resolved": "github:NixOS/nixpkgs/3d46470bb3030020f7e1361f33514854f5bfa86d#nim",
+      "nim@2.2.12": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#nim",
         "source": "devbox-search",
-        "version": "2.2.4",
+        "version": "2.2.12",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/i9w50x1xj2xsc97p35ffdv3kbjdl55kh-arm64-apple-darwin-nim-wrapper-2.2.4",
+                "path": "/nix/store/h055h3lxxsm8kql0mannw3706x740x7f-arm64-apple-darwin-nim-wrapper-2.2.12",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/i9w50x1xj2xsc97p35ffdv3kbjdl55kh-arm64-apple-darwin-nim-wrapper-2.2.4"
+            "store_path": "/nix/store/h055h3lxxsm8kql0mannw3706x740x7f-arm64-apple-darwin-nim-wrapper-2.2.12"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/ls0b169zf1v4d9bxnis3idg0851fd6bn-aarch64-unknown-linux-gnu-nim-wrapper-2.2.4",
+                "path": "/nix/store/2fh7rg634j8969c1r394llrsjmmhaip7-aarch64-unknown-linux-gnu-nim-wrapper-2.2.12",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/ls0b169zf1v4d9bxnis3idg0851fd6bn-aarch64-unknown-linux-gnu-nim-wrapper-2.2.4"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/v1nhsbxj0by9wsgslwj8z3wrkwxakh1j-x86_64-apple-darwin-nim-wrapper-2.2.4",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/v1nhsbxj0by9wsgslwj8z3wrkwxakh1j-x86_64-apple-darwin-nim-wrapper-2.2.4"
+            "store_path": "/nix/store/2fh7rg634j8969c1r394llrsjmmhaip7-aarch64-unknown-linux-gnu-nim-wrapper-2.2.12"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9nh7y167dz34imcvnbhwhilmfmn6dynk-x86_64-unknown-linux-gnu-nim-wrapper-2.2.4",
+                "path": "/nix/store/0cbdz34lsakfirycixckf6ypsd8hazhg-x86_64-unknown-linux-gnu-nim-wrapper-2.2.12",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9nh7y167dz34imcvnbhwhilmfmn6dynk-x86_64-unknown-linux-gnu-nim-wrapper-2.2.4"
+            "store_path": "/nix/store/0cbdz34lsakfirycixckf6ypsd8hazhg-x86_64-unknown-linux-gnu-nim-wrapper-2.2.12"
           }
         }
       }
@@ -200,7 +220,7 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "nim@2.2.4",
+      "nim@2.2.12",
       "hyperfine@1.18.0",
       "micropython@1.24.1"
     ],

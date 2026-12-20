@@ -1,140 +1,151 @@
 {
-  "Mean": "1.16348859526s",
-  "Max": "1.17145403726s",
+  "Mean": "4.58204064358s",
+  "Max": "4.61110975058s",
   "Target": "nasm",
-  "Stddev": "0.007081922469872453s",
-  "Version": "2.16.03",
+  "Stddev": "0.02642118508995995s",
+  "Version": "3.02",
   "Language": "Assembly (NASM x64)",
-  "UserTime": "1.15631008s",
-  "SystemTime": "0.003724340000000001s",
-  "Median": "1.16110819326s",
+  "UserTime": "4.560029533333334s",
+  "SystemTime": "0.001075346666666667s",
+  "Median": "4.57552602058s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.15790355526,
-    1.17145403726,
-    1.16110819326
+    4.57552602058,
+    4.55948615958,
+    4.61110975058
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.15790355526s",
+  "Min": "4.55948615958s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
   "CalculatedPi": "3.1415926545880506",
+  "MathMode": "compiler-default",
+  "ExplicitSIMD": false,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "nasm -f elf64 leibniz.asm -o leibniz.o && gcc -o leibniz leibniz.o",
+  "Run": "./leibniz",
+  "Nixpkgs": [
+    "nasm@3.02",
+    "gcc@16.2.0"
+  ],
+  "NixFlakes": [],
+  "Category": "systems",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz.asm",
+  "SourceFiles": {
+    "src/leibniz.asm": {
+      "content": "; NASM, Linux x86_64 System V ABI. Scalar double precision Leibniz series.\ndefault rel\nextern fopen, fscanf, fclose, printf\nglobal main\nsection .rodata\npath: db 'rounds.txt', 0\nmode: db 'r', 0\nscan_format: db '%lu', 0\nprint_format: db '%.16f', 10, 0\none: dq 1.0\nsection .text\nmain:\n    push rbp\n    mov rbp, rsp\n    sub rsp, 32\n    lea rdi, [path]\n    lea rsi, [mode]\n    call fopen wrt ..plt\n    test rax, rax\n    jz .error\n    mov [rbp-8], rax\n    mov rdi, rax\n    lea rsi, [scan_format]\n    lea rdx, [rbp-16]\n    xor eax, eax\n    call fscanf wrt ..plt\n    mov [rbp-24], eax\n    mov rdi, [rbp-8]\n    call fclose wrt ..plt\n    cmp dword [rbp-24], 1\n    jne .error\n    cmp qword [rbp-16], 1000000000\n    ja .error\n    movsd xmm2, [one]\n    xor ecx, ecx\n.loop:\n    cmp rcx, [rbp-16]\n    jae .print\n    mov eax, ecx\n    and eax, 1\n    lea rax, [rax*2-1]\n    cvtsi2sd xmm0, rax\n    lea rax, [rcx*2+3]\n    cvtsi2sd xmm1, rax\n    divsd xmm0, xmm1\n    addsd xmm2, xmm0\n    inc rcx\n    jmp .loop\n.print:\n    movsd xmm0, xmm2\n    addsd xmm0, xmm0\n    addsd xmm0, xmm0\n    lea rdi, [print_format]\n    mov eax, 1\n    call printf wrt ..plt\n    xor eax, eax\n    leave\n    ret\n.error:\n    mov eax, 1\n    leave\n    ret\nsection .note.GNU-stack noalloc noexec nowrite progbits\n",
+      "sha256": "23b56103d0878a94315df583aa617b68c894a4999a3396196fd30efbef93a949"
+    }
+  },
+  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
+  "SuiteRunID": "speed-comparison-manual-625vl",
+  "MeasurementID": "5ee66fb563fd4473933ce7cb750a7302",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.18.0",
+    "micropython": "1.24.1"
+  },
   "Environment": {
-    "arch": "x86_64",
-    "kernel": "6.18.38-talos",
     "cpu_model": "AMD EPYC-Genoa Processor",
     "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
     "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
   "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
   "AllowNativeFlags": true,
-  "MathMode": "compiler-default",
-  "ExplicitSIMD": false,
-  "Algorithm": "leibniz-series",
-  "Rounds": 1000000000,
-  "Compile": "nasm -f elf64 leibniz.asm -o leibniz.o && gcc -o leibniz leibniz.o",
-  "Run": "./leibniz",
-  "Nixpkgs": [
-    "nasm@2.16.03",
-    "gcc@15.2.0"
-  ],
-  "NixFlakes": [],
-  "Category": "systems",
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
-      "gcc@15.2.0": {
-        "last_modified": "2026-07-08T21:13:06Z",
-        "resolved": "github:NixOS/nixpkgs/389ed85304b281ca7f306cf8a1eb4378651ca44e#gcc",
+      "gcc@16.2.0": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#gcc",
         "source": "devbox-search",
-        "version": "15.2.0",
+        "version": "16.2.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/rd7b05akhyscn3g6wpvsb9dkkach23l9-gcc-wrapper-15.2.0",
+                "path": "/nix/store/sc0yfj74svyg3addnjkqkhk0c9xzb2rr-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/3n21z69f4gyjlxzckp7ahwh5xm7ja2iq-gcc-wrapper-15.2.0-man",
+                "path": "/nix/store/lx66zprkzw9qc2w2khrim7kx9k2gl33m-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/r9v30l61j6ysi014s5l2i9p8k0gmhym8-gcc-wrapper-15.2.0-info"
+                "path": "/nix/store/c6h3s4vv77ifmdsxd43198cjwafby0b2-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/rd7b05akhyscn3g6wpvsb9dkkach23l9-gcc-wrapper-15.2.0"
+            "store_path": "/nix/store/sc0yfj74svyg3addnjkqkhk0c9xzb2rr-gcc-wrapper-16.2.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/d6gsw7k6sba2m5zjd3xm79kaah97x62w-gcc-wrapper-15.2.0",
+                "path": "/nix/store/99zij8qfs8wzbb2njrj18ys8hpnrcj3p-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/j3b3p3l6p756kkgd4kaxzhrs50yplf2z-gcc-wrapper-15.2.0-man",
+                "path": "/nix/store/f6d10df52dpp9scf73gaingmmaz3k09g-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/b22nq0v9l958nhkf91292nq1dmh4irzr-gcc-wrapper-15.2.0-info"
+                "path": "/nix/store/322qdsgm2r9cay8hy5pamf5zb9wnspm9-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/d6gsw7k6sba2m5zjd3xm79kaah97x62w-gcc-wrapper-15.2.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/a9dhskc2ladjh7aph2z1b7x0lsdl506l-gcc-wrapper-15.2.0",
-                "default": true
-              },
-              {
-                "name": "man",
-                "path": "/nix/store/zhrv9vafnz3agiwznkij8p36fpa17py7-gcc-wrapper-15.2.0-man",
-                "default": true
-              },
-              {
-                "name": "info",
-                "path": "/nix/store/y0vblnaz09f5hws1pnx59fzvlpcrd1zn-gcc-wrapper-15.2.0-info"
-              }
-            ],
-            "store_path": "/nix/store/a9dhskc2ladjh7aph2z1b7x0lsdl506l-gcc-wrapper-15.2.0"
+            "store_path": "/nix/store/99zij8qfs8wzbb2njrj18ys8hpnrcj3p-gcc-wrapper-16.2.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vdaz6sk455r8sbpi7wzaf9vlz5i9yyvx-gcc-wrapper-15.2.0",
+                "path": "/nix/store/j1938gsbvbhkyz4kbmvjk56r479mkw3s-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/l4ybxax0plgjmcmna8lzyv2gal11k7m3-gcc-wrapper-15.2.0-man",
+                "path": "/nix/store/2k4gc6qmvqrglbfs5xbgx2b3rdbkcd96-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/9x640dyjh4kxiw70ifpp5s2bcnk7l2ai-gcc-wrapper-15.2.0-info"
+                "path": "/nix/store/d9sclwji6aqjdgs56p9mcjrq5p0859wl-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/vdaz6sk455r8sbpi7wzaf9vlz5i9yyvx-gcc-wrapper-15.2.0"
+            "store_path": "/nix/store/j1938gsbvbhkyz4kbmvjk56r479mkw3s-gcc-wrapper-16.2.0"
           }
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-09-03T10:26:31Z",
-        "resolved": "github:NixOS/nixpkgs/9b9402b959a2276982ddd5ad3652a38b97f7c40b?lastModified=1788431191&narHash=sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA%3D"
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.18.0": {
         "last_modified": "2024-11-03T14:18:04Z",
@@ -232,51 +243,41 @@
           }
         }
       },
-      "nasm@2.16.03": {
-        "last_modified": "2025-11-23T21:50:36Z",
-        "resolved": "github:NixOS/nixpkgs/ee09932cedcef15aaf476f9343d1dea2cb77e261#nasm",
+      "nasm@3.02": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#nasm",
         "source": "devbox-search",
-        "version": "2.16.03",
+        "version": "3.02",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/infavrr7s4xyrmk2plqi5y4kpqsdh27x-nasm-2.16.03",
+                "path": "/nix/store/5r2q8xbdx7rn7a5yrwj383kdl3682n2g-nasm-3.02",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/infavrr7s4xyrmk2plqi5y4kpqsdh27x-nasm-2.16.03"
+            "store_path": "/nix/store/5r2q8xbdx7rn7a5yrwj383kdl3682n2g-nasm-3.02"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/43v12yj7g41g4hzshsrnagsn9pw1iyl1-nasm-2.16.03",
+                "path": "/nix/store/sgr4aw2gylfp9nfvda56bl9bxa1kkl57-nasm-3.02",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/43v12yj7g41g4hzshsrnagsn9pw1iyl1-nasm-2.16.03"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/vghc2n4k6mf0msyxlqgh207nk43kgwhs-nasm-2.16.03",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/vghc2n4k6mf0msyxlqgh207nk43kgwhs-nasm-2.16.03"
+            "store_path": "/nix/store/sgr4aw2gylfp9nfvda56bl9bxa1kkl57-nasm-3.02"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/q18jfxnilx7yc8zm0in2gk10fm2g802w-nasm-2.16.03",
+                "path": "/nix/store/ww0v4r03zxkhng3smj0wxz6d4hhfnjjh-nasm-3.02",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/q18jfxnilx7yc8zm0in2gk10fm2g802w-nasm-2.16.03"
+            "store_path": "/nix/store/ww0v4r03zxkhng3smj0wxz6d4hhfnjjh-nasm-3.02"
           }
         }
       }
@@ -285,8 +286,8 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "nasm@2.16.03",
-      "gcc@15.2.0",
+      "nasm@3.02",
+      "gcc@16.2.0",
       "hyperfine@1.18.0",
       "micropython@1.24.1"
     ],

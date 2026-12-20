@@ -1,44 +1,34 @@
 {
-  "Mean": "3.652881836213334s",
-  "Max": "3.68302029288s",
+  "Mean": "3.606025090293333s",
+  "Max": "3.66362663496s",
   "Target": "mypyc",
-  "Stddev": "0.02749267736899585s",
+  "Stddev": "0.05034917432330444s",
   "Version": "3.12.8",
   "Language": "Python (mypyc)",
-  "UserTime": "3.6390015s",
-  "SystemTime": "0.01020036666666667s",
-  "Median": "3.64644987488s",
-  "Command": ". /app/.venv/bin/activate && python -c \"import leibniz_mypyc\"",
+  "UserTime": "3.567228s",
+  "SystemTime": "0.01761412s",
+  "Median": "3.58404970396s",
+  "Command": ". .venv/bin/activate && python -c \"import leibniz_mypyc; leibniz_mypyc.main()\"",
   "TimesPerRun": [
-    3.68302029288,
-    3.62917534088,
-    3.64644987488
+    3.66362663496,
+    3.58404970396,
+    3.57039893196
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "3.62917534088s",
+  "Min": "3.57039893196s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
   "CalculatedPi": "3.1415926545880506",
-  "Environment": {
-    "arch": "x86_64",
-    "kernel": "6.18.38-talos",
-    "cpu_model": "AMD EPYC-Genoa Processor",
-    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
-    "cpu_threads": "4",
-    "runner": "homelab-argo"
-  },
-  "BuildSource": "native-devbox",
-  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-  "AllowNativeFlags": true,
   "MathMode": "relaxed",
   "ExplicitSIMD": false,
   "Algorithm": "leibniz-series",
+  "Precision": "f64",
   "Rounds": 1000000000,
-  "Compile": ". /app/.venv/bin/activate && CFLAGS='-O3 -march=native -mtune=native -fomit-frame-pointer -fno-signed-zeros -fno-trapping-math -fassociative-math' mypyc leibniz_mypyc.py && python -c \"import leibniz_mypyc\"",
-  "Run": ". /app/.venv/bin/activate && python -c \"import leibniz_mypyc\"",
+  "Compile": ". .venv/bin/activate && CFLAGS='-O3 -march=native -mtune=native -fomit-frame-pointer -fno-signed-zeros -fno-trapping-math -fassociative-math' mypyc leibniz_mypyc.py && python -c \"import leibniz_mypyc\"",
+  "Run": ". .venv/bin/activate && python -c \"import leibniz_mypyc; leibniz_mypyc.main()\"",
   "Nixpkgs": [
     "python3@3.12.8",
     "gcc@14.2.0",
@@ -46,6 +36,46 @@
   ],
   "NixFlakes": [],
   "Category": "compiled",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz_mypyc.py",
+  "SourceFiles": {
+    "src/leibniz_mypyc.py": {
+      "content": "#!/usr/bin/env python\n# coding=utf-8\n\n\ndef leibniz(rounds: int) -> float:\n    pi: float = 1.0\n    x: float = 1.0\n    for i in range(2, rounds + 2):\n        x = -x\n        pi += x / (2 * i - 1)\n    return pi * 4.0\n\n\ndef main() -> None:\n    with open(\"rounds.txt\") as file:\n        rounds = int(file.read())\n\n    pi = leibniz(rounds)\n    print(\"{:.16f}\".format(pi))\n\n\n# Compilation imports the module to check it; only an explicit run computes pi.\nif __name__ == \"__main__\":\n    main()\n",
+      "sha256": "ba4c7c18141323525c5adb52db363df31cc0fe01a4aa5d62df06556bbc50ac9c"
+    }
+  },
+  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
+  "SuiteRunID": "speed-comparison-manual-625vl",
+  "MeasurementID": "c3e7d77a2d1940f7b4b17b850c74ef67",
+  "ExecutionAdapter": "native",
+  "NixSetup": "uv venv .venv && . .venv/bin/activate && uv pip install mypy==2.3.1 setuptools==84.0.0 ast-serialize==0.9.0 librt==0.15.0 mypy-extensions==1.1.0 pathspec==1.1.1 typing-extensions==4.16.0",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.18.0",
+    "micropython": "1.24.1"
+  },
+  "Environment": {
+    "cpu_model": "AMD EPYC-Genoa Processor",
+    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
+    "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
+    "runner": "homelab-argo"
+  },
+  "BuildSource": "native-devbox",
+  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "AllowNativeFlags": true,
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
@@ -134,8 +164,8 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-09-03T10:26:31Z",
-        "resolved": "github:NixOS/nixpkgs/9b9402b959a2276982ddd5ad3652a38b97f7c40b?lastModified=1788431191&narHash=sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA%3D"
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.18.0": {
         "last_modified": "2024-11-03T14:18:04Z",

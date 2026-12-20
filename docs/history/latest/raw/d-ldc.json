@@ -1,55 +1,85 @@
 {
-  "Mean": "0.58584728652s",
-  "Max": "0.58969685352s",
+  "Mean": "0.5623704837333333s",
+  "Max": "0.5693829454s",
   "Target": "d-ldc",
-  "Stddev": "0.003690964629746373s",
-  "Version": "1.41.0",
+  "Stddev": "0.006182383194583158s",
+  "Version": "1.42.0",
   "Language": "D (LDC)",
-  "UserTime": "0.5775002266666665s",
-  "SystemTime": "0.007421686666666666s",
-  "Median": "0.5855064365200001s",
+  "UserTime": "0.5594821533333333s",
+  "SystemTime": "0.001095286666666666s",
+  "Median": "0.5600222244s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.5823385695200001,
-    0.58969685352,
-    0.5855064365200001
+    0.5577062814,
+    0.5693829454,
+    0.5600222244
   ],
   "Accuracy": 9.495571117492275,
-  "Min": "0.5823385695200001s",
+  "Min": "0.5577062814s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
   "CalculatedPi": "3.1415926545934347",
+  "MathMode": "relaxed",
+  "ExplicitSIMD": false,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "ldc2 leibniz.d -of=leibniz -O3 -release -flto=thin -ffast-math",
+  "Run": "./leibniz",
+  "Nixpkgs": [
+    "ldc@1.42.0"
+  ],
+  "NixFlakes": [],
+  "Category": "systems",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz.d",
+  "SourceFiles": {
+    "src/leibniz.d": {
+      "content": "import std.stdio;\nimport std.file;\nimport std.string;\nimport std.conv;\n\ndouble pi = 1.0;\nuint rounds;\n\nvoid main() {\n    auto roundsText = cast(string) read(\"./rounds.txt\");\n    rounds = to!uint(strip(roundsText));\n    rounds += 2u;\n    foreach(i; 2u .. rounds) {\n        double x = -1.0 + 2.0 * (i & 0x1);\n        pi += (x / (2u * i - 1u));\n    }\n    pi *= 4.0;\n    writefln(\"%.16f\", pi);\n}\n",
+      "sha256": "ba54a41a295fc499b65b32c0685ea0b2fdb56d40f45204b31f7c6cc464002395"
+    }
+  },
+  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
+  "SuiteRunID": "speed-comparison-manual-625vl",
+  "MeasurementID": "4e8bbdab3a754b85ab9f55b448c37bc5",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.18.0",
+    "micropython": "1.24.1"
+  },
   "Environment": {
-    "arch": "x86_64",
-    "kernel": "6.18.38-talos",
     "cpu_model": "AMD EPYC-Genoa Processor",
     "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
     "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
   "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
   "AllowNativeFlags": true,
-  "MathMode": "relaxed",
-  "ExplicitSIMD": false,
-  "Algorithm": "leibniz-series",
-  "Rounds": 1000000000,
-  "Compile": "ldc2 leibniz.d -of=leibniz -O3 -release -flto=thin -ffast-math",
-  "Run": "./leibniz",
-  "Nixpkgs": [
-    "ldc@1.41.0"
-  ],
-  "NixFlakes": [],
-  "Category": "systems",
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-09-03T10:26:31Z",
-        "resolved": "github:NixOS/nixpkgs/9b9402b959a2276982ddd5ad3652a38b97f7c40b?lastModified=1788431191&narHash=sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA%3D"
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.18.0": {
         "last_modified": "2024-11-03T14:18:04Z",
@@ -99,67 +129,53 @@
           }
         }
       },
-      "ldc@1.41.0": {
-        "last_modified": "2026-08-12T11:28:58Z",
-        "resolved": "github:NixOS/nixpkgs/044bfe75bfe4c7bbe043dc17b5e42ea823b84a09#ldc",
+      "ldc@1.42.0": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#ldc",
         "source": "devbox-search",
-        "version": "1.41.0",
+        "version": "1.42.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/4wimdgvq2y4ikyfp9airyqr9d1x1y2zz-ldc-1.41.0",
+                "path": "/nix/store/mg1nij3s5lyjl5vljqzrc43pbcy468kz-ldc-1.42.0",
                 "default": true
               },
               {
                 "name": "include",
-                "path": "/nix/store/2hhkrk8icm9r6vmhgb5dnzp5xd1x6b7j-ldc-1.41.0-include"
+                "path": "/nix/store/vnf32hrcildbm4ickz3axfm99jbbh3im-ldc-1.42.0-include"
               }
             ],
-            "store_path": "/nix/store/4wimdgvq2y4ikyfp9airyqr9d1x1y2zz-ldc-1.41.0"
+            "store_path": "/nix/store/mg1nij3s5lyjl5vljqzrc43pbcy468kz-ldc-1.42.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/d7yqc7564l045njnkm3sz2cj84np0pnw-ldc-1.41.0",
+                "path": "/nix/store/mcqmg4278lz23mcpnfd35fqbl54343na-ldc-1.42.0",
                 "default": true
               },
               {
                 "name": "include",
-                "path": "/nix/store/adm4p5vh5q3sxi4hlbh7lfd5b2igmbcl-ldc-1.41.0-include"
+                "path": "/nix/store/ny5k45bivzmdlv8fdj72kbxbzv9cmc7c-ldc-1.42.0-include"
               }
             ],
-            "store_path": "/nix/store/d7yqc7564l045njnkm3sz2cj84np0pnw-ldc-1.41.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/khh7gfhwz6ljk7mi9ywiqa9xk61d3nwa-ldc-1.41.0",
-                "default": true
-              },
-              {
-                "name": "include",
-                "path": "/nix/store/8fk6vafa8rh893nnz65l4blg20mwfhjc-ldc-1.41.0-include"
-              }
-            ],
-            "store_path": "/nix/store/khh7gfhwz6ljk7mi9ywiqa9xk61d3nwa-ldc-1.41.0"
+            "store_path": "/nix/store/mcqmg4278lz23mcpnfd35fqbl54343na-ldc-1.42.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vfwmics6x8xbfv3i449n4k027nrw2z33-ldc-1.41.0",
+                "path": "/nix/store/61swp20qmcvs1bfj95xd6ykhyjdh3ii8-ldc-1.42.0",
                 "default": true
               },
               {
                 "name": "include",
-                "path": "/nix/store/875zcla6g6m9v8kaalh70ni8y8s99br8-ldc-1.41.0-include"
+                "path": "/nix/store/2lz01r8lrgzmr8zbn843ay0dwr5a04gh-ldc-1.42.0-include"
               }
             ],
-            "store_path": "/nix/store/vfwmics6x8xbfv3i449n4k027nrw2z33-ldc-1.41.0"
+            "store_path": "/nix/store/61swp20qmcvs1bfj95xd6ykhyjdh3ii8-ldc-1.42.0"
           }
         }
       },
@@ -216,7 +232,7 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "ldc@1.41.0",
+      "ldc@1.42.0",
       "hyperfine@1.18.0",
       "micropython@1.24.1"
     ],

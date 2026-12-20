@@ -1,55 +1,85 @@
 {
-  "Mean": "1.17159816244s",
-  "Max": "1.17767653344s",
+  "Mean": "1.14624720662s",
+  "Max": "1.16120696962s",
   "Target": "sbcl",
-  "Stddev": "0.0104711154777816s",
-  "Version": "2.5.10",
+  "Stddev": "0.01305595149551297s",
+  "Version": "2.6.8",
   "Language": "Common Lisp (SBCL)",
-  "UserTime": "1.148462933333333s",
-  "SystemTime": "0.01690085333333333s",
-  "Median": "1.17761073444s",
+  "UserTime": "1.12444774s",
+  "SystemTime": "0.01257435333333334s",
+  "Median": "1.14038348962s",
   "Command": "sbcl --noinform --load leibniz.fasl --eval '(main)' --quit",
   "TimesPerRun": [
-    1.17761073444,
-    1.15950721944,
-    1.17767653344
+    1.14038348962,
+    1.16120696962,
+    1.13715116062
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.15950721944s",
+  "Min": "1.13715116062s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
   "CalculatedPi": "3.1415926545880506",
+  "MathMode": "compiler-default",
+  "ExplicitSIMD": false,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "sbcl --noinform --eval '(compile-file \"leibniz.lisp\")' --quit",
+  "Run": "sbcl --noinform --load leibniz.fasl --eval '(main)' --quit",
+  "Nixpkgs": [
+    "sbcl@2.6.8"
+  ],
+  "NixFlakes": [],
+  "Category": "functional",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz.lisp",
+  "SourceFiles": {
+    "src/leibniz.lisp": {
+      "content": "(declaim (optimize (speed 3) (safety 0) (debug 0)))\n\n(defun leibniz (rounds)\n  (declare (optimize (speed 3) (safety 0) (debug 0))\n           (fixnum rounds))\n  (let ((ans 1.0d0)\n        (sig 1.0d0)\n        (end (ash (1+ rounds) 1)))\n    (declare (double-float ans sig)\n             (fixnum end))\n    (loop for i of-type fixnum from 3 below end by 2\n          do (setf sig (- sig))\n             (incf ans (/ sig i)))\n    (* ans 4)))\n\n(defun main ()\n  (with-open-file (in \"rounds.txt\")\n    (declare (optimize (speed 3) (safety 0) (debug 0))) ; in the spirit of the thing..\n    (let ((*read-default-float-format* 'double-float)\n          (n (parse-integer (read-line in))))\n      (princ (leibniz n))\n      (fresh-line))))\n",
+      "sha256": "11e35be52e800e7eebd4e5518469b5de792b16e29cb4959389ce92634e31f4c1"
+    }
+  },
+  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
+  "SuiteRunID": "speed-comparison-manual-625vl",
+  "MeasurementID": "39a9f3840f664aa9bf7b11d2a35502b7",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.18.0",
+    "micropython": "1.24.1"
+  },
   "Environment": {
-    "arch": "x86_64",
-    "kernel": "6.18.38-talos",
     "cpu_model": "AMD EPYC-Genoa Processor",
     "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
     "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
   "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
   "AllowNativeFlags": true,
-  "MathMode": "compiler-default",
-  "ExplicitSIMD": false,
-  "Algorithm": "leibniz-series",
-  "Rounds": 1000000000,
-  "Compile": "sbcl --noinform --eval '(compile-file \"leibniz.lisp\")' --quit",
-  "Run": "sbcl --noinform --load leibniz.fasl --eval '(main)' --quit",
-  "Nixpkgs": [
-    "sbcl@2.5.10"
-  ],
-  "NixFlakes": [],
-  "Category": "functional",
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-09-03T10:26:31Z",
-        "resolved": "github:NixOS/nixpkgs/9b9402b959a2276982ddd5ad3652a38b97f7c40b?lastModified=1788431191&narHash=sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA%3D"
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.18.0": {
         "last_modified": "2024-11-03T14:18:04Z",
@@ -147,51 +177,41 @@
           }
         }
       },
-      "sbcl@2.5.10": {
-        "last_modified": "2026-01-02T14:39:32Z",
-        "resolved": "github:NixOS/nixpkgs/16c7794d0a28b5a37904d55bcca36003b9109aaa#sbcl",
+      "sbcl@2.6.8": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#sbcl",
         "source": "devbox-search",
-        "version": "2.5.10",
+        "version": "2.6.8",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/h3i8q1wdsg9gppkpvcs2sq2yzv8ldd5w-sbcl-2.5.10",
+                "path": "/nix/store/6ghx7ifbm1j2ljq1v705zn9izqb4k5m4-sbcl-2.6.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/h3i8q1wdsg9gppkpvcs2sq2yzv8ldd5w-sbcl-2.5.10"
+            "store_path": "/nix/store/6ghx7ifbm1j2ljq1v705zn9izqb4k5m4-sbcl-2.6.8"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9q3q5way4slj45r0vx4kj4rm6x9qgi1p-sbcl-2.5.10",
+                "path": "/nix/store/j3a80b7phpyb8qd36yv0c7llkx88c87g-sbcl-2.6.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9q3q5way4slj45r0vx4kj4rm6x9qgi1p-sbcl-2.5.10"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/fpjjn2v5nl9svjhsaj9xp08r9rmwvv3v-sbcl-2.5.10",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/fpjjn2v5nl9svjhsaj9xp08r9rmwvv3v-sbcl-2.5.10"
+            "store_path": "/nix/store/j3a80b7phpyb8qd36yv0c7llkx88c87g-sbcl-2.6.8"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/yviqz1h87nysyy2i500wkmaqbdr4x1bz-sbcl-2.5.10",
+                "path": "/nix/store/p1naviy13ppfshaidwqr4mih5g7j1qvc-sbcl-2.6.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/yviqz1h87nysyy2i500wkmaqbdr4x1bz-sbcl-2.5.10"
+            "store_path": "/nix/store/p1naviy13ppfshaidwqr4mih5g7j1qvc-sbcl-2.6.8"
           }
         }
       }
@@ -200,7 +220,7 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "sbcl@2.5.10",
+      "sbcl@2.6.8",
       "hyperfine@1.18.0",
       "micropython@1.24.1"
     ],

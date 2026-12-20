@@ -1,55 +1,85 @@
 {
-  "Mean": "1.1689751947s",
-  "Max": "1.2144018697s",
+  "Mean": "1.13028315646s",
+  "Max": "1.15458774746s",
   "Target": "java-vecops",
-  "Stddev": "0.0466097408851604s",
-  "Version": "23.0.2",
+  "Stddev": "0.02908342342071432s",
+  "Version": "openjdk version \"25\" 2025-09-16",
   "Language": "Java (Vec Ops)",
-  "UserTime": "1.06955292s",
-  "SystemTime": "0.24569698s",
-  "Median": "1.1712574737s",
+  "UserTime": "1.01935096s",
+  "SystemTime": "0.2318706933333333s",
+  "Median": "1.13820100446s",
   "Command": "java --add-modules jdk.incubator.vector leibnizVecOps",
   "TimesPerRun": [
-    1.1212662407,
-    1.1712574737,
-    1.2144018697
+    1.15458774746,
+    1.13820100446,
+    1.09806071746
   ],
   "Accuracy": 9.498579822255827,
-  "Min": "1.1212662407s",
+  "Min": "1.09806071746s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
   "CalculatedPi": "3.14159265259308",
+  "MathMode": "compiler-default",
+  "ExplicitSIMD": true,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "javac --add-modules jdk.incubator.vector leibnizVecOps.java",
+  "Run": "java --add-modules jdk.incubator.vector leibnizVecOps",
+  "Nixpkgs": [
+    "jdk@25+36"
+  ],
+  "NixFlakes": [],
+  "Category": "jvm",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibnizVecOps.java",
+  "SourceFiles": {
+    "src/leibnizVecOps.java": {
+      "content": "import java.nio.charset.Charset;\nimport java.io.IOException;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\nimport java.nio.charset.StandardCharsets;\nimport jdk.incubator.vector.DoubleVector;\nimport jdk.incubator.vector.VectorOperators;\nimport jdk.incubator.vector.VectorSpecies;\nimport jdk.incubator.vector.VectorMask;\nimport jdk.incubator.vector.VectorShuffle;\n\n\n\npublic class leibnizVecOps {\n  static String readFile(String path, Charset encoding) throws IOException {\n    byte[] encoded = Files.readAllBytes(Paths.get(path));\n    return new String(encoded, encoding);\n  }\n\n  public static void main(String[] args) {\n    String data = \"\";\n\n    try {\n      data = readFile(\"rounds.txt\", StandardCharsets.UTF_8);\n    } catch (IOException err) {\n      System.out.println(\"Couldn't read file:\\n\" + err.getMessage());\n    }\n\n    int rounds = Integer.parseInt(data.replace(\"\\n\", \"\").replace(\"\\r\", \"\"));\n\n    final VectorSpecies<Double> species = DoubleVector.SPECIES_PREFERRED;\n    final int vecLen = species.length();\n    final int nVecGroups = rounds / vecLen;\n\n    final DoubleVector divConstants = DoubleVector.fromArray(species, new double[]{1.0, 3.0, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0},0);\n    final DoubleVector aones = DoubleVector.fromArray(species, new double[]{1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0},0);\n    final DoubleVector ones = DoubleVector.broadcast(species, 1.0);\n    DoubleVector sumTarget = DoubleVector.broadcast(species, 0.0);\n    final int dvecLen = vecLen*2;\n\n\n    for(int vidx = 0; vidx < nVecGroups; ++vidx) {\n      sumTarget = sumTarget.add(ones.div(divConstants.add(dvecLen*vidx).mul(aones)));\n    }\n\n    double pi = sumTarget.reduceLanes(VectorOperators.ADD);\n    for(int idx = nVecGroups * vecLen; idx < rounds; ++idx) {\n      final double x = 1.0 - (2.0 * (idx & 0x1));\n      pi += (x / (1 + (2*idx)));\n    }\n\n    pi *= 4;\n    System.out.println(pi);\n  }\n}\n",
+      "sha256": "ab2f575b9613f73a5caa946662a72e6123b98a35f4313437433240ffd3ff9f7a"
+    }
+  },
+  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
+  "SuiteRunID": "speed-comparison-manual-625vl",
+  "MeasurementID": "b06cc326dd5d48c7870b2eef0bdca6c3",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.18.0",
+    "micropython": "1.24.1"
+  },
   "Environment": {
-    "arch": "x86_64",
-    "kernel": "6.18.38-talos",
     "cpu_model": "AMD EPYC-Genoa Processor",
     "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
     "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
   "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
   "AllowNativeFlags": true,
-  "MathMode": "compiler-default",
-  "ExplicitSIMD": true,
-  "Algorithm": "leibniz-series",
-  "Rounds": 1000000000,
-  "Compile": "javac --add-modules jdk.incubator.vector leibnizVecOps.java",
-  "Run": "java --add-modules jdk.incubator.vector leibnizVecOps",
-  "Nixpkgs": [
-    "jdk@23.0.2"
-  ],
-  "NixFlakes": [],
-  "Category": "jvm",
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-09-03T10:26:31Z",
-        "resolved": "github:NixOS/nixpkgs/9b9402b959a2276982ddd5ad3652a38b97f7c40b?lastModified=1788431191&narHash=sha256-MFClkboDeW56feBCAeAV3Z3J2quGSZFlAOXQ4JjIlIA%3D"
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.18.0": {
         "last_modified": "2024-11-03T14:18:04Z",
@@ -99,39 +129,39 @@
           }
         }
       },
-      "jdk@23.0.2": {
+      "jdk@25+36": {
         "last_modified": "2025-10-22T20:59:19Z",
-        "resolved": "github:NixOS/nixpkgs/01b6809f7f9d1183a2b3e081f0a1e6f8f415cb09#jdk23",
+        "resolved": "github:NixOS/nixpkgs/01b6809f7f9d1183a2b3e081f0a1e6f8f415cb09#jdk25",
         "source": "devbox-search",
-        "version": "23.0.2+7",
+        "version": "25+36",
         "systems": {
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/5sw6m7y94pnrc58r0865imyr4vrspw9r-openjdk-23.0.2+7",
+                "path": "/nix/store/lsr9sdklahf4msrjlwmp8ysn4sycj3h7-openjdk-25+36",
                 "default": true
               },
               {
                 "name": "debug",
-                "path": "/nix/store/2qayscsahcqmajzal5pl1xwh19rcca1l-openjdk-23.0.2+7-debug"
+                "path": "/nix/store/j2183nlslm3k5bj04ikddddl63jgv8gl-openjdk-25+36-debug"
               }
             ],
-            "store_path": "/nix/store/5sw6m7y94pnrc58r0865imyr4vrspw9r-openjdk-23.0.2+7"
+            "store_path": "/nix/store/lsr9sdklahf4msrjlwmp8ysn4sycj3h7-openjdk-25+36"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/ig8xlmsz2x93hawrb63c1blragdn00mm-openjdk-23.0.2+7",
+                "path": "/nix/store/6wjxc7yjlz14qzrmlzpzirv65wisx3wd-openjdk-25+36",
                 "default": true
               },
               {
                 "name": "debug",
-                "path": "/nix/store/xf22dsiix5xflqbgszcbzzhz8kgv9pdr-openjdk-23.0.2+7-debug"
+                "path": "/nix/store/9gr02286v02zjrrxlb71524wa0mxbl0p-openjdk-25+36-debug"
               }
             ],
-            "store_path": "/nix/store/ig8xlmsz2x93hawrb63c1blragdn00mm-openjdk-23.0.2+7"
+            "store_path": "/nix/store/6wjxc7yjlz14qzrmlzpzirv65wisx3wd-openjdk-25+36"
           }
         }
       },
@@ -188,7 +218,7 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "jdk@23.0.2",
+      "jdk@25+36",
       "hyperfine@1.18.0",
       "micropython@1.24.1"
     ],
