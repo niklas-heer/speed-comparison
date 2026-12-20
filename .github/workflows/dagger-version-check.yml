@@ -25,8 +25,8 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
         with:
           python-version: '3.12'
       - name: Check package versions
@@ -39,7 +39,7 @@ jobs:
           ARGS=()
           if [ "$INCLUDE_UNSTABLE" = true ]; then ARGS+=(--include-unstable); fi
           uv run --locked python check_versions.py --json "${ARGS[@]}" > version-report.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: nix-version-report
           path: pipeline/version-report.json
@@ -49,7 +49,7 @@ jobs:
         run: |
           uv run --locked python update_versions.py version-report.json
           uv run --locked --extra dev pytest -q
-      - uses: peter-evans/create-pull-request@v6
+      - uses: peter-evans/create-pull-request@v8
         if: '!inputs.dry_run'
         with:
           branch: codex/nix-version-updates
