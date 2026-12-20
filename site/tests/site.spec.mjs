@@ -61,7 +61,7 @@ test("filter, sort, inspect provenance and download original evidence", async ({
     "Octave",
   );
   await page.getByRole("searchbox").fill("go@1.25.5");
-  await page.getByRole("link", { name: "Inspect Go, go", exact: true }).click();
+  await page.getByRole("link", { name: "Go, go", exact: true }).click();
   await expect(page.locator("h1")).toContainText("Go");
   const source = runData("2026-09-05T193245").results.find(
     (r) => r.target === "go",
@@ -229,4 +229,115 @@ test("theme control works when storage is unavailable", async ({ page }) => {
   await page.getByRole("button", { name: "Switch to light theme" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   expect(errors).toEqual([]);
+});
+
+test("search finds displayed compiler versions, flakes and packages", async ({ page }) => {
+  await page.goto("/runs/2026-09-05T193245/");
+  const rows = page.locator("#result-rows tr:visible");
+  const search = page.getByRole("searchbox");
+  // Shown in the Compiler / runtime column, absent from the Nixpkgs request.
+  await search.fill("1.100.0");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.getByRole("rowheader")).toContainText("rust-nightly");
+  await search.fill("nix-community/fenix");
+  await expect(rows).toHaveCount(1);
+  await expect(rows.getByRole("rowheader")).toContainText("rust-nightly");
+  await search.fill("swiftPackages.Dispatch");
+  await expect(rows).toHaveCount(3);
+  await search.fill("");
+  await page.locator("#sort").selectOption("name");
+  const names = await rows.evaluateAll((items) => items.map((r) => r.dataset.name));
+  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+});
+
+test("each result row has one link, named by a row header", async ({ page }) => {
+  await page.goto("/");
+  const rows = page.locator("#result-rows tr");
+  const count = await rows.count();
+  await expect(page.locator("#result-rows a")).toHaveCount(count);
+  await expect(page.locator('#result-rows th[scope="row"]')).toHaveCount(count);
+  await expect(page.locator("#result-rows th a.result-link")).toHaveCount(count);
+  await expect(page.getByRole("link", { name: "Go, go", exact: true })).toHaveAttribute(
+    "href",
+    `/results/${latest.id}/go/`,
+  );
+});
+
+test("results stay complete and the controls stay hidden without JavaScript", async ({
+  browser,
+}) => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto("/runs/2026-09-05T193245/");
+  await expect(page.locator(".filters")).toBeHidden();
+  await expect(page.getByRole("searchbox")).toBeHidden();
+  await expect(page.locator("#result-rows tr:visible")).toHaveCount(75);
+  await expect(page.locator("#result-count")).toHaveText("75 implementations");
+  await page.getByRole("link", { name: "Go, go", exact: true }).click();
+  await expect(page.locator("h1")).toContainText("Go");
+  await page.close();
+});
+
+test("the filter controls appear once JavaScript runs", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".filters")).toBeVisible();
+  await expect(page.getByRole("searchbox")).toBeVisible();
+});
+
+test("language icons load, and languages without one show initials", async ({ page }) => {
+  await page.goto("/runs/2026-09-05T193245/");
+  const symbols = page.locator("#result-rows .language-symbol");
+  await expect(symbols).toHaveCount(75);
+  for (const symbol of await symbols.all())
+    await expect(symbol).toHaveAttribute("aria-hidden", "true");
+  const sources = await page
+    .locator("#result-rows .language-symbol img")
+    .evaluateAll((images) => images.map((image) => [image.getAttribute("src"), image.alt]));
+  expect(sources.length).toBeGreaterThan(60);
+  for (const [, alt] of sources) expect(alt).toBe("");
+  for (const src of new Set(sources.map(([src]) => src)))
+    expect((await page.request.get(src)).ok(), src).toBe(true);
+  for (const target of ["octave", "mojo", "chezscheme", "nasm"]) {
+    const symbol = page.locator(`a[href$="/${target}/"] .language-symbol`);
+    await expect(symbol.locator("img")).toHaveCount(0);
+    await expect(symbol).toHaveText(/^\S{1,2}$/);
+  }
+});
+
+test("result pages carry run-specific titles, descriptions and previews", async ({
+  page,
+}) => {
+  await page.goto("/results/2026-09-05T193245/go/");
+  await expect(page).toHaveTitle("Go 1.25.5 (go) · Run 2026-09-05 · Speed comparison");
+  const description = page.locator('meta[name="description"]');
+  await expect(description).toHaveAttribute("content", /^Go 1\.25\.5 took a median .+ 2026-09-05 run/);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://speed-comparison.nheer.io/report-images/2026-09-05T193245.png",
+  );
+  await page.goto("/runs/2022-10-15T164557/");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://speed-comparison.nheer.io/history/2022-10-15T164557/combined_results.png",
+  );
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+    "content",
+    /2022-10-15/,
+  );
+  const image = await page.request.get("/history/2022-10-15T164557/combined_results.png");
+  expect(image.ok()).toBe(true);
+  await page.goto("/");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://speed-comparison.nheer.io/report-images/latest.png",
+  );
+});
+
+test("the built font license file lists both font notices", async ({ request }) => {
+  const response = await request.get("/font-licenses.txt");
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toMatch(/^text\/plain/);
+  const text = await response.text();
+  expect(text).toContain("Copyright 2016 The Inter Project Authors");
+  expect(text).toContain("Copyright 2024 The Geist Project Authors");
+  expect(text).not.toContain("export default");
 });

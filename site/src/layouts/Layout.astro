@@ -7,6 +7,8 @@ const {
   description = "Compare single-threaded programs that approximate π with the Leibniz series. Inspect their source code, compiler flags and individual timings.",
   canonical: includeCanonical = true,
   pageCount,
+  // A site path to the chart that represents this page in link previews.
+  image = "/report-images/latest.png",
 } = Astro.props;
 const route = Astro.url.pathname;
 const canonicalUrl =
@@ -14,7 +16,7 @@ const canonicalUrl =
     ? new URL(route, Astro.site).toString()
     : null;
 const shareImage = Astro.site
-  ? new URL("/report-images/latest.png", Astro.site).toString()
+  ? new URL(image, Astro.site).toString()
   : null;
 ---
 

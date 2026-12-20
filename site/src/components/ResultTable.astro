@@ -1,19 +1,12 @@
 ---
-import { timing, recordedTiming } from "../lib/results.mjs";
+import { timing, recordedTiming, searchText, iconName } from "../lib/results.mjs";
 const { results, runId, interactive = true } = Astro.props;
 const icons = import.meta.glob<ImageMetadata>("../../../icons/*.png", {
   eager: true,
   import: "default",
 });
-const aliases: Record<string, string> = {
-  cpp: "cplusplus", objc: "objectivec", sbcl: "lisp", deno: "denojs",
-  cpython: "python", mypyc: "python", pypy: "python", micropython: "python",
-  luajit: "lua",
-};
-const iconFor = (target: string) => {
-  const [base] = target.split("-");
-  return icons[`../../../icons/${aliases[base] ?? base}.png`];
-};
+const iconFor = (target: string) =>
+  icons[`../../../icons/${iconName(target)}.png`];
 const methods = {
   "leibniz-series": "Direct terms",
   "paired-terms": "Paired terms",
@@ -23,7 +16,7 @@ const methods = {
 
 {
   interactive && (
-    <div class="filters">
+    <div class="filters" hidden>
       <>
         <label class="search-label">
           <>
@@ -34,7 +27,7 @@ const methods = {
             <input
               id="search"
               type="search"
-              placeholder="Search programs or packages…"
+              placeholder="Search name, version, package…"
               aria-label="Search results"
             />
           </>
@@ -102,67 +95,58 @@ const methods = {
         <th scope="col">Sample range</th>
         <th scope="col">Method and math</th>
         <th scope="col">Compiler / runtime</th>
-        <th scope="col"><span class="sr-only">Inspect</span></th>
       </tr>
     </thead>
     <tbody id="result-rows"
       >{
         results.map((r) => (
           <tr
-            data-name={`${r.name} ${r.target} ${(r.raw?.Nixpkgs ?? []).join(" ")}`.toLowerCase()}
+            data-search={searchText(r)}
+            data-name={r.name.toLowerCase()}
             data-math={r.math}
             data-simd={String(r.simd)}
             data-method={r.algorithm}
             data-time={r.median}
           >
-            <>
-              <td>
-                <a class="result-link" href={`/results/${runId}/${r.target}/`}>
-                  <>
-                    <span class="language-symbol" aria-hidden="true">
-                      {iconFor(r.target) ? (
-                        <img src={iconFor(r.target).src} width="21" height="21" alt="" loading="lazy" />
-                      ) : r.name.slice(0, 2)}
-                    </span>
-                    <span>
-                      <>
-                        <strong>{r.name}</strong>
-                        <small>{r.target}</small>
-                      </>
-                    </span>
-                  </>
-                </a>
-              </td>
-              <td class="time-cell mono">{timing(r.median)}</td>
-              <td class="sample-range mono">
-                {r.raw?.Min && r.raw?.Max
-                  ? `${recordedTiming(r.raw.Min)} – ${recordedTiming(r.raw.Max)}`
-                  : "Not recorded"}
-              </td>
-              <td>
-                <div class="method-tags">
-                  <span>{methods[r.algorithm] ?? "Method not recorded"}</span>
-                  <span class:list={["badge", r.math === "relaxed" && "badge-orange"]}>
-                    {r.math === "compiler-default"
-                      ? "Compiler default"
-                      : r.math === "relaxed"
-                        ? "Relaxed math"
-                        : "Math not recorded"}
-                  </span>
-                  {r.simd && <span class="badge">Explicit SIMD</span>}
-                </div>
-              </td>
-              <td class="mono">{r.version || "Not recorded"}</td>
-              <td>
-                <a
-                  class="inspect"
-                  href={`/results/${runId}/${r.target}/`}
-                  aria-label={`Inspect ${r.name}, ${r.target}`}
-                >
-                  ↗
-                </a>
-              </td>
-            </>
+            <th scope="row">
+              <a
+                class="result-link"
+                href={`/results/${runId}/${r.target}/`}
+                aria-label={`${r.name}, ${r.target}`}
+              >
+                <span class="language-symbol" aria-hidden="true">
+                  {iconFor(r.target) ? (
+                    <img src={iconFor(r.target).src} width="21" height="21" alt="" loading="lazy" />
+                  ) : (
+                    r.name.replace(/[^\p{L}\p{N}]/gu, "").slice(0, 2) || "?"
+                  )}
+                </span>
+                <span>
+                  <strong>{r.name}</strong>
+                  <small>{r.target}</small>
+                </span>
+              </a>
+            </th>
+            <td class="time-cell mono">{timing(r.median)}</td>
+            <td class="sample-range mono">
+              {r.raw?.Min && r.raw?.Max
+                ? `${recordedTiming(r.raw.Min)} – ${recordedTiming(r.raw.Max)}`
+                : "Not recorded"}
+            </td>
+            <td>
+              <div class="method-tags">
+                <span>{methods[r.algorithm] ?? "Method not recorded"}</span>
+                <span class:list={["badge", r.math === "relaxed" && "badge-orange"]}>
+                  {r.math === "compiler-default"
+                    ? "Compiler default"
+                    : r.math === "relaxed"
+                      ? "Relaxed math"
+                      : "Math not recorded"}
+                </span>
+                {r.simd && <span class="badge">Explicit SIMD</span>}
+              </div>
+            </td>
+            <td class="mono">{r.version || "Not recorded"}</td>
           </tr>
         ))
       }</tbody>
@@ -174,7 +158,8 @@ const methods = {
 <script>
   const rows = document.querySelector<HTMLTableSectionElement>("#result-rows");
   const search = document.querySelector<HTMLInputElement>("#search");
-  if (rows && search) {
+  const filters = document.querySelector<HTMLElement>(".filters");
+  if (rows && search && filters) {
     const math = document.querySelector<HTMLSelectElement>("#math")!;
     const simd = document.querySelector<HTMLSelectElement>("#simd")!;
     const method = document.querySelector<HTMLSelectElement>("#method")!;
@@ -190,7 +175,7 @@ const methods = {
       let count = 0;
       for (const row of items) {
         row.hidden =
-          !row.dataset.name!.includes(search.value.toLowerCase().trim()) ||
+          !row.dataset.search!.includes(search.value.toLowerCase().trim()) ||
           !!(math.value && row.dataset.math !== math.value) ||
           !!(method.value && row.dataset.method !== method.value) ||
           !!(simd.value && row.dataset.simd !== simd.value);
@@ -204,5 +189,7 @@ const methods = {
     };
     for (const input of [search, math, simd, method, sort])
       input.addEventListener("input", update);
+    // The table works without JavaScript; the controls only appear once they can act.
+    filters.hidden = false;
   }
 </script>

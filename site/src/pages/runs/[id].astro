@@ -13,7 +13,10 @@ export function getStaticPaths() {
 const { run, data } = Astro.props;
 ---
 
-<Layout title={`Run ${run.id}`}
+<Layout
+  title={`Run ${run.id}`}
+  description={`Published benchmark snapshot from ${run.date}: ${run.languages} implementations of the Leibniz π approximation, with downloads of the original results.`}
+  image={data.chart}
   ><div class="page-heading">
     <a class="breadcrumb" href="/runs/">← All published runs</a><p
       class="eyebrow"

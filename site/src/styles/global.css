@@ -442,7 +442,6 @@ select {
   outline-offset: 3px;
 }
 .table-scroll {
-  /* Keep the visually hidden Inspect heading inside the scrolling table. */
   position: relative;
   overflow-x: auto;
 }
@@ -451,7 +450,7 @@ select {
   border-collapse: collapse;
   text-align: left;
 }
-.results-table th {
+.results-table thead th {
   color: var(--muted);
   font-family: var(--font-mono);
   font-weight: 520;
@@ -462,10 +461,14 @@ select {
   padding: 13px 16px;
   white-space: nowrap;
 }
-.results-table td {
+.results-table td,
+.results-table tbody th {
   border-bottom: 1px solid var(--line);
   padding: 15px 16px;
   font-size: 13px;
+}
+.results-table tbody th {
+  font-weight: inherit;
 }
 .results-table tbody tr:hover {
   background: var(--hover);
@@ -495,8 +498,7 @@ select {
   font-size: 14px;
   font-weight: 600;
 }
-.result-link:hover strong,
-.inspect:hover {
+.result-link:hover strong {
   color: var(--accent);
 }
 .result-link strong {
@@ -547,10 +549,6 @@ select {
 .results-table .sample-range {
   color: var(--muted);
   font-size: 12px;
-}
-.inspect {
-  font-size: 17px;
-  color: var(--muted);
 }
 .journal-preview {
   border-top: 1px solid var(--line);
@@ -1066,7 +1064,7 @@ pre {
   .results-table td {
     padding: 13px 9px;
   }
-  .results-table th {
+  .results-table thead th {
     font-size: 10px;
   }
   .row-num {

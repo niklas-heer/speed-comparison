@@ -28,6 +28,7 @@ const fields = {
   "Workload (terms)": r.rounds,
   Algorithm: r.algorithm,
   "Math mode": r.math,
+  Precision: r.precision,
   "Explicit SIMD": r.simd,
   "Native CPU flags allowed": raw?.AllowNativeFlags,
   "Warmup executions": raw?.WarmupRuns ?? r.summary.warmup_runs ?? protocol.WarmupRuns,
@@ -43,10 +44,14 @@ const fields = {
   "Profile provenance": protocol.MeasurementProfileProvenance,
 };
 const samples = raw?.TimesPerRun ?? [];
+const runDate = data.id.slice(0, 10);
+const versionLabel = r.version ? ` ${r.version}` : "";
+const pageTitle = `${r.name}${versionLabel} (${r.target}) · Run ${runDate}`;
+const pageDescription = `${r.name}${versionLabel} took a median ${timing(r.median)} to approximate π with ${r.rounds ? `${r.rounds.toLocaleString("en-US")} ` : ""}Leibniz terms in the ${runDate} run. See its samples, build commands, source code and package provenance.`;
 const known = new Set(["DevboxLock", "Environment", "DevboxConfig", "SourceFiles"]);
 ---
 
-<Layout title={`${r.name} · ${r.target}`}
+<Layout title={pageTitle} description={pageDescription} image={data.chart}
   ><div class="page-heading">
     <a class="breadcrumb" href={`/runs/${data.id}/`}>← Run {data.id}</a><p
       class="eyebrow"

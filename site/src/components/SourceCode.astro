@@ -1,19 +1,7 @@
 ---
 import { Code } from 'astro:components';
-import { repo } from '../lib/results.mjs';
+import { repo, sourceLanguage } from '../lib/results.mjs';
 const { result, revision } = Astro.props;
-const languages = {
-  adb:'ada', asm:'asm', ss:'scheme', rs:'rust', go:'go', c:'c', h:'c', cpp:'cpp', cc:'cpp', cs:'csharp', fs:'fsharp',
-  java:'java', kt:'kotlin', scala:'scala', clj:'clojure', groovy:'groovy', py:'python',
-  rb:'ruby', pl:'perl', raku:'raku', php:'php', lua:'lua', js:'javascript', ts:'typescript',
-  hs:'haskell', ml:'ocaml', ex:'elixir', exs:'elixir', erl:'erlang', gleam:'gleam',
-  swift:'swift', zig:'zig', nim:'nim', d:'d', odin:'odin', v:'v', jl:'julia',
-  r:'r', m:'matlab', lisp:'common-lisp', lsp:'common-lisp', l:'common-lisp', scm:'scheme',
-  dart:'dart', pas:'pascal', pp:'pascal', f90:'fortran-free-form', f:'fortran-fixed-form',
-  cob:'cobol', cr:'crystal', hx:'haxe', pony:'text', rkt:'racket', sh:'shellscript',
-  json:'json', toml:'toml', xml:'xml', csproj:'xml', fsproj:'xml', txt:'text',
-  ha:'text', mojo:'mojo', s:'asm', wat:'wasm', bas:'vb',
-};
 const files = [...result.sources].sort((a,b) => a.name === result.sourcePrimary ? -1 : b.name === result.sourcePrimary ? 1 : a.name.localeCompare(b.name));
 ---
 <section id="source" class="detail-section">
@@ -33,7 +21,7 @@ const files = [...result.sources].sort((a,b) => a.name === result.sourcePrimary 
           <button type="button" class="copy-source">Copy code</button>
         </div>
         <!-- Astro removes one final newline; append one so the recorded text survives. -->
-        <Code code={file.content + '\n'} lang={result.target === 'objc' ? 'objective-c' : (languages[file.name.split('.').pop().toLowerCase()] ?? 'text')} themes={{ light: "github-light", dark: "github-dark" }} wrap={false} />
+        <Code code={file.content + '\n'} lang={sourceLanguage(file.name, result.target)} themes={{ light: "github-light", dark: "github-dark" }} wrap={false} />
         <p class="source-checksum">SHA-256 · {file.sha256}</p>
       </details>
     ))}
