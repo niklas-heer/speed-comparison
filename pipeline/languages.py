@@ -34,7 +34,7 @@ from typing import Optional
 MARCH_NATIVE = "-march=native"
 
 # Shared tooling versions used for image builds
-HYPERFINE_VERSION = "1.18.0"
+HYPERFINE_VERSION = "1.21.0"
 MICROPYTHON_VERSION = "1.24.1"
 
 
@@ -90,8 +90,8 @@ ZEBRA = GitHubRelease(
 # GitHub publishes no digest or checksum file for this release. The pin is the
 # SHA-256 of the 114,450,290-byte asset (the size GitHub's release metadata
 # reports), downloaded on 2026-12-20, so later replacements of the asset fail.
-WASI_SDK_ARCHIVE = "wasi-sdk-25.0-x86_64-linux.tar.gz"
-WASI_SDK_SHA256 = "52640dde13599bf127a95499e61d6d640256119456d1af8897ab6725bcf3d89c"
+WASI_SDK_ARCHIVE = "wasi-sdk-35.0-x86_64-linux.tar.gz"
+WASI_SDK_SHA256 = "92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72"
 # Targets whose toolchain is a GitHub release rather than a Devbox package.
 GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA}
 GOOSE_DIST = GOOSE.dist
@@ -344,12 +344,12 @@ LANGUAGES: dict[str, Language] = {
         run="./leibniz", version_cmd="sbcl --version", base="lisp", category="functional",
     ),
     "cpython-numba": Language(
-        name="Python (Numba)", nixpkgs=("python3@3.12.8", "python312Packages.numba@0.61.0"),
+        name="Python (Numba)", nixpkgs=("python314@3.14.4", "python314Packages.numba@0.67.0"),
         file="leibniz_numba.py", run="python3 leibniz_numba.py",
         version_cmd="python3 --version", base="python", category="jit",
     ),
     "mojo": Language(
-        name="Mojo", nixpkgs=("python3@3.12.8", "uv@0.5.11", "gcc@16.2.0", "patchelf@0.15.2"),
+        name="Mojo", nixpkgs=("python314@3.14.4", "uv@0.12.22", "gcc@16.2.0", "patchelf@0.15.2"),
         file="leibniz.mojo", extra_files=("mojo-requirements.txt",),
         compile="uv venv .mojo && uv pip install --python .mojo/bin/python --require-hashes -r mojo-requirements.txt && .mojo/bin/mojo build -O3 leibniz.mojo -o leibniz && patchelf --force-rpath --set-interpreter \"$(cat $NIX_CC/nix-support/dynamic-linker)\" --set-rpath \"$(patchelf --print-rpath leibniz):$(dirname $(g++ -print-file-name=libstdc++.so.6))\" leibniz",
         run="./leibniz", version_cmd=".mojo/bin/mojo --version",
@@ -361,7 +361,7 @@ LANGUAGES: dict[str, Language] = {
         run="./leibniz", version_cmd="nasm -v", base="default", category="systems",
     ),
     "fsharp-simd": Language(
-        name="F# (SIMD)", nixpkgs=("dotnet-sdk@8.0.425",), file="fs-simd/Program.fs",
+        name="F# (SIMD)", nixpkgs=("dotnet-sdk_10@10.0.401",), file="fs-simd/Program.fs",
         compile="dotnet publish fs-simd/leibniz.fsproj -c Release -o out",
         run="dotnet ./out/leibniz.dll", version_cmd="dotnet --version", base="fsharp", category="dotnet",
     ),
@@ -619,7 +619,7 @@ LANGUAGES: dict[str, Language] = {
     # =========================================================================
     "csharp": Language(
         name="C#",
-        nixpkgs=("dotnet-sdk@8.0.425",),
+        nixpkgs=("dotnet-sdk_10@10.0.401",),
         file="leibniz.cs",
         compile="dotnet new console -n leibniz -o _build --force && cp leibniz.cs _build/Program.cs && cd _build && dotnet publish -c Release -r linux-x64 --self-contained -o ../out",
         run="./out/leibniz",
@@ -629,7 +629,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "csharp-simd": Language(
         name="C# (SIMD)",
-        nixpkgs=("dotnet-sdk@8.0.425",),
+        nixpkgs=("dotnet-sdk_10@10.0.401",),
         file="leibniz-simd.cs",
         compile="dotnet new console -n leibniz -o _build --force && cp leibniz-simd.cs _build/Program.cs && cd _build && dotnet publish -c Release -r linux-x64 --self-contained -o ../out",
         run="./out/leibniz",
@@ -639,7 +639,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "csharp-avx512": Language(
         name="C# (AVX-512)",
-        nixpkgs=("dotnet-sdk@8.0.425",),
+        nixpkgs=("dotnet-sdk_10@10.0.401",),
         file="leibniz-avx512.cs",
         compile="dotnet new console -n leibniz -o _build --force && cp leibniz-avx512.cs _build/Program.cs && cd _build && dotnet publish -c Release -r linux-x64 --self-contained -o ../out",
         run="./out/leibniz",
@@ -649,7 +649,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "fsharp": Language(
         name="F#",
-        nixpkgs=("dotnet-sdk@8.0.425",),
+        nixpkgs=("dotnet-sdk_10@10.0.401",),
         file="fs/Program.fs",
         compile="dotnet publish fs/leibniz.fsproj -c Release -o out",
         run="dotnet ./out/leibniz.dll",
@@ -672,7 +672,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "java-graalvm": Language(
         name="Java (GraalVM)",
-        nixpkgs=("graalvm-ce@23.0.1",),
+        nixpkgs=("graalvmPackages.graalvm-ce@25.4.4.1.1",),
         file="leibniz.java",
         compile="javac leibniz.java && native-image leibniz -o leibniz-native",
         run="./leibniz-native",
@@ -743,20 +743,20 @@ LANGUAGES: dict[str, Language] = {
     # =========================================================================
     "python": Language(
         name="Python (CPython)",
-        nixpkgs=("python3@3.12.8",),
+        nixpkgs=("python314@3.14.4",),
         file="leibniz.py",
-        run="python leibniz.py",
-        version_cmd="python --version",
+        run="python3 leibniz.py",
+        version_cmd="python3 --version",
         base="python",
         category="interpreted",
     ),
     "cpython-paired-terms": Language(
         name="Python (CPython paired terms)",
         algorithm="paired-terms",
-        nixpkgs=("python3@3.12.8",),
+        nixpkgs=("python314@3.14.4",),
         file="leibniz_paired.py",
-        run="python leibniz_paired.py",
-        version_cmd="python --version",
+        run="python3 leibniz_paired.py",
+        version_cmd="python3 --version",
         base="python",
         category="interpreted",
     ),
@@ -772,7 +772,7 @@ LANGUAGES: dict[str, Language] = {
     "cpython-numpy": Language(
         name="Python (NumPy)",
         algorithm="bounded-vector-sum",
-        nixpkgs=("python3@3.12.8", "python312Packages.numpy@2.2.2"),
+        nixpkgs=("python314@3.14.4", "python314Packages.numpy@2.5.2"),
         file="leibniz_np.py",
         run="python3 leibniz_np.py",
         version_cmd="python3 --version",
@@ -781,8 +781,8 @@ LANGUAGES: dict[str, Language] = {
     ),
     "mypyc": Language(
         name="Python (mypyc)",
-        nixpkgs=("python3@3.12.8", "gcc@14.2.0", "uv@0.5.11"),
-        nix_setup="uv venv .venv && . .venv/bin/activate && uv pip install mypy==2.3.1 setuptools==84.0.0 ast-serialize==0.9.0 librt==0.15.0 mypy-extensions==1.1.0 pathspec==1.1.1 typing-extensions==4.16.0",
+        nixpkgs=("python314@3.14.4", "gcc@16.2.0", "uv@0.12.22"),
+        nix_setup="uv venv .venv && . .venv/bin/activate && uv pip install mypy==2.5.0 setuptools==84.2.1 ast-serialize==0.13.1 librt==0.17.0 mypy-extensions==1.2.0 pathspec==1.1.1 typing-extensions==4.16.0",
         file="leibniz_mypyc.py",
         compile=(
             '. .venv/bin/activate && '
@@ -793,7 +793,7 @@ LANGUAGES: dict[str, Language] = {
         # Importing only loads the compiled extension; main() runs the benchmark.
         # Use double quotes to avoid conflict with hyperfine's single quotes.
         run='. .venv/bin/activate && python -c "import leibniz_mypyc; leibniz_mypyc.main()"',
-        version_cmd="python --version",
+        version_cmd="python3 --version",
         base="python",
         category="compiled",
     ),
@@ -945,7 +945,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "erlang": Language(
         name="Erlang",
-        nixpkgs=("erlang@27.2",),
+        nixpkgs=("erlang_28@28.0",),
         file="leibniz.erl",
         compile="erlc leibniz.erl",
         run="erl -noshell -s leibniz main -s init stop",
@@ -974,7 +974,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "gleam": Language(
         name="Gleam",
-        nixpkgs=("gleam@1.19.0", "erlang@27.2"),
+        nixpkgs=("gleam@1.19.0", "erlang_28@28.0"),
         nix_setup="gleam new leibniz_app && cd leibniz_app && sed -i 's/\\[dependencies\\]/[dependencies]\\nsimplifile = \"~> 2.0\"/' gleam.toml && gleam deps download",
         file="leibniz.gleam",
         # Build in leibniz_app and symlink rounds.txt so later workload updates take effect.
@@ -1125,10 +1125,10 @@ LANGUAGES: dict[str, Language] = {
         name="WASM (C via Wasmtime)",
         nixpkgs=("wasmtime@49.0.2", "wget@1.25.0"),
         nix_setup=(
-            f"wget -q https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-25/{WASI_SDK_ARCHIVE} && "
+            f"wget -q https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/{WASI_SDK_ARCHIVE} && "
             f"printf '%s  %s\\n' {WASI_SDK_SHA256} {WASI_SDK_ARCHIVE} | sha256sum -c - && "
             f"tar -xf {WASI_SDK_ARCHIVE} && "
-            "mv wasi-sdk-25.0-x86_64-linux /tmp/wasi-sdk && "
+            "rm -rf /tmp/wasi-sdk && mv wasi-sdk-35.0-x86_64-linux /tmp/wasi-sdk && "
             f"rm {WASI_SDK_ARCHIVE}"
         ),
         file="leibniz.c",

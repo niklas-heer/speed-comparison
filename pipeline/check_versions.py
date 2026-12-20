@@ -124,7 +124,7 @@ def get_nixhub_versions(package: str, stable_only: bool = True) -> list[str]:
     Returns:
         List of available version strings, newest first.
     """
-    url = f"https://search.devbox.sh/v1/search?q={quote(package)}"
+    url = f"https://search.devbox.sh/v2/pkg?name={quote(package)}"
 
     try:
         request = Request(
@@ -136,9 +136,9 @@ def get_nixhub_versions(package: str, stable_only: bool = True) -> list[str]:
         )
         with urlopen(request, timeout=30) as response:
             data = json.load(response)
-            matches = [p for p in data.get("packages", []) if p.get("name") == package]
-            versions = [v["version"] for p in matches for v in p.get("versions", [])
-                        if v.get("version")]
+            versions = [
+                r["version"] for r in data.get("releases", []) if r.get("version")
+            ]
 
             # Filter out unstable versions if requested
             if stable_only:

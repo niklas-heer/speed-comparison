@@ -88,7 +88,7 @@ def test_tool_packages_follow_resolved_versions_and_target_pins():
         "micropython@8.8.8",
     ]
     # MicroPython's own pin wins; never install two micropython versions.
-    assert get_tool_packages(micro, micropython_version="8.8.8") == ["hyperfine@1.18.0"]
+    assert get_tool_packages(micro, micropython_version="8.8.8") == [f"hyperfine@{HYPERFINE_VERSION}"]
     tooling = {"devbox_image": "image", "hyperfine": "9.9.9", "micropython": "8.8.8"}
     assert resolved_tooling(micro, tooling)["micropython"] == micro.nixpkgs[0].split("@")[1]
     assert resolved_tooling(c, tooling) == tooling
