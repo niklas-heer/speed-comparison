@@ -17,7 +17,10 @@
         (mone (sb-simd-avx:make-f64.4 -1.0 -1.0 -1.0 -1.0))
         (ivec (sb-simd-avx:make-f64.4 2.0 3.0 4.0 5.0))
         (pivec (sb-simd-avx:make-f64.4 0.0 0.0 0.0 0.0)))
-    (let ((vec-end (- rounds (mod rounds unroll))))
+    ;; Terms run from i = 2 below ROUNDS. Vector steps cover four terms from
+    ;; i = 2, so end them at 2 + 4 * floor(terms / 4); the scalar loop sums the
+    ;; remaining 0-3 terms once. VEC-END is even, so its first term is negative.
+    (let ((vec-end (- rounds (mod (- rounds 2) unroll))))
 
       (loop for i from 2 below vec-end by unroll do
         ;; compute den = (2 * i - 1)
@@ -32,7 +35,7 @@
         ;; now the wind-down loop
         (loop with underscore-x = 1.0d0 for i from vec-end below rounds do
           (setf underscore-x (- underscore-x)
-                underscore-pi (+ underscore-pi (* underscore-x (/ (- (* 2.0 i) 1.0))))))
+                underscore-pi (+ underscore-pi (* underscore-x (/ (- (* 2.0d0 i) 1.0d0))))))
         (* underscore-pi 4.0d0)))))
 
 (defun main ()

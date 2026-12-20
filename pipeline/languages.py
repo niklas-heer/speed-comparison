@@ -87,6 +87,11 @@ ZEBRA = GitHubRelease(
     asset_template="zebra-{version}-linux-x86_64.tar.gz",
     sha256="f7fac30be60b5a82f85e44ae9ad7ae6b0492298abf02bc811d15a7e24b996b38",
 )
+# GitHub publishes no digest or checksum file for this release. The pin is the
+# SHA-256 of the 114,450,290-byte asset (the size GitHub's release metadata
+# reports), downloaded on 2026-12-20, so later replacements of the asset fail.
+WASI_SDK_ARCHIVE = "wasi-sdk-25.0-x86_64-linux.tar.gz"
+WASI_SDK_SHA256 = "52640dde13599bf127a95499e61d6d640256119456d1af8897ab6725bcf3d89c"
 # Targets whose toolchain is a GitHub release rather than a Devbox package.
 GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA}
 GOOSE_DIST = GOOSE.dist
@@ -775,8 +780,9 @@ LANGUAGES: dict[str, Language] = {
             "-fno-signed-zeros -fno-trapping-math -fassociative-math' "
             'mypyc leibniz_mypyc.py && python -c "import leibniz_mypyc"'
         ),
-        # Use double quotes to avoid conflict with hyperfine's single quotes
-        run='. /app/.venv/bin/activate && python -c "import leibniz_mypyc"',
+        # Importing only loads the compiled extension; main() runs the benchmark.
+        # Use double quotes to avoid conflict with hyperfine's single quotes.
+        run='. /app/.venv/bin/activate && python -c "import leibniz_mypyc; leibniz_mypyc.main()"',
         version_cmd="python --version",
         base="python",
         category="compiled",
@@ -1104,10 +1110,11 @@ LANGUAGES: dict[str, Language] = {
         name="WASM (C via Wasmtime)",
         nixpkgs=("wasmtime@49.0.2", "wget@1.25.0"),
         nix_setup=(
-            "wget -q https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-25/wasi-sdk-25.0-x86_64-linux.tar.gz && "
-            "tar -xf wasi-sdk-25.0-x86_64-linux.tar.gz && "
+            f"wget -q https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-25/{WASI_SDK_ARCHIVE} && "
+            f"printf '%s  %s\\n' {WASI_SDK_SHA256} {WASI_SDK_ARCHIVE} | sha256sum -c - && "
+            f"tar -xf {WASI_SDK_ARCHIVE} && "
             "mv wasi-sdk-25.0-x86_64-linux /tmp/wasi-sdk && "
-            "rm wasi-sdk-25.0-x86_64-linux.tar.gz"
+            f"rm {WASI_SDK_ARCHIVE}"
         ),
         file="leibniz.c",
         compile="/tmp/wasi-sdk/bin/clang -O3 -o leibniz.wasm leibniz.c",
@@ -1129,12 +1136,20 @@ def get_all_versions() -> dict[str, str]:
     return {name: lang.primary_version for name, lang in LANGUAGES.items()}
 
 
-def get_tool_packages(lang: Language) -> list[str]:
-    """Add measurement tools without replacing a target's own runtime pin."""
+def get_tool_packages(
+    lang: Language,
+    *,
+    hyperfine_version: str = HYPERFINE_VERSION,
+    micropython_version: str = MICROPYTHON_VERSION,
+) -> list[str]:
+    """Add measurement tools without replacing a target's own runtime pin.
+
+    Pass the versions a resolved catalog pins; the defaults are this checkout's.
+    """
     provided = {package.split("@", 1)[0] for package in lang.nixpkgs}
     return [
         f"{name}@{version}"
-        for name, version in (("hyperfine", HYPERFINE_VERSION), ("micropython", MICROPYTHON_VERSION))
+        for name, version in (("hyperfine", hyperfine_version), ("micropython", micropython_version))
         if name not in provided
     ]
 

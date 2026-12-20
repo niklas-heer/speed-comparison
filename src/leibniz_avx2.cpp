@@ -25,7 +25,11 @@ int main()
     __m256d pivec   = _mm256_set_pd(0.0,0.0,0.0,0.0);
 
     rounds += 2u; // do this outside the loop
-    unsigned int vec_end = rounds - rounds % unroll;
+    // Terms run from i = 2 to rounds - 1. Each vector step covers four terms
+    // starting at i = 2, so the vector loop ends at 2 + 4 * floor(terms / 4).
+    // The scalar loop then sums the remaining 0-3 terms exactly once. Because
+    // vec_end is even, the scalar loop's first term is negative, matching _x.
+    unsigned int vec_end = rounds - ((rounds - 2u) % unroll);
 
     for (unsigned i=2u ; i < vec_end ; i+=unroll) // use ++i instead of i++
     {

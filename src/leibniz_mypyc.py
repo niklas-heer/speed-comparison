@@ -19,4 +19,6 @@ def main() -> None:
     print("{:.16f}".format(pi))
 
 
-main()
+# Compilation imports the module to check it; only an explicit run computes pi.
+if __name__ == "__main__":
+    main()

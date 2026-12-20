@@ -3,8 +3,10 @@
 
 This is a functional smoke check for pull requests: it installs the declared
 toolchain, compiles outside timing, runs the program on short workloads and
-applies the same convergence check as a published run. The timings are on a
-shared CI runner and are not benchmark results.
+applies the same convergence check as a published run. It also requires each
+output to equal an exact Leibniz finite sum, which catches boundary terms that
+are summed twice or skipped. The timings are on a shared CI runner and are not
+benchmark results.
 """
 
 from __future__ import annotations
@@ -20,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "pipeline"))
 
 from languages import DEFAULT_DEVBOX_IMAGE, LANGUAGES  # noqa: E402
+from result_metadata import check_finite_sum  # noqa: E402
 
 # Targets whose programs refuse to run without AVX-512. GitHub's runners do not
 # always have it, so these are skipped there and validated on the homelab worker.
@@ -81,22 +84,39 @@ def main() -> int:
     subprocess.run(command, check=True)
 
     lines = [f"### {LANGUAGES[args.target].name} (`{args.target}`)", "",
-             "| Rounds | Output | Median | User CPU | Version | Math | Algorithm |",
-             "| ---: | --- | ---: | ---: | --- | --- | --- |"]
+             "| Rounds | Output | Exact sum | Median | User CPU | Version | Math | Algorithm |",
+             "| ---: | --- | --- | ---: | ---: | --- | --- | --- |"]
+    errors = []
+    conventions = set()
     for count in rounds:
         result = json.loads((output / count / f"{args.target}.json").read_text())
+        try:
+            convention = check_finite_sum(result, args.target, int(count))
+            conventions.add(convention)
+            terms = convention.replace("rounds", "n")
+        except ValueError as error:
+            errors.append(str(error))
+            terms = "**no match**"
         lines.append(
-            f"| {int(count):,} | `{result['CalculatedPi']}` | {seconds(result['Median']):.3f} s "
+            f"| {int(count):,} | `{result['CalculatedPi']}` | {terms} "
+            f"| {seconds(result['Median']):.3f} s "
             f"| {seconds(result['UserTime']):.3f} s | {result['Version']} "
             f"| {result['MathMode']} | {result['Algorithm']} |"
         )
-    lines += ["", "CI runner timings show the program ran; they are not benchmark results.", ""]
+    if len(conventions) > 1:
+        # A program must sum the same number of terms for odd and even workloads.
+        errors.append(f"{args.target}: term count changes with the workload: "
+                      + ", ".join(sorted(conventions)))
+    lines += ["", "Exact sum names the term count matched: n+1 or n+2 terms for n rounds.",
+              "CI runner timings show the program ran; they are not benchmark results.", ""]
     summary = "\n".join(lines)
     print(summary)
     if path := os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(path, "a") as handle:
             handle.write(summary + "\n")
-    return 0
+    for error in errors:
+        print(f"::error::{error}")
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":
