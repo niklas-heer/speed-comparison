@@ -14,5 +14,5 @@ def computePi(rounds: Int): Double = {
 def main(): Unit = {
   val source = scala.io.Source.fromFile("rounds.txt")
   val rounds = try source.getLines().next().trim.toInt finally source.close()
-  println(java.lang.String.format(java.util.Locale.ROOT, "%.16f", java.lang.Double.valueOf(computePi(rounds))))
+  println(computePi(rounds))
 }

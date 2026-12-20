@@ -47,7 +47,7 @@ const samples = raw?.TimesPerRun ?? [];
 const runDate = data.id.slice(0, 10);
 const versionLabel = r.version ? ` ${r.version}` : "";
 const pageTitle = `${r.name}${versionLabel} (${r.target}) · Run ${runDate}`;
-const pageDescription = `${r.name}${versionLabel} took a median ${timing(r.median)} to approximate π with ${r.rounds ? `${r.rounds.toLocaleString("en-US")} ` : ""}Leibniz terms in the ${runDate} run. See its samples, build commands, source code and package provenance.`;
+const pageDescription = `${r.name}${versionLabel} took a median ${timing(r.median)} to approximate π with ${r.rounds ? `${r.rounds.toLocaleString("en-US")} rounds of the ` : ""}Leibniz series in the ${runDate} run. See its samples, build commands, source code and package provenance.`;
 const known = new Set(["DevboxLock", "Environment", "DevboxConfig", "SourceFiles"]);
 ---
 

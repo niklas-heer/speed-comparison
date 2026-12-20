@@ -1046,12 +1046,13 @@ LANGUAGES: dict[str, Language] = {
         name="Janet (compiled)",
         nixpkgs=("janet@1.41.2", "git@2.47.1", "gcc@14.2.0", "gnumake@4.4.1"),
         nix_setup=(
+            "chmod -R u+w /tmp/jpm-prefix 2>/dev/null || true; "
             "rm -rf /tmp/jpm /tmp/janet-modules /tmp/jpm-prefix && "
             "mkdir -p /tmp/janet-modules /tmp/jpm-prefix && "
             "git clone https://github.com/janet-lang/jpm.git /tmp/jpm && git -C /tmp/jpm checkout --detach 2430dec269f485473502bcdc2049ee332bc63908 && "
             "cd /tmp/jpm && JANET_PATH=/tmp/janet-modules JANET_PREFIX=/tmp/jpm-prefix janet bootstrap.janet && "
             "mkdir -p /tmp/jpm-prefix/bin /tmp/jpm-prefix/lib /tmp/jpm-prefix/include && "
-            "cp -r \"$(dirname $(readlink -f $(command -v janet)))/../include/\"* /tmp/jpm-prefix/include/ && ln -sf \"$(command -v janet)\" /tmp/jpm-prefix/bin/janet && "
+            "cp -r --no-preserve=mode \"$(dirname $(readlink -f $(command -v janet)))/../include/\"* /tmp/jpm-prefix/include/ && ln -sf \"$(command -v janet)\" /tmp/jpm-prefix/bin/janet && "
             "ln -sf \"$(dirname $(command -v janet))/../lib/libjanet.a\" /tmp/jpm-prefix/lib/libjanet.a"
         ),
         file="leibniz_compiled.janet",

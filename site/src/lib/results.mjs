@@ -222,7 +222,7 @@ export function isStandardComparison(result) {
     result.math === "compiler-default" &&
     result.algorithm === "leibniz-series" &&
     result.simd === false &&
-    result.precision !== mixedPrecision
+    (result.precision === null || result.precision === "f64")
   );
 }
 // The table badge for a row's precision; plain f64 needs none.
