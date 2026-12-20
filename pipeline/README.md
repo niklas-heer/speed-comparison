@@ -9,8 +9,12 @@ compilation, and benchmark commands. Two adapters use those definitions:
 
 Both use hyperfine and the MicroPython-compatible `scmeta.py`. Compilation precedes
 measurement. `result_metadata.py` validates finite, plausible Leibniz output and
-adds actual rounds and math/SIMD labels. Native results retain the resolved
-`devbox.lock`, including transitive Nix inputs.
+adds actual rounds and math/SIMD/precision labels. Its `check_finite_sum` also
+compares short runs with the exact finite sum, which the smoke check enforces.
+Both adapters record the same provenance through `evidence.py`: source files and
+digests read before compilation, measurement tools, source revision, suite and
+measurement IDs, and observed hardware, cgroup and process limits. Results retain
+the resolved `devbox.lock`, including transitive Nix inputs.
 
 Both adapters perform one warmup and three measured executions. The warmup
 also captures the output for validation, avoiding an extra execution solely for

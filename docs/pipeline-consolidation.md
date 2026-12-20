@@ -114,8 +114,11 @@ uv run --locked python analyze.py --folder /path/to/run/targets \
 
 This is local analysis, not authorization to promote a quick/subset report as latest.
 
-The Astro report is now live on Vercel, building directly from committed published
-snapshots. A separate daily Argo job archives those same snapshots in private
+The Astro report is now live, building directly from committed published
+snapshots. A Cloudflare Worker serves the primary site at
+https://speed-comparison.nheer.io/, Vercel keeps a static fallback at
+https://speed-comparison.vercel.app, and the old GitHub Pages address redirects to
+the primary site. A separate daily Argo job archives those same snapshots in private
 Postgres. Neither website builds nor archive retries repeat benchmarks. The
 maintainer requested this presentation/archive work while isolated runner selection
 remains pending; it does not replace the remaining Dagger dispatch/reporting gates.
@@ -199,8 +202,9 @@ The historical baseline lacks that identity and intentionally cannot seed a new
 runner checkpoint. The Argo adapter must supply and verify this identity and hold
 a global runner mutex; this CLI alone does not enable the suspended schedule.
 
-Vercel builds the separate Astro site from immutable published snapshots. The
-homelab Postgres archive indexes those snapshots for queries without
+The separate Astro site builds from immutable published snapshots and deploys to
+the Cloudflare Worker, with the Vercel build as a fallback. The homelab Postgres
+archive indexes those snapshots for queries without
 putting a database request in the public page path. Publication, archive import
 and website deployment can each be retried without repeating measurements.
 

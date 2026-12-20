@@ -46,7 +46,9 @@ You can read the entire calculation in many languages.
 | Scope | The test covers one numerical workload. It says little about web requests, database queries, memory use or scaling across cores. |
 
 We check that the result is finite and close enough to π for the requested
-workload. Different summation orders can change the last digits.
+workload. Different summation orders can change the last digits. Before a
+program joins, short test runs must also match the exact sum of the series, so a
+term counted twice or skipped fails the check.
 The [multithreaded Fortran example](src/alt/README.md#fortran-with-openmp)
 sits outside the comparison.
 

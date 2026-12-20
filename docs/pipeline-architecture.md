@@ -160,8 +160,9 @@ Follow nheer.io's separation between private data access and tested static deplo
 An Astro build reads a validated snapshot in the cluster, emits static assets and
 public JSON/CSV, passes browser checks, and only then publishes. Browsers never need
 Postgres credentials. A website change rebuilds the website, not the benchmarks.
-The existing GitHub Pages/history remains available during migration; an Astro
-rewrite must preserve historical links and downloadable datasets.
+The Astro site now serves these snapshots from a Cloudflare Worker at
+https://speed-comparison.nheer.io/ (Vercel fallback), and the GitHub Pages address
+redirects there. It must keep preserving historical links and downloadable datasets.
 
 Object storage holds immutable raw bundles under a dedicated results prefix with
 retention independent of Argo's 30-day log cleanup. Include source SHA, source and
