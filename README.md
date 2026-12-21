@@ -11,6 +11,7 @@ but you can’t use the results to rank languages for your application.
 
 [Compare results](https://speed-comparison.nheer.io/#results) ·
 [How we measure](https://speed-comparison.nheer.io/methodology/) ·
+[Journal](https://speed-comparison.nheer.io/journal/) ·
 [Run it locally](#quick-start) · [Contribute](#contributing)
 
 ## Two loops in Rust
@@ -64,6 +65,8 @@ include raw downloads and explain the 3h 5m 46s spent on the whole workflow.
 [Download the chart](https://speed-comparison.nheer.io/report-images/latest.png) ·
 [Why a billion terms?](https://speed-comparison.nheer.io/journal/why-a-billion-terms/)
 <!-- latest-run:end -->
+
+> **December 2026 update:** Nearly twenty implementations jumped 2x to 17x on the same host. Read [Why the rankings moved in December 2026](https://speed-comparison.nheer.io/journal/why-the-rankings-moved-in-december-2026/) for the before/after breakdown, toolchain upgrades, and the new "Standard only" filter.
 
 The [list of implementations](pipeline/languages.py) can change between runs.
 A quick check verifies that a program works. Only a full, validated run
