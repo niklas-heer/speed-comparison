@@ -44,6 +44,9 @@ class VersionInfo:
     hold: str | None = None
     # For a GitHub release update: the sha256 GitHub publishes for the new asset.
     sha256: str | None = None
+    # For version-suffixed Nix slots (e.g. python314, dotnet-sdk_10, clang_22):
+    # next stable major slot available in Devbox, requiring a manual slot switch.
+    next_major: str | None = None
 
 
 # Packages a target installs only to download a pinned release. Their version
@@ -106,19 +109,22 @@ def is_stable_version(version: str) -> bool:
     for pattern in ["alpha", "beta", "preview", "nightly", "dev", "canary"]:
         if pattern in lower:
             return False
-    if re.search(r"\drc\d*$", lower):
+    if re.search(r"\d(?:rc\d*|[ab]\d+)$", lower):
         return False
 
     return True
 
 
 @cache
-def get_nixhub_versions(package: str, stable_only: bool = True) -> list[str]:
+def get_nixhub_versions(
+    package: str, stable_only: bool = True, *, quiet_404: bool = False
+) -> list[str]:
     """Query the public Devbox catalog for available package versions.
 
     Args:
         package: Package name (without version, e.g., "rustc", "go")
         stable_only: If True, filter out preview/unstable versions
+        quiet_404: If True, return [] without logging stderr on HTTP 404
 
     Returns:
         List of available version strings, newest first.
@@ -149,7 +155,12 @@ def get_nixhub_versions(package: str, stable_only: bool = True) -> list[str]:
 
             return versions
 
-    except (URLError, HTTPError, ValueError, KeyError) as e:
+    except HTTPError as e:
+        if quiet_404 and e.code == 404:
+            return []
+        print(f"Version lookup failed for {package}: {e}", file=sys.stderr)
+        return []
+    except (URLError, ValueError, KeyError) as e:
         print(f"Version lookup failed for {package}: {e}", file=sys.stderr)
         return []
 
@@ -187,6 +198,51 @@ def is_date_version(version: str) -> bool:
     return bool(re.match(r"^\d{4}-\d{2}(?:-|[a-z]|$)", version))
 
 
+def next_major_slot_candidates(package: str, current: str = "") -> tuple[str, ...]:
+    """Return candidate next-major Nix package names for version-suffixed slots."""
+    for pattern in (
+        r"^(python3)(\d+)$",
+        r"^(dotnet-sdk_)(\d+)$",
+        r"^(erlang_)(\d+)$",
+        r"^(clang_)(\d+)$",
+        r"^(lua5_)(\d+)$",
+        r"^(jdk)(\d+)$",
+    ):
+        match = re.match(pattern, package)
+        if match:
+            prefix, num = match.groups()
+            return (f"{prefix}{int(num) + 1}",)
+    ghc_match = re.match(r"^(haskell\.compiler\.ghc9)(\d+)$", package)
+    if ghc_match:
+        prefix, minor = ghc_match.groups()
+        n = int(minor)
+        # GHC ships even-numbered minor lines (9.12, 9.14, 9.16); probe both +1 and +2.
+        return (f"{prefix}{n + 1}", f"{prefix}{n + 2}")
+    if package == "jdk" and current:
+        major = parse_version(current)[0]
+        if major >= 21:
+            return (f"jdk{major + 1}",)
+    return ()
+
+
+def find_next_major_slot(
+    package: str, current: str, stable_only: bool = True
+) -> str | None:
+    """Check whether a newer major Nix package slot has a stable release."""
+    best: tuple[tuple[int, ...], str, str] | None = None
+    for candidate in next_major_slot_candidates(package, current):
+        versions = get_nixhub_versions(candidate, stable_only=stable_only, quiet_404=True)
+        versions = [v for v in versions if is_date_version(v) == is_date_version(current)]
+        if not versions:
+            continue
+        newest = max(versions, key=parse_version)
+        if compare_versions(current, newest):
+            parsed = parse_version(newest)
+            if best is None or parsed > best[0]:
+                best = (parsed, candidate, newest)
+    return f"{best[1]}@{best[2]}" if best else None
+
+
 def check_language_version(target: str, lang: Language, stable_only: bool = True) -> VersionInfo:
     """Check if a language has updates available.
 
@@ -222,6 +278,8 @@ def check_language_version(target: str, lang: Language, stable_only: bool = True
     if hold is not None:
         update_available = False
 
+    next_major = find_next_major_slot(package, current, stable_only=stable_only)
+
     return VersionInfo(
         language=target,
         package=package,
@@ -230,6 +288,7 @@ def check_language_version(target: str, lang: Language, stable_only: bool = True
         update_available=update_available,
         package_type=package_type,
         hold=hold,
+        next_major=next_major,
     )
 
 
@@ -348,6 +407,7 @@ def print_results(results: list[VersionInfo], as_json: bool = False) -> None:
                 "package_type": r.package_type,
                 "hold": r.hold,
                 "sha256": r.sha256,
+                "next_major": r.next_major,
             }
             for r in results
         ]
@@ -373,6 +433,8 @@ def print_results(results: list[VersionInfo], as_json: bool = False) -> None:
                 continue
             if r.update_available:
                 status = "UPDATE AVAILABLE"
+            elif r.next_major:
+                status = f"next major: {r.next_major}"
             elif r.latest:
                 status = "up to date"
             else:
@@ -392,6 +454,8 @@ def print_results(results: list[VersionInfo], as_json: bool = False) -> None:
         for r in release_results:
             if r.update_available:
                 status = "UPDATE AVAILABLE"
+            elif r.next_major:
+                status = f"next major: {r.next_major}"
             elif r.latest:
                 status = "up to date"
             else:
@@ -416,6 +480,8 @@ def print_results(results: list[VersionInfo], as_json: bool = False) -> None:
                 continue
             if r.update_available:
                 status = "UPDATE AVAILABLE"
+            elif r.next_major:
+                status = f"next major: {r.next_major}"
             elif r.latest:
                 status = "up to date"
             else:

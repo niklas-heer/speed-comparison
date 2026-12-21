@@ -140,3 +140,45 @@ def test_get_nixhub_versions_warns_when_releases_missing(monkeypatch, capsys):
         assert "missing releases list" in err
     finally:
         check_versions.get_nixhub_versions.cache_clear()
+
+
+def test_next_major_slot_candidates_cover_versioned_nix_slots():
+    assert check_versions.next_major_slot_candidates("python314", "3.14.4") == ("python315",)
+    assert check_versions.next_major_slot_candidates("dotnet-sdk_10", "10.0.401") == (
+        "dotnet-sdk_11",
+    )
+    assert check_versions.next_major_slot_candidates("erlang_28", "28.0") == ("erlang_29",)
+    assert check_versions.next_major_slot_candidates("clang_22", "22.1.8") == ("clang_23",)
+    assert check_versions.next_major_slot_candidates("lua5_4", "5.4.4") == ("lua5_5",)
+    assert check_versions.next_major_slot_candidates("haskell.compiler.ghc914", "9.14.1") == (
+        "haskell.compiler.ghc915",
+        "haskell.compiler.ghc916",
+    )
+    assert check_versions.next_major_slot_candidates("jdk", "25+36") == ("jdk26",)
+    assert check_versions.next_major_slot_candidates("rustc", "1.98.1") == ()
+
+
+def test_check_language_version_reports_stable_next_major_without_auto_update(monkeypatch):
+    catalog = {
+        "python314": ["3.14.4", "3.14.3"],
+        "python315": ["3.15.0"],
+        "dotnet-sdk_10": ["10.0.401"],
+        "dotnet-sdk_11": [],  # only RCs exist, filtered out when stable_only=True
+    }
+    monkeypatch.setattr(
+        check_versions,
+        "get_nixhub_versions",
+        lambda pkg, stable_only=True, quiet_404=False: catalog.get(pkg, []),
+    )
+    assert check_versions.is_stable_version("3.15.0a7") is False
+    assert check_versions.is_stable_version("3.15.0b4") is False
+    assert check_versions.is_stable_version("3.15.0rc2") is False
+    assert check_versions.is_stable_version("2026-07a") is True
+
+    py = check_versions.check_language_version("python", LANGUAGES["python"])
+    assert py.update_available is False
+    assert py.next_major == "python315@3.15.0"
+
+    cs = check_versions.check_language_version("csharp", LANGUAGES["csharp"])
+    assert cs.update_available is False
+    assert cs.next_major is None

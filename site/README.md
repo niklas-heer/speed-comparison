@@ -79,7 +79,7 @@ The build includes the original snapshots, charts and workflow evidence.
    ```sh
    COUNTER_SERVICE="your-counter-worker" node config.mjs
    ```
-4. Verify the bundle with a dry run, then deploy with Wrangler 4.171.0:
+4. Verify the bundle with a dry run, then deploy with Wrangler 4.176.0:
    ```sh
    npx --yes wrangler@4.176.0 deploy --config .wrangler/production.json --dry-run
    npx --yes wrangler@4.176.0 deploy --config .wrangler/production.json
@@ -90,6 +90,11 @@ The build includes the original snapshots, charts and workflow evidence.
 
 To undo a Cloudflare deployment, pick the previous working version under
 **Deployments** of the `speed-comparison` Worker in Cloudflare and roll back.
+
+On `master` pushes and manual dispatches, `.github/workflows/site.yml` runs the
+same Worker deploy and `npm run archive -- import` automatically when the
+`CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `COUNTER_SERVICE` GitHub
+Actions secrets are set. Without them, the deploy step skips cleanly.
 
 ## Editing the journal
 
