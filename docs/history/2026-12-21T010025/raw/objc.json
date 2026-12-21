@@ -1,0 +1,284 @@
+{
+  "Mean": "0.14298582336s",
+  "Max": "0.14419151036s",
+  "Target": "objc",
+  "Stddev": "0.001814375215882593s",
+  "Version": "21.1.8",
+  "Language": "Objective-C",
+  "UserTime": "0.1415237733333333s",
+  "SystemTime": "0.001149313333333333s",
+  "Median": "0.14386679136s",
+  "Command": "./leibniz",
+  "TimesPerRun": [
+    0.14419151036,
+    0.14386679136,
+    0.14089916836
+  ],
+  "Accuracy": 9.496992149415638,
+  "Min": "0.14089916836s",
+  "ExitCodesPerRun": [
+    0,
+    0,
+    0
+  ],
+  "CalculatedPi": "3.1415926525894298",
+  "MathMode": "relaxed",
+  "ExplicitSIMD": false,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "clang -O3 -s -flto -march=native -mtune=native -fomit-frame-pointer -fno-signed-zeros -fno-trapping-math -fassociative-math $(gnustep-config --objc-flags) $(gnustep-config --base-libs) -o leibniz leibniz.m",
+  "Run": "./leibniz",
+  "Nixpkgs": [
+    "clang@21.1.8",
+    "gnustep-base@1.29.0"
+  ],
+  "NixFlakes": [],
+  "Category": "systems",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz.m",
+  "SourceFiles": {
+    "src/leibniz.m": {
+      "content": "#import <stdio.h>\n#import <stdlib.h>\n\nint main(int argc, const char * argv[]) {\n    FILE *file = fopen(\"rounds.txt\", \"r\");\n    if (!file) {\n        fprintf(stderr, \"Error: Cannot open rounds.txt\\n\");\n        return 1;\n    }\n\n    long rounds;\n    fscanf(file, \"%ld\", &rounds);\n    fclose(file);\n\n    double x = 1.0;\n    double pi = 1.0;\n\n    for (long i = 2; i <= rounds + 2; i++) {\n        x *= -1.0;\n        pi += x / (2.0 * i - 1.0);\n    }\n\n    pi *= 4.0;\n\n    printf(\"%.17g\", pi);\n    return 0;\n}\n",
+      "sha256": "5f50ca5803d063c2c1992b1a265f4afc482a8cbaf50f66dd78e35bfc019a548a"
+    }
+  },
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "1ae9e69ca4f04710a36423d97b4711f1",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.21.0",
+    "micropython": "1.24.1"
+  },
+  "Environment": {
+    "cpu_model": "AMD EPYC-Genoa Processor",
+    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
+    "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
+    "runner": "homelab-argo"
+  },
+  "BuildSource": "native-devbox",
+  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "AllowNativeFlags": true,
+  "DevboxLock": {
+    "lockfile_version": "1",
+    "packages": {
+      "clang@21.1.8": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#clang",
+        "source": "devbox-search",
+        "version": "21.1.8",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/v1zb8pqd25hsj0wd748nfczsa8ygciba-clang-wrapper-21.1.8",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/v1zb8pqd25hsj0wd748nfczsa8ygciba-clang-wrapper-21.1.8"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/gzngzbvfpbznl72z728pyf7xh93cidjk-clang-wrapper-21.1.8",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/gzngzbvfpbznl72z728pyf7xh93cidjk-clang-wrapper-21.1.8"
+          },
+          "x86_64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/vlqks7r68963zr1jbj8l546w4nw0i762-clang-wrapper-21.1.8",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/vlqks7r68963zr1jbj8l546w4nw0i762-clang-wrapper-21.1.8"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/2msw5nclhpsm80z65dqmjiv8kkras989-clang-wrapper-21.1.8",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/2msw5nclhpsm80z65dqmjiv8kkras989-clang-wrapper-21.1.8"
+          }
+        }
+      },
+      "github:NixOS/nixpkgs/nixpkgs-unstable": {
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+      },
+      "gnustep-base@1.29.0": {
+        "last_modified": "2026-10-05T00:52:30Z",
+        "resolved": "github:NixOS/nixpkgs/8c6b39505383e6d5dcb431f00cb3597b71f8045c#gnustep-base",
+        "source": "devbox-search",
+        "version": "1.29.0",
+        "systems": {
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/f36qxh6g6qn61c2zajygy20yz3n4d5av-gnustep-base-1.29.0",
+                "default": true
+              },
+              {
+                "name": "dev",
+                "path": "/nix/store/8rb29f47v0znp7mdvhknb6akrbfibykh-gnustep-base-1.29.0-dev"
+              },
+              {
+                "name": "lib",
+                "path": "/nix/store/gd8gby15lzn8h2vw18qrd3rrszq34dc5-gnustep-base-1.29.0-lib"
+              }
+            ],
+            "store_path": "/nix/store/f36qxh6g6qn61c2zajygy20yz3n4d5av-gnustep-base-1.29.0"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/ym72f9v865vvz16843vsx7h4mcc8jhfa-gnustep-base-1.29.0",
+                "default": true
+              },
+              {
+                "name": "dev",
+                "path": "/nix/store/ckq75mkq8ihjiy1a89s238ijjdb0didd-gnustep-base-1.29.0-dev"
+              },
+              {
+                "name": "lib",
+                "path": "/nix/store/cs0sl833rn8qv5wlc8y2s4q7rjgczrnz-gnustep-base-1.29.0-lib"
+              }
+            ],
+            "store_path": "/nix/store/ym72f9v865vvz16843vsx7h4mcc8jhfa-gnustep-base-1.29.0"
+          }
+        }
+      },
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
+        "source": "devbox-search",
+        "version": "1.21.0",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
+          }
+        }
+      },
+      "micropython@1.24.1": {
+        "last_modified": "2025-04-10T20:20:34Z",
+        "resolved": "github:NixOS/nixpkgs/d19cf9dfc633816a437204555afeb9e722386b76#micropython",
+        "source": "devbox-search",
+        "version": "1.24.1",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1"
+          },
+          "x86_64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1"
+          }
+        }
+      }
+    }
+  },
+  "DevboxConfig": {
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+    "packages": [
+      "clang@21.1.8",
+      "gnustep-base@1.29.0",
+      "hyperfine@1.21.0",
+      "micropython@1.24.1"
+    ],
+    "shell": {
+      "init_hook": [
+        "echo 'Welcome to devbox!' > /dev/null"
+      ],
+      "scripts": {
+        "test": [
+          "echo \"Error: no test specified\" && exit 1"
+        ]
+      }
+    }
+  }
+}

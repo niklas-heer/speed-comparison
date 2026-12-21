@@ -1,21 +1,21 @@
 {
-  "Mean": "0.1456325599666667s",
-  "Max": "0.1479618893s",
+  "Mean": "0.1433258960333333s",
+  "Max": "0.1464280057s",
   "Target": "rust-nightly",
-  "Stddev": "0.002018999918431483s",
+  "Stddev": "0.002687191169614171s",
   "Version": "1.100.0",
   "Language": "Rust (nightly SIMD)",
-  "UserTime": "0.1407047866666667s",
-  "SystemTime": "0.004407373333333333s",
-  "Median": "0.1445517363s",
+  "UserTime": "0.1405282466666667s",
+  "SystemTime": "0.00204004s",
+  "Median": "0.1418355297s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.1443840543,
-    0.1445517363,
-    0.1479618893
+    0.1464280057,
+    0.1418355297,
+    0.1417141527
   ],
   "Accuracy": 9.49522322023787,
-  "Min": "0.1443840543s",
+  "Min": "0.1417141527s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -47,14 +47,14 @@
       "sha256": "3ebc3d51a3b7c94bffd8099622a56552ff63928e43cb210383520b320b92f251"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "3f7f042ecf0d40ecb995449c23ec24cb",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "eb83cebad3244776901f71773bd05d68",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -152,51 +152,41 @@
         "last_modified": "1970-01-01T00:00:00Z",
         "resolved": "github:nix-community/fenix/03864c059200a8a96f2ee6bb050c69eae96f57ca#minimal.toolchain"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -255,7 +245,7 @@
     "packages": [
       "gcc@16.2.0",
       "github:nix-community/fenix/03864c059200a8a96f2ee6bb050c69eae96f57ca#minimal.toolchain",
-      "hyperfine@1.18.0",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

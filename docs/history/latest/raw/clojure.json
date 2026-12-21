@@ -1,21 +1,21 @@
 {
-  "Mean": "3.796014386573333s",
-  "Max": "3.83880230724s",
+  "Mean": "3.808606519546666s",
+  "Max": "3.84616846688s",
   "Target": "clojure",
-  "Stddev": "0.0470259374190533s",
+  "Stddev": "0.04594591719896398s",
   "Version": "1.12.6",
   "Language": "Clojure",
-  "UserTime": "4.300856246666666s",
-  "SystemTime": "0.1243945266666667s",
-  "Median": "3.80357442724s",
-  "Command": "clj leibniz.clj",
+  "UserTime": "4.154501766666666s",
+  "SystemTime": "0.1017647466666667s",
+  "Median": "3.82227323288s",
+  "Command": "java -cp \"classes:$(cat .clj-cp)\" leibniz",
   "TimesPerRun": [
-    3.80357442724,
-    3.74566642524,
-    3.83880230724
+    3.82227323288,
+    3.84616846688,
+    3.75737785888
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "3.74566642524s",
+  "Min": "3.75737785888s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -27,8 +27,8 @@
   "Algorithm": "leibniz-series",
   "Precision": "f64",
   "Rounds": 1000000000,
-  "Compile": "",
-  "Run": "clj leibniz.clj",
+  "Compile": "mkdir -p classes && clj -Sdeps '{:paths [\".\" \"classes\"]}' -M -e \"(binding [*compile-path* \\\"classes\\\"] (compile 'leibniz))\" && clj -Spath > .clj-cp",
+  "Run": "java -cp \"classes:$(cat .clj-cp)\" leibniz",
   "Nixpkgs": [
     "clojure@1.12.6.1673",
     "jdk@25+36"
@@ -42,18 +42,18 @@
   "SourceFile": "src/leibniz.clj",
   "SourceFiles": {
     "src/leibniz.clj": {
-      "content": "(ns leibniz)\n\n(set! *unchecked-math* :warn-on-boxed)\n\n(defn calc-pi-leibniz\n  \"Translation of Java solution to Clojure - uses doubles throughout to avoid long/double mixing\"\n  ^double\n  [^long rounds]\n  (let [end (double (+ 2 rounds))]\n    (loop [i 2.0 x 1.0 pi 1.0]\n      (if (== i end)\n        (* 4.0 pi)\n        (let [x (- x)]\n          (recur (inc i) x (+ pi (/ x (dec (* 2.0 i))))))))))\n\n(defn parse-int [s]\n  (Integer/parseInt (re-find #\"\\A-?\\d+\" s)))\n\n(def rounds (parse-int (slurp \"rounds.txt\")))\n(println (calc-pi-leibniz rounds))\n",
-      "sha256": "a03bc400de5d117731cb6c4c9e8aad51bad6ecde422fe5d40772c396c17e3be0"
+      "content": "(ns leibniz\n  (:gen-class))\n\n(set! *warn-on-reflection* true)\n(set! *unchecked-math* :warn-on-boxed)\n\n(defn calc-pi-leibniz\n  ^double [^long rounds]\n  (let [end (unchecked-add rounds 2)]\n    (loop [i (long 2)\n           x (double 1.0)\n           d (double 3.0)\n           pi (double 1.0)]\n      (if (< i end)\n        (let [nx (- x)]\n          (recur (unchecked-inc i) nx (+ d 2.0) (+ pi (/ nx d))))\n        (* 4.0 pi)))))\n\n(defn -main\n  [& _args]\n  (let [^String text (slurp \"rounds.txt\")\n        rounds (Long/parseLong (.trim text))]\n    (println (String/format java.util.Locale/ROOT \"%.16f\" (object-array [(calc-pi-leibniz rounds)])))))\n",
+      "sha256": "5734a1097a7ebdb44efd68517dbdbbc3f233017c3663bd67e84ac07ceda83155"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "461e30031aef4153b5202f10214a232c",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "1bb9cbcce9ae47e18d36bb769e10ea3e",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -120,51 +120,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -259,7 +249,7 @@
     "packages": [
       "clojure@1.12.6.1673",
       "jdk@25+36",
-      "hyperfine@1.18.0",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

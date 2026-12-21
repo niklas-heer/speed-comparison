@@ -1,29 +1,29 @@
 {
-  "Mean": "16.57589542133333s",
-  "Max": "16.949473316s",
+  "Mean": "9.786871260153337s",
+  "Max": "9.93826803782s",
   "Target": "octave-vectorised",
-  "Stddev": "0.3509539148126019s",
+  "Stddev": "0.1909207470980847s",
   "Version": "11.3.0",
   "Language": "Octave (Vectorised)",
-  "UserTime": "8.984912039999999s",
-  "SystemTime": "7.391104066666667s",
-  "Median": "16.525114995s",
+  "UserTime": "3.759506153333334s",
+  "SystemTime": "5.96302434s",
+  "Median": "9.84995324982s",
   "Command": "octave leibniz_octave_vectorised.m",
   "TimesPerRun": [
-    16.253097953,
-    16.525114995,
-    16.949473316
+    9.93826803782,
+    9.57239249282,
+    9.84995324982
   ],
-  "Accuracy": 9.497064080443327,
-  "Min": "16.253097953s",
+  "Accuracy": 9.497144051443746,
+  "Min": "9.572392492820001s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
-  "CalculatedPi": "3.1415926525895954",
+  "CalculatedPi": "3.1415926525897793",
   "MathMode": "compiler-default",
-  "ExplicitSIMD": true,
+  "ExplicitSIMD": false,
   "Algorithm": "bounded-vector-sum",
   "Precision": "f64",
   "Rounds": 1000000000,
@@ -41,18 +41,18 @@
   "SourceFile": "src/leibniz_octave_vectorised.m",
   "SourceFiles": {
     "src/leibniz_octave_vectorised.m": {
-      "content": "% Calculate Pi using the Leibniz formula (vectorised)\n\nrounds = csvread('rounds.txt');\n\n% Bound the temporary vectors while preserving the signed denominator sequence.\ntotal = 0;\nfor first = (1 + mod(rounds,2) * 2 - 2 * rounds):(4 * 1000000):(2 * rounds)\n    last = min(first + 4 * (1000000 - 1), 2 * rounds);\n    total = total + sum(1 ./ (first:4:last));\nend\npi = 4 * total;\n\nfprintf('%0.16f\\n', pi)\n\n",
-      "sha256": "4f3de64d990842294b4d46ec74190ba4e311ca63decaec7fe403c16549133edb"
+      "content": "% Calculate Pi using the Leibniz formula (vectorised)\n\nrounds = csvread('rounds.txt');\n\n% Signed denominators -(2n-1) or -(2n-3), ..., -3, 1, 5, ...: n terms, step 4.\n% Reuse one small offset vector so each chunk allocates little memory.\n% Octave computes x .^ -1 as 1 / x in a tighter loop than 1 ./ x.\nchunk = 65536;\noffsets = 4 * (0:(chunk - 1));\nfirst = 1 + mod(rounds, 2) * 2 - 2 * rounds;\n\ntotal = 0;\nfor done = 0:chunk:(rounds - 1)\n    sz = min(chunk, rounds - done);\n    base = first + 4 * done;\n    if sz == chunk\n        total = total + sum((offsets + base) .^ -1);\n    else\n        total = total + sum((offsets(1:sz) + base) .^ -1);\n    end\nend\npi = 4 * total;\n\nfprintf('%0.16f\\n', pi)\n",
+      "sha256": "c1193d379cb56652fe64638f53cd92ab841e1161f19bf7387e2e35dc62bdf465"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "686169170e4141b684050a6813ab3c84",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "0807f4372a4c4f99b7ce1e103d4961b4",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -81,51 +81,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -231,7 +221,7 @@
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
       "octave@11.3.0",
-      "hyperfine@1.18.0",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

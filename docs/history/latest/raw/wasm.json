@@ -1,21 +1,21 @@
 {
-  "Mean": "1.146555694566666s",
-  "Max": "1.1516583559s",
+  "Mean": "1.1328897181s",
+  "Max": "1.1441278341s",
   "Target": "wasm",
-  "Stddev": "0.007083538050360562s",
+  "Stddev": "0.00988579872313117s",
   "Version": "49.0.2",
   "Language": "WASM (C via Wasmtime)",
-  "UserTime": "1.113086626666667s",
-  "SystemTime": "0.01771074s",
-  "Median": "1.1495404859s",
+  "UserTime": "1.117211313333334s",
+  "SystemTime": "0.009899146666666665s",
+  "Median": "1.1290048971s",
   "Command": "wasmtime --dir=. leibniz.wasm",
   "TimesPerRun": [
-    1.1384682419,
-    1.1516583559,
-    1.1495404859
+    1.1441278341,
+    1.1290048971,
+    1.1255364231
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.1384682419s",
+  "Min": "1.1255364231s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,14 +46,14 @@
       "sha256": "a5ec546191d01ff3217e6500ecab8843a4b50ac04d497f12382774d64f67b99e"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "96c751045bf54b4d89798bdc6373f025",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "bea13878bf4d41b6bdf984bfc8eeb924",
   "ExecutionAdapter": "native",
-  "NixSetup": "wget -q https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-25/wasi-sdk-25.0-x86_64-linux.tar.gz && printf '%s  %s\\n' 52640dde13599bf127a95499e61d6d640256119456d1af8897ab6725bcf3d89c wasi-sdk-25.0-x86_64-linux.tar.gz | sha256sum -c - && tar -xf wasi-sdk-25.0-x86_64-linux.tar.gz && mv wasi-sdk-25.0-x86_64-linux /tmp/wasi-sdk && rm wasi-sdk-25.0-x86_64-linux.tar.gz",
+  "NixSetup": "wget -q https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/wasi-sdk-35.0-x86_64-linux.tar.gz && printf '%s  %s\\n' 92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72 wasi-sdk-35.0-x86_64-linux.tar.gz | sha256sum -c - && tar -xf wasi-sdk-35.0-x86_64-linux.tar.gz && rm -rf /tmp/wasi-sdk && mv wasi-sdk-35.0-x86_64-linux /tmp/wasi-sdk && rm wasi-sdk-35.0-x86_64-linux.tar.gz",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -82,51 +82,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -331,7 +321,7 @@
     "packages": [
       "wasmtime@49.0.2",
       "wget@1.25.0",
-      "hyperfine@1.18.0",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

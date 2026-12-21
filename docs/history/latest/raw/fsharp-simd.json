@@ -1,21 +1,21 @@
 {
-  "Mean": "0.21086252648s",
-  "Max": "0.21574675548s",
+  "Mean": "0.2053127459533333s",
+  "Max": "0.20770930862s",
   "Target": "fsharp-simd",
-  "Stddev": "0.00425624385516278s",
-  "Version": "8.0.425",
+  "Stddev": "0.00262960996526373s",
+  "Version": "10.0.401",
   "Language": "F# (SIMD)",
-  "UserTime": "0.1873571266666667s",
-  "SystemTime": "0.01922674666666666s",
-  "Median": "0.20889353148s",
+  "UserTime": "0.1818754133333333s",
+  "SystemTime": "0.01882126s",
+  "Median": "0.20572915162s",
   "Command": "dotnet ./out/leibniz.dll",
   "TimesPerRun": [
-    0.20794729248,
-    0.20889353148,
-    0.21574675548
+    0.20572915162,
+    0.20770930862,
+    0.20249977762
   ],
   "Accuracy": 9.494634873481123,
-  "Min": "0.20794729248s",
+  "Min": "0.20249977762s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -30,7 +30,7 @@
   "Compile": "dotnet publish fs-simd/leibniz.fsproj -c Release -o out",
   "Run": "dotnet ./out/leibniz.dll",
   "Nixpkgs": [
-    "dotnet-sdk@8.0.425"
+    "dotnet-sdk_10@10.0.401"
   ],
   "NixFlakes": [],
   "Category": "dotnet",
@@ -45,18 +45,18 @@
       "sha256": "fa612c7d3fc6015ba09711c88024e4ed3851f809247115ff8dfbebe738b5d8de"
     },
     "src/fs-simd/leibniz.fsproj": {
-      "content": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>net8.0</TargetFramework>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <Compile Include=\"Program.fs\" />\n  </ItemGroup>\n\n</Project>\n",
-      "sha256": "a214abdb96507c5419cb27ee6f332486e746ce00d1976312d407151d5fb33b63"
+      "content": "<Project Sdk=\"Microsoft.NET.Sdk\">\n\n  <PropertyGroup>\n    <OutputType>Exe</OutputType>\n    <TargetFramework>net10.0</TargetFramework>\n  </PropertyGroup>\n\n  <ItemGroup>\n    <Compile Include=\"Program.fs\" />\n  </ItemGroup>\n\n</Project>\n",
+      "sha256": "41508155f41a9776772944761fabfa839561250e074e237df181e40f03e9a3ba"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "72c3f54bae1945798b10aab80c48a59d",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "f58a22f1db014a5bb8b0e4315d1a37ac",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -81,41 +81,56 @@
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
-      "dotnet-sdk@8.0.425": {
+      "dotnet-sdk_10@10.0.401": {
         "last_modified": "2026-10-02T22:55:44Z",
-        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#dotnet-sdk",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#dotnet-sdk_10",
         "source": "devbox-search",
-        "version": "8.0.425",
+        "version": "10.0.401",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/ilz7p10397ddygmwjij6k758irvkcv0f-dotnet-sdk-wrapped-8.0.425",
+                "path": "/nix/store/911iz6w9sdrl6gfnpc0a9kxx63rwykvg-dotnet-sdk-wrapped-10.0.401",
+                "default": true
+              },
+              {
+                "name": "man",
+                "path": "/nix/store/6vd1qnhwgmdvp5lvbm57jiar3hk9scx9-dotnet-sdk-wrapped-10.0.401-man",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/ilz7p10397ddygmwjij6k758irvkcv0f-dotnet-sdk-wrapped-8.0.425"
+            "store_path": "/nix/store/911iz6w9sdrl6gfnpc0a9kxx63rwykvg-dotnet-sdk-wrapped-10.0.401"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/jy1gywzxyc58yk1z7ax999xa0w8g3fcg-dotnet-sdk-wrapped-8.0.425",
+                "path": "/nix/store/ffnlx0j6iam6kg70vwj4wfhkyw8lm8bb-dotnet-sdk-wrapped-10.0.401",
+                "default": true
+              },
+              {
+                "name": "man",
+                "path": "/nix/store/21gq6svkg2pyjjgnl4jcxcw4mq4h95jl-dotnet-sdk-wrapped-10.0.401-man",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/jy1gywzxyc58yk1z7ax999xa0w8g3fcg-dotnet-sdk-wrapped-8.0.425"
+            "store_path": "/nix/store/ffnlx0j6iam6kg70vwj4wfhkyw8lm8bb-dotnet-sdk-wrapped-10.0.401"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/qybc3wpz3hz5daipbmnj7rgc73hn35j2-dotnet-sdk-wrapped-8.0.425",
+                "path": "/nix/store/qivn469nzs5z0527x873v90wywl0mflf-dotnet-sdk-wrapped-10.0.401",
+                "default": true
+              },
+              {
+                "name": "man",
+                "path": "/nix/store/nb2crcx93vxkxbrz8p6zj0hyjfp7miip-dotnet-sdk-wrapped-10.0.401-man",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/qybc3wpz3hz5daipbmnj7rgc73hn35j2-dotnet-sdk-wrapped-8.0.425"
+            "store_path": "/nix/store/qivn469nzs5z0527x873v90wywl0mflf-dotnet-sdk-wrapped-10.0.401"
           }
         }
       },
@@ -123,51 +138,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -224,8 +229,8 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "dotnet-sdk@8.0.425",
-      "hyperfine@1.18.0",
+      "dotnet-sdk_10@10.0.401",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

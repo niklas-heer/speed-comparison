@@ -1,21 +1,21 @@
 {
-  "Mean": "3.606025090293333s",
-  "Max": "3.66362663496s",
+  "Mean": "1.15400630226s",
+  "Max": "1.15681481526s",
   "Target": "mypyc",
-  "Stddev": "0.05034917432330444s",
-  "Version": "3.12.8",
+  "Stddev": "0.003984510615645112s",
+  "Version": "3.14.4",
   "Language": "Python (mypyc)",
-  "UserTime": "3.567228s",
-  "SystemTime": "0.01761412s",
-  "Median": "3.58404970396s",
+  "UserTime": "1.136255253333333s",
+  "SystemTime": "0.0106384s",
+  "Median": "1.15575807426s",
   "Command": ". .venv/bin/activate && python -c \"import leibniz_mypyc; leibniz_mypyc.main()\"",
   "TimesPerRun": [
-    3.66362663496,
-    3.58404970396,
-    3.57039893196
+    1.15575807426,
+    1.15681481526,
+    1.14944601726
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "3.57039893196s",
+  "Min": "1.14944601726s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -30,9 +30,9 @@
   "Compile": ". .venv/bin/activate && CFLAGS='-O3 -march=native -mtune=native -fomit-frame-pointer -fno-signed-zeros -fno-trapping-math -fassociative-math' mypyc leibniz_mypyc.py && python -c \"import leibniz_mypyc\"",
   "Run": ". .venv/bin/activate && python -c \"import leibniz_mypyc; leibniz_mypyc.main()\"",
   "Nixpkgs": [
-    "python3@3.12.8",
-    "gcc@14.2.0",
-    "uv@0.5.11"
+    "python314@3.14.4",
+    "gcc@16.2.0",
+    "uv@0.12.22"
   ],
   "NixFlakes": [],
   "Category": "compiled",
@@ -43,18 +43,18 @@
   "SourceFile": "src/leibniz_mypyc.py",
   "SourceFiles": {
     "src/leibniz_mypyc.py": {
-      "content": "#!/usr/bin/env python\n# coding=utf-8\n\n\ndef leibniz(rounds: int) -> float:\n    pi: float = 1.0\n    x: float = 1.0\n    for i in range(2, rounds + 2):\n        x = -x\n        pi += x / (2 * i - 1)\n    return pi * 4.0\n\n\ndef main() -> None:\n    with open(\"rounds.txt\") as file:\n        rounds = int(file.read())\n\n    pi = leibniz(rounds)\n    print(\"{:.16f}\".format(pi))\n\n\n# Compilation imports the module to check it; only an explicit run computes pi.\nif __name__ == \"__main__\":\n    main()\n",
-      "sha256": "ba4c7c18141323525c5adb52db363df31cc0fe01a4aa5d62df06556bbc50ac9c"
+      "content": "#!/usr/bin/env python\n# coding=utf-8\n\ntry:\n    from mypy_extensions import i64\nexcept ImportError:  # plain CPython without mypy_extensions\n    i64 = int  # type: ignore\n\n\ndef leibniz(rounds: i64) -> float:\n    pi: float = 1.0\n    x: float = 1.0\n    # A float denominator avoids an int-to-float conversion per term.\n    d: float = 3.0\n    i: i64\n    # rounds terms after the initial 1: rounds + 1 in all.\n    for i in range(rounds):\n        x = -x\n        pi += x / d\n        d += 2.0\n    return pi * 4.0\n\n\ndef main() -> None:\n    with open(\"rounds.txt\") as file:\n        rounds = int(file.read())\n\n    pi = leibniz(rounds)\n    print(\"{:.16f}\".format(pi))\n\n\n# Compilation imports the module to check it; only an explicit run computes pi.\nif __name__ == \"__main__\":\n    main()\n",
+      "sha256": "09d8b16d79fff8bb6be5bf78187736d329a9c5866fc34745454853962b476975"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "c3e7d77a2d1940f7b4b17b850c74ef67",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "ce3905c32ed04e498dd1892099f3330f",
   "ExecutionAdapter": "native",
-  "NixSetup": "uv venv .venv && . .venv/bin/activate && uv pip install mypy==2.3.1 setuptools==84.0.0 ast-serialize==0.9.0 librt==0.15.0 mypy-extensions==1.1.0 pathspec==1.1.1 typing-extensions==4.16.0",
+  "NixSetup": "uv venv --clear .venv && . .venv/bin/activate && uv pip install mypy==2.5.0 setuptools==84.2.1 ast-serialize==0.13.1 librt==0.17.0 mypy-extensions==1.2.0 pathspec==1.1.1 typing-extensions==4.16.0",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -79,87 +79,68 @@
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
-      "gcc@14.2.0": {
-        "last_modified": "2024-12-03T12:40:06Z",
-        "resolved": "github:NixOS/nixpkgs/566e53c2ad750c84f6d31f9ccb9d00f823165550#gcc14",
+      "gcc@16.2.0": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#gcc",
         "source": "devbox-search",
-        "version": "14.2.0",
+        "version": "16.2.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/jmq8cai7bnd282yqz3h7whsc69b6c58f-gcc-wrapper-14.2.0",
+                "path": "/nix/store/sc0yfj74svyg3addnjkqkhk0c9xzb2rr-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/j39hch7ass3ilah6yi71brbdkavw5w69-gcc-wrapper-14.2.0-man",
+                "path": "/nix/store/lx66zprkzw9qc2w2khrim7kx9k2gl33m-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/dg88z7d24pn47zmigilhdkqcav11nqm9-gcc-wrapper-14.2.0-info"
+                "path": "/nix/store/c6h3s4vv77ifmdsxd43198cjwafby0b2-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/jmq8cai7bnd282yqz3h7whsc69b6c58f-gcc-wrapper-14.2.0"
+            "store_path": "/nix/store/sc0yfj74svyg3addnjkqkhk0c9xzb2rr-gcc-wrapper-16.2.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7bkp147k65lfgsd340n8gxav81vd17r9-gcc-wrapper-14.2.0",
+                "path": "/nix/store/99zij8qfs8wzbb2njrj18ys8hpnrcj3p-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/19mzdkbq3vsjasp0griibr930n6mqx7q-gcc-wrapper-14.2.0-man",
+                "path": "/nix/store/f6d10df52dpp9scf73gaingmmaz3k09g-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/i65b4jh4xgyks6gqdns012ajj4bfi579-gcc-wrapper-14.2.0-info"
+                "path": "/nix/store/322qdsgm2r9cay8hy5pamf5zb9wnspm9-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/7bkp147k65lfgsd340n8gxav81vd17r9-gcc-wrapper-14.2.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/6zrlrhnn0p0mw3m1d0z51ycrxiw11ai8-gcc-wrapper-14.2.0",
-                "default": true
-              },
-              {
-                "name": "man",
-                "path": "/nix/store/5ww6b59m7nz71gvqc3w0sxzyv285sppi-gcc-wrapper-14.2.0-man",
-                "default": true
-              },
-              {
-                "name": "info",
-                "path": "/nix/store/jl8rczjax0c3dxvcb84r1sb7a1nciw2f-gcc-wrapper-14.2.0-info"
-              }
-            ],
-            "store_path": "/nix/store/6zrlrhnn0p0mw3m1d0z51ycrxiw11ai8-gcc-wrapper-14.2.0"
+            "store_path": "/nix/store/99zij8qfs8wzbb2njrj18ys8hpnrcj3p-gcc-wrapper-16.2.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/1ciadcliylyyi9vx21id9vi1p1mayjn8-gcc-wrapper-14.2.0",
+                "path": "/nix/store/j1938gsbvbhkyz4kbmvjk56r479mkw3s-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/v03c65r3qp69wim7897yf130igs1swrx-gcc-wrapper-14.2.0-man",
+                "path": "/nix/store/2k4gc6qmvqrglbfs5xbgx2b3rdbkcd96-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/wc7d9x75bf64lis2j7mhdq93210c464z-gcc-wrapper-14.2.0-info"
+                "path": "/nix/store/d9sclwji6aqjdgs56p9mcjrq5p0859wl-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/1ciadcliylyyi9vx21id9vi1p1mayjn8-gcc-wrapper-14.2.0"
+            "store_path": "/nix/store/j1938gsbvbhkyz4kbmvjk56r479mkw3s-gcc-wrapper-16.2.0"
           }
         }
       },
@@ -167,51 +148,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -263,108 +234,98 @@
           }
         }
       },
-      "python3@3.12.8": {
-        "last_modified": "2025-01-06T03:40:18Z",
+      "python314@3.14.4": {
+        "last_modified": "2026-06-27T07:37:20Z",
         "plugin_version": "0.0.4",
-        "resolved": "github:NixOS/nixpkgs/3df3c47c19dc90fec35359e89ffb52b34d2b0e94#python3",
+        "resolved": "github:NixOS/nixpkgs/3d46470bb3030020f7e1361f33514854f5bfa86d#python314",
         "source": "devbox-search",
-        "version": "3.12.8",
+        "version": "3.14.4",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/8zc3wcplydp8gsxms24scpzdca438dk5-python3-3.12.8",
+                "path": "/nix/store/bz7r3a1x3xby7ilac2ngzwr0szf3yzxc-python3-3.14.4",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/8zc3wcplydp8gsxms24scpzdca438dk5-python3-3.12.8"
+            "store_path": "/nix/store/bz7r3a1x3xby7ilac2ngzwr0szf3yzxc-python3-3.14.4"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/66pn6ysmvx675061xaq2vz93s9vdc5p4-python3-3.12.8",
+                "path": "/nix/store/fj2lkfaqsccpsgwmzrv921asxzsp1iin-python3-3.14.4",
                 "default": true
               },
               {
                 "name": "debug",
-                "path": "/nix/store/brcg3a34fi45ffky63g5pqd22sksvq13-python3-3.12.8-debug"
+                "path": "/nix/store/8sggbkg072yim06lsbggkiwc84z28cj9-python3-3.14.4-debug"
               }
             ],
-            "store_path": "/nix/store/66pn6ysmvx675061xaq2vz93s9vdc5p4-python3-3.12.8"
+            "store_path": "/nix/store/fj2lkfaqsccpsgwmzrv921asxzsp1iin-python3-3.14.4"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/fpmkmdzgd1q7kqadc7czcjdhjj7bsc0i-python3-3.12.8",
+                "path": "/nix/store/dz3vgh7m1dsj9c3ahn1ab6wqpnz9bbww-python3-3.14.4",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/fpmkmdzgd1q7kqadc7czcjdhjj7bsc0i-python3-3.12.8"
+            "store_path": "/nix/store/dz3vgh7m1dsj9c3ahn1ab6wqpnz9bbww-python3-3.14.4"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/c9m6yd8fg1flz2j5r4bif1ib5j20a0cy-python3-3.12.8",
+                "path": "/nix/store/fk8c5cqd0npblqv1mcd8swhkcbng84qr-python3-3.14.4",
                 "default": true
               },
               {
                 "name": "debug",
-                "path": "/nix/store/cicfrcjr8pky8qd0gxw0x84ynyviy6b5-python3-3.12.8-debug"
+                "path": "/nix/store/y6nmlnw8360r8lma5bjnp07vl9r4l07g-python3-3.14.4-debug"
               }
             ],
-            "store_path": "/nix/store/c9m6yd8fg1flz2j5r4bif1ib5j20a0cy-python3-3.12.8"
+            "store_path": "/nix/store/fk8c5cqd0npblqv1mcd8swhkcbng84qr-python3-3.14.4"
           }
         }
       },
-      "uv@0.5.11": {
-        "last_modified": "2024-12-26T01:25:00Z",
-        "resolved": "github:NixOS/nixpkgs/16e046229f3b4f53257973a5532bcbb72457d2f2#uv",
+      "uv@0.12.22": {
+        "last_modified": "2026-10-04T16:11:07Z",
+        "resolved": "github:NixOS/nixpkgs/9013764fcc0ea99fa16cf7aa7decf8a5c3889dd2#uv",
         "source": "devbox-search",
-        "version": "0.5.11",
+        "version": "0.12.22",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/nff6zzhwi327prqw0mg42njg9fphkv95-uv-0.5.11",
+                "path": "/nix/store/9wqgn9s77g5fb9rkl37d8926g7zb188w-uv-0.12.22",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/nff6zzhwi327prqw0mg42njg9fphkv95-uv-0.5.11"
+            "store_path": "/nix/store/9wqgn9s77g5fb9rkl37d8926g7zb188w-uv-0.12.22"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9m2lrn8q5df5vl6lkm9x67vd0mwm2332-uv-0.5.11",
+                "path": "/nix/store/hzxpa7jp7d49vyiff2i56xmqval9jd1z-uv-0.12.22",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9m2lrn8q5df5vl6lkm9x67vd0mwm2332-uv-0.5.11"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/xcj1p00axx8zjnw322iykr2c0mz56zsx-uv-0.5.11",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/xcj1p00axx8zjnw322iykr2c0mz56zsx-uv-0.5.11"
+            "store_path": "/nix/store/hzxpa7jp7d49vyiff2i56xmqval9jd1z-uv-0.12.22"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/mgpimwi8g771mdgg4qx0gc7kkhn972k6-uv-0.5.11",
+                "path": "/nix/store/3d7jqda0wk5iiw42wsv51ihxvg6z3w8y-uv-0.12.22",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/mgpimwi8g771mdgg4qx0gc7kkhn972k6-uv-0.5.11"
+            "store_path": "/nix/store/3d7jqda0wk5iiw42wsv51ihxvg6z3w8y-uv-0.12.22"
           }
         }
       }
@@ -373,10 +334,10 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "python3@3.12.8",
-      "gcc@14.2.0",
-      "uv@0.5.11",
-      "hyperfine@1.18.0",
+      "python314@3.14.4",
+      "gcc@16.2.0",
+      "uv@0.12.22",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

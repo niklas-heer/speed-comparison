@@ -1,0 +1,255 @@
+{
+  "Mean": "1.313130676346667s",
+  "Max": "1.50512554868s",
+  "Target": "haskell",
+  "Stddev": "0.1692253625581747s",
+  "Version": "9.10.3",
+  "Language": "Haskell (GHC)",
+  "UserTime": "1.285711313333333s",
+  "SystemTime": "0.01210948s",
+  "Median": "1.24860862868s",
+  "Command": "./leibniz",
+  "TimesPerRun": [
+    1.18565785168,
+    1.50512554868,
+    1.24860862868
+  ],
+  "Accuracy": 9.49790739436573,
+  "Min": "1.18565785168s",
+  "ExitCodesPerRun": [
+    0,
+    0,
+    0
+  ],
+  "CalculatedPi": "3.1415926545880506",
+  "MathMode": "compiler-default",
+  "ExplicitSIMD": false,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "ghc -O2 -o leibniz leibniz.hs",
+  "Run": "./leibniz",
+  "Nixpkgs": [
+    "ghc@9.10.3"
+  ],
+  "NixFlakes": [],
+  "Category": "functional",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz.hs",
+  "SourceFiles": {
+    "src/leibniz.hs": {
+      "content": "{-# LANGUAGE BangPatterns #-}\n\n{- | A more direct port of the C version. -}\nmodule Main where\n\n-- | Computes partial alternating series converging\n--   to \u03c0/4=arctan(1) up n terms.\nleibniz :: Int -> Double\nleibniz !n = partial 2 1.0 where\n  partial :: Int -> Double -> Double\n  partial !i !qpi\n    | i == n + 2 = qpi\n    | otherwise  = partial (i + 1) $ qpi - powNeg1 i * inv (2*i - 1)\n  inv = recip . fromIntegral\n  powNeg1 i = 1 - 2 * fromIntegral (i `mod` 2)\n\nmain :: IO ()\nmain = rounds >>= putStrLn . show . (4 * ) . leibniz\n  where rounds :: IO Int\n        rounds = read <$> readFile \"rounds.txt\"\n",
+      "sha256": "ad4580003ff4617ac67124ffa0ff76e7d8bcd0b1d01573431232314ff5b9f4b9"
+    }
+  },
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "0150fa53c9554814b0d6f4204a1e3029",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "hyperfine": "1.21.0",
+    "micropython": "1.24.1"
+  },
+  "Environment": {
+    "cpu_model": "AMD EPYC-Genoa Processor",
+    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
+    "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
+    "runner": "homelab-argo"
+  },
+  "BuildSource": "native-devbox",
+  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "AllowNativeFlags": true,
+  "DevboxLock": {
+    "lockfile_version": "1",
+    "packages": {
+      "ghc@9.10.3": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "plugin_version": "0.0.2",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#ghc",
+        "source": "devbox-search",
+        "version": "9.10.3",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/r38qhsgy1sgx59xvrr2plsh6wl1xk69b-ghc-9.10.3",
+                "default": true
+              },
+              {
+                "name": "doc",
+                "path": "/nix/store/6qrmzbg6cbwgwd879wy9yz2b5l1cl8z0-ghc-9.10.3-doc"
+              }
+            ],
+            "store_path": "/nix/store/r38qhsgy1sgx59xvrr2plsh6wl1xk69b-ghc-9.10.3"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/b42829z78pnwyd5ryv0qda4wzzf60m2f-ghc-9.10.3",
+                "default": true
+              },
+              {
+                "name": "doc",
+                "path": "/nix/store/mcgbxqvs6fm3i2y8y0kps9g58imv25f6-ghc-9.10.3-doc"
+              }
+            ],
+            "store_path": "/nix/store/b42829z78pnwyd5ryv0qda4wzzf60m2f-ghc-9.10.3"
+          },
+          "x86_64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/nnn1cvb8bczv4xvqhlz6risyhdbzypmx-ghc-9.10.3",
+                "default": true
+              },
+              {
+                "name": "doc",
+                "path": "/nix/store/b1c5d2lvnr2rvzm1r144cya6gc56xy7l-ghc-9.10.3-doc"
+              }
+            ],
+            "store_path": "/nix/store/nnn1cvb8bczv4xvqhlz6risyhdbzypmx-ghc-9.10.3"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/nw118lqqi0lgw55w3rq90wpp5dawja71-ghc-9.10.3",
+                "default": true
+              },
+              {
+                "name": "doc",
+                "path": "/nix/store/qadzh19m5g2hxs5abbm5s63m2s9ci8ri-ghc-9.10.3-doc"
+              }
+            ],
+            "store_path": "/nix/store/nw118lqqi0lgw55w3rq90wpp5dawja71-ghc-9.10.3"
+          }
+        }
+      },
+      "github:NixOS/nixpkgs/nixpkgs-unstable": {
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+      },
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
+        "source": "devbox-search",
+        "version": "1.21.0",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
+          }
+        }
+      },
+      "micropython@1.24.1": {
+        "last_modified": "2025-04-10T20:20:34Z",
+        "resolved": "github:NixOS/nixpkgs/d19cf9dfc633816a437204555afeb9e722386b76#micropython",
+        "source": "devbox-search",
+        "version": "1.24.1",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1"
+          },
+          "x86_64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1"
+          }
+        }
+      }
+    }
+  },
+  "DevboxConfig": {
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+    "packages": [
+      "ghc@9.10.3",
+      "hyperfine@1.21.0",
+      "micropython@1.24.1"
+    ],
+    "shell": {
+      "init_hook": [
+        "echo 'Welcome to devbox!' > /dev/null"
+      ],
+      "scripts": {
+        "test": [
+          "echo \"Error: no test specified\" && exit 1"
+        ]
+      }
+    }
+  }
+}

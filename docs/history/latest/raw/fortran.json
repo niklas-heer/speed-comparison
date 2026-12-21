@@ -1,27 +1,27 @@
 {
-  "Mean": "0.1423679572066667s",
-  "Max": "0.14340096554s",
+  "Mean": "0.14373940456s",
+  "Max": "0.14607249156s",
   "Target": "fortran",
-  "Stddev": "0.001151230677154806s",
+  "Stddev": "0.002542753759427572s",
   "Version": "16.2.0",
   "Language": "Fortran 90",
-  "UserTime": "0.1413232533333333s",
-  "SystemTime": "0.001075626666666667s",
-  "Median": "0.14257602354s",
+  "UserTime": "0.1405610466666667s",
+  "SystemTime": "0.001105713333333333s",
+  "Median": "0.14411659856s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.14340096554,
-    0.14257602354,
-    0.1411268825400001
+    0.14607249156,
+    0.14102912356,
+    0.14411659856
   ],
-  "Accuracy": 9.498364677858909,
-  "Min": "0.1411268825400001s",
+  "Accuracy": 9.496652493092556,
+  "Min": "0.14102912356s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
-  "CalculatedPi": "3.141592654587",
+  "CalculatedPi": "3.1415926545909389",
   "MathMode": "relaxed",
   "ExplicitSIMD": false,
   "Algorithm": "leibniz-series",
@@ -41,18 +41,18 @@
   "SourceFile": "src/leibniz.f90",
   "SourceFiles": {
     "src/leibniz.f90": {
-      "content": "program Leibniz\n    use, intrinsic :: iso_fortran_env, only: output_unit, real64\n    implicit none\n    integer :: i, file_unit, rc, rounds\n    real(real64), parameter :: x = -1\n    real(real64) :: pi\n \n    open (action='read', file=\"rounds.txt\", iostat=rc, newunit=file_unit)\n    read (file_unit, '(i20)', iostat=rc) rounds\n    close (file_unit)\n    \n    pi = 1\n    do i=1, rounds, 4\n        pi = pi + x / (2 * i + 1) - x / (2 * i + 3) + x / (2 * i + 5) - x / (2 * i + 7)\n    enddo\n    pi = 4*pi\n    write(output_unit,'(f14.12)') pi\n end program Leibniz\n",
-      "sha256": "4623e21205910a8c2daa3e2707d2c48d021915b9fc00ca17019cc4bb6d2d9b5f"
+      "content": "program Leibniz\n    use, intrinsic :: iso_fortran_env, only: output_unit, dp => real64\n    implicit none\n    integer :: i, file_unit, rc, rounds, full_rounds\n    real(dp) :: pi, s0, s1, s2, s3, sign\n\n    open (action='read', file=\"rounds.txt\", iostat=rc, newunit=file_unit)\n    read (file_unit, *, iostat=rc) rounds\n    close (file_unit)\n\n    full_rounds = (rounds / 4) * 4\n    s0 = 0.0_dp\n    s1 = 0.0_dp\n    s2 = 0.0_dp\n    s3 = 0.0_dp\n    do i = 1, full_rounds, 4\n        s0 = s0 - 1.0_dp / real(2 * i + 1, dp)\n        s1 = s1 + 1.0_dp / real(2 * i + 3, dp)\n        s2 = s2 - 1.0_dp / real(2 * i + 5, dp)\n        s3 = s3 + 1.0_dp / real(2 * i + 7, dp)\n    end do\n\n    pi = 1.0_dp + (s0 + s1) + (s2 + s3)\n    sign = -1.0_dp\n    do i = full_rounds + 1, rounds\n        pi = pi + sign / real(2 * i + 1, dp)\n        sign = -sign\n    end do\n\n    pi = 4.0_dp * pi\n    write (output_unit, '(f18.16)') pi\nend program Leibniz\n",
+      "sha256": "60e4895c3610ea6cd617bc863cf58d986975931dee989d192a83a7d7bba4fa5c"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "0437ec82d15348beb2c4204709de75e8",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "256de44c3eeb4910a4700e23da843006",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -146,51 +146,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -248,7 +238,7 @@
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
       "gfortran@16.2.0",
-      "hyperfine@1.18.0",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

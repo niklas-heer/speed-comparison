@@ -11,16 +11,16 @@
   "environment_variants": 1,
   "languages": 81,
   "execution": {
-    "run_id": "speed-comparison-manual-625vl",
+    "run_id": "speed-comparison-manual-dtt4w",
     "status": "succeeded",
-    "started_at": "2026-12-20T16:40:01Z",
-    "finished_at": "2026-12-20T21:05:38Z",
-    "elapsed_seconds": 15937.357,
+    "started_at": "2026-12-20T21:26:46Z",
+    "finished_at": "2026-12-21T00:59:28Z",
+    "elapsed_seconds": 12762.161,
     "elapsed_scope": "Argo workflow wall clock from repository checkout through all benchmark target completions (before analysis and publication).",
     "preparation_wall_seconds": null,
     "total_wall_seconds": null,
     "target_phases": null
   },
-  "source_revision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "generated": "2026-12-20 21:06"
+  "source_revision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "generated": "2026-12-21 01:00"
 }

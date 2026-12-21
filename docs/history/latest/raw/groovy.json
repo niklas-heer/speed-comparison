@@ -1,21 +1,21 @@
 {
-  "Mean": "4.456124994406667s",
-  "Max": "4.63174716974s",
+  "Mean": "3.430961131246667s",
+  "Max": "3.45309825158s",
   "Target": "groovy",
-  "Stddev": "0.1566157268417559s",
+  "Stddev": "0.01963500453730831s",
   "Version": "5.0.4",
   "Language": "Groovy",
-  "UserTime": "5.888541206666666s",
-  "SystemTime": "0.27356202s",
-  "Median": "4.40567865674s",
-  "Command": "groovy leibniz.groovy",
+  "UserTime": "3.41696978s",
+  "SystemTime": "0.03093920666666667s",
+  "Median": "3.42413454358s",
+  "Command": "java -cp \".:$(cat .groovy-cp)\" Leibniz",
   "TimesPerRun": [
-    4.33094915674,
-    4.40567865674,
-    4.63174716974
+    3.41565059858,
+    3.45309825158,
+    3.42413454358
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "4.33094915674s",
+  "Min": "3.41565059858s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -27,8 +27,8 @@
   "Algorithm": "leibniz-series",
   "Precision": "f64",
   "Rounds": 1000000000,
-  "Compile": "",
-  "Run": "groovy leibniz.groovy",
+  "Compile": "groovyc leibniz.groovy && groovy -e 'println(new File(System.getProperty(\"groovy.home\"), \"lib\").listFiles().findAll { it.name.endsWith(\".jar\") }.collect { it.absolutePath }.join(\":\"))' > .groovy-cp",
+  "Run": "java -cp \".:$(cat .groovy-cp)\" Leibniz",
   "Nixpkgs": [
     "groovy@5.0.4",
     "jdk@25+36"
@@ -42,18 +42,18 @@
   "SourceFile": "src/leibniz.groovy",
   "SourceFiles": {
     "src/leibniz.groovy": {
-      "content": "import groovy.transform.CompileStatic\n\n@CompileStatic\nclass Leibniz {\n    static void main(String[] args) {\n        int rounds = new File(\"rounds.txt\").text.trim().toInteger()\n\n        double x = 1.0d\n        double pi = 1.0d\n\n        for (int i = 2; i <= rounds + 2; i++) {\n            x = -x\n            pi += x / (2 * i - 1)\n        }\n\n        pi *= 4.0d\n\n        print pi\n    }\n}\n",
-      "sha256": "d644b368b776e85dad60929775340ba0fffa8add32834dd8d83fe5f1a06313ee"
+      "content": "import groovy.transform.CompileStatic\nimport java.nio.file.Files\nimport java.nio.file.Path\nimport java.util.Locale\n\n@CompileStatic\nclass Leibniz {\n    private static double computePi(int rounds) {\n        int end = rounds + 2\n        double pi = 1.0d\n        double x = 1.0d\n        double d = 3.0d\n\n        for (int i = 2; i <= end; i++) {\n            x = -x\n            pi += x / d\n            d += 2.0d\n        }\n\n        return pi * 4.0d\n    }\n\n    static void main(String[] args) {\n        int rounds = Integer.parseInt(Files.readString(Path.of(\"rounds.txt\")).trim())\n        System.out.printf(Locale.ROOT, \"%.16f%n\", computePi(rounds))\n    }\n}\n",
+      "sha256": "8204a992636822d847599b67dab3426c1369ac30276ea5bb7de1bb4614b22627"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "95b4f92c82a94b4ca6dea66a2e4a5f0d",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "65e15fbd872a4fe1b8afd7c0e306c179",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -130,51 +130,41 @@
           }
         }
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -269,7 +259,7 @@
     "packages": [
       "groovy@5.0.4",
       "jdk@25+36",
-      "hyperfine@1.18.0",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

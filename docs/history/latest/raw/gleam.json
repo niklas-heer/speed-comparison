@@ -1,21 +1,21 @@
 {
-  "Mean": "36.75508744414s",
-  "Max": "36.85733034414s",
+  "Mean": "18.46295260098s",
+  "Max": "18.66548566898s",
   "Target": "gleam",
-  "Stddev": "0.09064762587144271s",
+  "Stddev": "0.1765397462964724s",
   "Version": "1.19.0",
   "Language": "Gleam",
-  "UserTime": "35.64463948s",
-  "SystemTime": "0.2662445533333333s",
-  "Median": "36.72337692214s",
-  "Command": "(cd leibniz_app && gleam run)",
+  "UserTime": "18.36739343333333s",
+  "SystemTime": "0.12400462s",
+  "Median": "18.38172476198s",
+  "Command": "(cd leibniz_app && erl -noshell -pa build/dev/erlang/*/ebin -eval \"leibniz_app:main(), halt().\")",
   "TimesPerRun": [
-    36.85733034414,
-    36.72337692214,
-    36.68455506614
+    18.66548566898,
+    18.34164737198,
+    18.38172476198
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "36.68455506614s",
+  "Min": "18.34164737198s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -27,11 +27,11 @@
   "Algorithm": "leibniz-series",
   "Precision": "f64",
   "Rounds": 1000000000,
-  "Compile": "cp leibniz.gleam leibniz_app/src/leibniz_app.gleam && cp rounds.txt leibniz_app/ && cd leibniz_app && gleam build",
-  "Run": "(cd leibniz_app && gleam run)",
+  "Compile": "cp leibniz.gleam leibniz_app/src/leibniz_app.gleam && ln -sf ../rounds.txt leibniz_app/rounds.txt && cd leibniz_app && gleam build",
+  "Run": "(cd leibniz_app && erl -noshell -pa build/dev/erlang/*/ebin -eval \"leibniz_app:main(), halt().\")",
   "Nixpkgs": [
     "gleam@1.19.0",
-    "erlang@27.2"
+    "erlang_28@28.0"
   ],
   "NixFlakes": [],
   "Category": "functional",
@@ -42,18 +42,18 @@
   "SourceFile": "src/leibniz.gleam",
   "SourceFiles": {
     "src/leibniz.gleam": {
-      "content": "import gleam/io\nimport gleam/int\nimport gleam/float\nimport gleam/string\nimport simplifile\n\npub fn main() {\n  let assert Ok(content) = simplifile.read(\"rounds.txt\")\n  let assert Ok(rounds) = int.parse(string.trim(content))\n  let stop = rounds + 2\n\n  let pi = leibniz(stop, 2, 1.0, 1.0)\n  io.println(float.to_string(pi *. 4.0))\n}\n\nfn leibniz(stop: Int, i: Int, x: Float, pi: Float) -> Float {\n  case i > stop {\n    True -> pi\n    False -> {\n      let new_x = float.negate(x)\n      let new_pi = pi +. new_x /. int.to_float(2 * i - 1)\n      leibniz(stop, i + 1, new_x, new_pi)\n    }\n  }\n}\n",
-      "sha256": "e214200c9a24b33c1c8b750a88c943d6bf8427f81087bb6345295e91a41d2f28"
+      "content": "import gleam/io\nimport gleam/int\nimport gleam/float\nimport gleam/string\nimport simplifile\n\npub fn main() {\n  let assert Ok(content) = simplifile.read(\"rounds.txt\")\n  let assert Ok(rounds) = int.parse(string.trim(content))\n  let stop = rounds + 2\n\n  let pi = leibniz(stop, 2, 1.0, 1.0)\n  io.println(float.to_string(pi *. 4.0))\n}\n\nfn leibniz(stop: Int, i: Int, x: Float, pi: Float) -> Float {\n  case i > stop {\n    True -> pi\n    False -> {\n      // Inline subtraction avoids a function call that boxes the float on the BEAM.\n      let new_x = 0.0 -. x\n      let new_pi = pi +. new_x /. int.to_float(2 * i - 1)\n      leibniz(stop, i + 1, new_x, new_pi)\n    }\n  }\n}\n",
+      "sha256": "9dce768af631b8119e90630a559267c8f52290ff4d2ed1627ad24b5b556da475"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "2b18ec2e075747df92cc868940053b1d",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "0fdf64d7e3dd4cc7961ac44c67d5911e",
   "ExecutionAdapter": "native",
   "NixSetup": "gleam new leibniz_app && cd leibniz_app && sed -i 's/\\[dependencies\\]/[dependencies]\\nsimplifile = \"~> 2.0\"/' gleam.toml && gleam deps download",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -78,51 +78,51 @@
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
-      "erlang@27.2": {
-        "last_modified": "2024-12-26T01:25:00Z",
-        "resolved": "github:NixOS/nixpkgs/16e046229f3b4f53257973a5532bcbb72457d2f2#erlang",
+      "erlang_28@28.0": {
+        "last_modified": "2025-06-06T01:46:53Z",
+        "resolved": "github:NixOS/nixpkgs/6ad174a6dc07c7742fc64005265addf87ad08615#erlang_28",
         "source": "devbox-search",
-        "version": "27.2",
+        "version": "28.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/6lg2nrxxd79s2k1ij4hsvfgiwhbisy5v-erlang-27.2",
+                "path": "/nix/store/fb1lm7wg1cbwabjql88kgz8by9s7w0nv-erlang-28.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/6lg2nrxxd79s2k1ij4hsvfgiwhbisy5v-erlang-27.2"
+            "store_path": "/nix/store/fb1lm7wg1cbwabjql88kgz8by9s7w0nv-erlang-28.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/swym0vp55ayg9yv2zp18dzybq66y267l-erlang-27.2",
+                "path": "/nix/store/rs42l2b0f70q2icln266pixf9b525d4r-erlang-28.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/swym0vp55ayg9yv2zp18dzybq66y267l-erlang-27.2"
+            "store_path": "/nix/store/rs42l2b0f70q2icln266pixf9b525d4r-erlang-28.0"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/rlmwsbfv7pbxps28ap0hryf8yk3swiw4-erlang-27.2",
+                "path": "/nix/store/rr6hvzwkgsymsi8bkd9rdq6wkl71g9m8-erlang-28.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/rlmwsbfv7pbxps28ap0hryf8yk3swiw4-erlang-27.2"
+            "store_path": "/nix/store/rr6hvzwkgsymsi8bkd9rdq6wkl71g9m8-erlang-28.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/186j3w6wqlqqc8c2sljxhw72ffvc5h0p-erlang-27.2",
+                "path": "/nix/store/c26vfbk13b6dc52b3cxapqg5hbppsg98-erlang-28.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/186j3w6wqlqqc8c2sljxhw72ffvc5h0p-erlang-27.2"
+            "store_path": "/nix/store/c26vfbk13b6dc52b3cxapqg5hbppsg98-erlang-28.0"
           }
         }
       },
@@ -168,51 +168,41 @@
           }
         }
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -270,8 +260,8 @@
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
       "gleam@1.19.0",
-      "erlang@27.2",
-      "hyperfine@1.18.0",
+      "erlang_28@28.0",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

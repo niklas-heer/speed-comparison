@@ -1,27 +1,27 @@
 {
-  "Mean": "0.7637309828666669s",
-  "Max": "0.9601215572000001s",
+  "Mean": "0.5756992483066669s",
+  "Max": "0.5810463176400001s",
   "Target": "swift-simd",
-  "Stddev": "0.1701383052602877s",
+  "Stddev": "0.007362886343276609s",
   "Version": "5.8",
   "Language": "Swift (SIMD)",
-  "UserTime": "0.7528526000000001s",
-  "SystemTime": "0.005746546666666667s",
-  "Median": "0.6700189592000001s",
+  "UserTime": "0.5653721733333334s",
+  "SystemTime": "0.003269306666666667s",
+  "Median": "0.5787501116400001s",
   "Command": ". ./.swift-env && ./leibniz < rounds.txt",
   "TimesPerRun": [
-    0.6610524322000001,
-    0.9601215572000001,
-    0.6700189592000001
+    0.5810463176400001,
+    0.5673013156400001,
+    0.5787501116400001
   ],
-  "Accuracy": 8.692759762017342,
-  "Min": "0.6610524322000001s",
+  "Accuracy": 9.494634873481123,
+  "Min": "0.5673013156400001s",
   "ExitCodesPerRun": [
     0,
     0,
     0
   ],
-  "CalculatedPi": "3.141592659963471",
+  "CalculatedPi": "3.141592654595601",
   "MathMode": "compiler-default",
   "ExplicitSIMD": true,
   "Algorithm": "leibniz-series",
@@ -44,18 +44,18 @@
   "SourceFile": "src/leibniz-simd.swift",
   "SourceFiles": {
     "src/leibniz-simd.swift": {
-      "content": "var rounds = UInt64(readLine()!)!\n\nvar pi: Double = 1.0\n\nlet roundsRemainder = rounds % 4\nrounds -= roundsRemainder\n\nrounds += 2 // do this outside the loop\n\nvar i: UInt = 2\nwhile i < rounds {\n    let xVec = SIMD4<Double>(-1.0, 1.0, -1.0, 1.0)\n    let iVec = SIMD4<Double>(Double(i) + 0, Double(i) + 1, Double(i) + 2, Double(i) + 3)\n    pi += (xVec / (2.0 * iVec - 1.0)).sum()\n    i += 4\n}\n\nfor _ in 0..<roundsRemainder {\n    let x = -1.0 + 2.0 * Double(i & 1)\n    pi += x / Double(2 * i - 1)\n    i += 1\n}\n\npi *= 4.0\nprint(pi)\n",
-      "sha256": "43b0bda63605134b949a0ce3583ad780174241dc24630b3fd2ae0bc1f91c2946"
+      "content": "let rounds = UInt64(readLine()!)!\n\nlet signs = SIMD8<Double>(-1.0, 1.0, -1.0, 1.0, -1.0, 1.0, -1.0, 1.0)\nvar den = SIMD8<Double>(3.0, 5.0, 7.0, 9.0, 11.0, 13.0, 15.0, 17.0)\nlet step = SIMD8<Double>(repeating: 16.0)\nvar acc = SIMD8<Double>.zero\n\nvar chunks = rounds / 8\nwhile chunks > 0 {\n    acc += signs / den\n    den += step\n    chunks &-= 1\n}\n\nvar pi = 1.0 + acc.sum()\nlet vecTerms = rounds &- (rounds % 8)\nvar i = vecTerms &+ 2\nlet end = rounds &+ 2\nwhile i < end {\n    let x = -1.0 + 2.0 * Double(i & 1)\n    pi += x / Double(i &* 2 &- 1)\n    i &+= 1\n}\n\npi *= 4.0\nprint(pi)\n",
+      "sha256": "891dcf2782a22c2692b3f5801c03232dc8164d7dac33878e2f97e2fa11279778"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "7ff31d77347640689b0870afd4e0e8bf",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "b58147022b854773a2b90f735bb6def5",
   "ExecutionAdapter": "native",
   "NixSetup": "printf 'export LD_LIBRARY_PATH=%s\\n' \"$(nix --extra-experimental-features 'nix-command flakes' eval --raw github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#swiftPackages.Dispatch.outPath)/lib\" > .swift-env",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -100,51 +100,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -205,7 +195,7 @@
       "github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#gcc",
       "github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#llvmPackages_15.clang",
       "github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#swiftPackages.Dispatch",
-      "hyperfine@1.18.0",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

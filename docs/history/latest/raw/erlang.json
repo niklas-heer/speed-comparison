@@ -1,21 +1,21 @@
 {
-  "Mean": "11.01532000824667s",
-  "Max": "11.10476153558s",
+  "Mean": "11.02961186212667s",
+  "Max": "11.16112309346s",
   "Target": "erlang",
-  "Stddev": "0.09884445910863727s",
-  "Version": "27",
+  "Stddev": "0.1266942552327773s",
+  "Version": "28",
   "Language": "Erlang",
-  "UserTime": "10.91166471333333s",
-  "SystemTime": "0.11862776s",
-  "Median": "11.03200272158s",
+  "UserTime": "10.96240048666667s",
+  "SystemTime": "0.10456878s",
+  "Median": "11.01935427646s",
   "Command": "erl -noshell -s leibniz main -s init stop",
   "TimesPerRun": [
-    11.03200272158,
-    10.90919576758,
-    11.10476153558
+    11.01935427646,
+    10.90835821646,
+    11.16112309346
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "10.90919576758s",
+  "Min": "10.90835821646s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -30,7 +30,7 @@
   "Compile": "erlc leibniz.erl",
   "Run": "erl -noshell -s leibniz main -s init stop",
   "Nixpkgs": [
-    "erlang@27.2"
+    "erlang_28@28.0"
   ],
   "NixFlakes": [],
   "Category": "functional",
@@ -45,14 +45,14 @@
       "sha256": "526421089b0e31cdfdad9d3ffccca2f409280061e436f3101c4adcfc8a45bfe6"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "df10a110f6834e99a16f5e12e74ba98e",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "85d2eeac61ba4752aa81a111d7d652af",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -77,51 +77,51 @@
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
-      "erlang@27.2": {
-        "last_modified": "2024-12-26T01:25:00Z",
-        "resolved": "github:NixOS/nixpkgs/16e046229f3b4f53257973a5532bcbb72457d2f2#erlang",
+      "erlang_28@28.0": {
+        "last_modified": "2025-06-06T01:46:53Z",
+        "resolved": "github:NixOS/nixpkgs/6ad174a6dc07c7742fc64005265addf87ad08615#erlang_28",
         "source": "devbox-search",
-        "version": "27.2",
+        "version": "28.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/6lg2nrxxd79s2k1ij4hsvfgiwhbisy5v-erlang-27.2",
+                "path": "/nix/store/fb1lm7wg1cbwabjql88kgz8by9s7w0nv-erlang-28.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/6lg2nrxxd79s2k1ij4hsvfgiwhbisy5v-erlang-27.2"
+            "store_path": "/nix/store/fb1lm7wg1cbwabjql88kgz8by9s7w0nv-erlang-28.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/swym0vp55ayg9yv2zp18dzybq66y267l-erlang-27.2",
+                "path": "/nix/store/rs42l2b0f70q2icln266pixf9b525d4r-erlang-28.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/swym0vp55ayg9yv2zp18dzybq66y267l-erlang-27.2"
+            "store_path": "/nix/store/rs42l2b0f70q2icln266pixf9b525d4r-erlang-28.0"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/rlmwsbfv7pbxps28ap0hryf8yk3swiw4-erlang-27.2",
+                "path": "/nix/store/rr6hvzwkgsymsi8bkd9rdq6wkl71g9m8-erlang-28.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/rlmwsbfv7pbxps28ap0hryf8yk3swiw4-erlang-27.2"
+            "store_path": "/nix/store/rr6hvzwkgsymsi8bkd9rdq6wkl71g9m8-erlang-28.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/186j3w6wqlqqc8c2sljxhw72ffvc5h0p-erlang-27.2",
+                "path": "/nix/store/c26vfbk13b6dc52b3cxapqg5hbppsg98-erlang-28.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/186j3w6wqlqqc8c2sljxhw72ffvc5h0p-erlang-27.2"
+            "store_path": "/nix/store/c26vfbk13b6dc52b3cxapqg5hbppsg98-erlang-28.0"
           }
         }
       },
@@ -129,51 +129,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -230,8 +220,8 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "erlang@27.2",
-      "hyperfine@1.18.0",
+      "erlang_28@28.0",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

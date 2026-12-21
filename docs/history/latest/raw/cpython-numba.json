@@ -1,21 +1,21 @@
 {
-  "Mean": "1.700308652586667s",
-  "Max": "1.73830682392s",
+  "Mean": "1.699964714313333s",
+  "Max": "1.76310098998s",
   "Target": "cpython-numba",
-  "Stddev": "0.0329274591306656s",
-  "Version": "3.12.8",
+  "Stddev": "0.107128608947766s",
+  "Version": "3.14.4",
   "Language": "Python (Numba)",
-  "UserTime": "1.54484532s",
-  "SystemTime": "0.09402181333333331s",
-  "Median": "1.68245926092s",
+  "UserTime": "1.53467716s",
+  "SystemTime": "0.08431465333333334s",
+  "Median": "1.76052093198s",
   "Command": "python3 leibniz_numba.py",
   "TimesPerRun": [
-    1.73830682392,
-    1.68015987292,
-    1.68245926092
+    1.57627222098,
+    1.76052093198,
+    1.76310098998
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.68015987292s",
+  "Min": "1.57627222098s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -30,8 +30,8 @@
   "Compile": "",
   "Run": "python3 leibniz_numba.py",
   "Nixpkgs": [
-    "python3@3.12.8",
-    "python312Packages.numba@0.61.0"
+    "python314@3.14.4",
+    "python314Packages.numba@0.63.1"
   ],
   "NixFlakes": [],
   "Category": "jit",
@@ -46,14 +46,14 @@
       "sha256": "700dc95a55e0e7658fd9d51980897763e0aade802e1014fe327b44d9861f795f"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "67f043a0df684316a067716b3e19aa26",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "46700069fb6349278e2d5ecae7cf1eab",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -82,51 +82,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -178,124 +168,124 @@
           }
         }
       },
-      "python312Packages.numba@0.61.0": {
-        "last_modified": "2025-05-16T20:19:48Z",
-        "resolved": "github:NixOS/nixpkgs/12a55407652e04dcf2309436eb06fef0d3713ef3#python312Packages.numba",
+      "python314@3.14.4": {
+        "last_modified": "2026-06-27T07:37:20Z",
+        "plugin_version": "0.0.4",
+        "resolved": "github:NixOS/nixpkgs/3d46470bb3030020f7e1361f33514854f5bfa86d#python314",
         "source": "devbox-search",
-        "version": "0.61.0",
+        "version": "3.14.4",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/4hyvil44c4vx1m0s68pa8w8md5nhc7vn-python3.12-numba-0.61.0",
+                "path": "/nix/store/bz7r3a1x3xby7ilac2ngzwr0szf3yzxc-python3-3.14.4",
                 "default": true
-              },
-              {
-                "name": "dist",
-                "path": "/nix/store/323qxx0k634zjvjkdb2a9x1nz4hyc1i9-python3.12-numba-0.61.0-dist"
               }
             ],
-            "store_path": "/nix/store/4hyvil44c4vx1m0s68pa8w8md5nhc7vn-python3.12-numba-0.61.0"
+            "store_path": "/nix/store/bz7r3a1x3xby7ilac2ngzwr0szf3yzxc-python3-3.14.4"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/bk19gqdhdnj4wjkv23qcg822ln1qfwl2-python3.12-numba-0.61.0",
+                "path": "/nix/store/fj2lkfaqsccpsgwmzrv921asxzsp1iin-python3-3.14.4",
                 "default": true
               },
               {
-                "name": "dist",
-                "path": "/nix/store/l0ppyig14zbyv1a39r14rgqzczvccnym-python3.12-numba-0.61.0-dist"
+                "name": "debug",
+                "path": "/nix/store/8sggbkg072yim06lsbggkiwc84z28cj9-python3-3.14.4-debug"
               }
             ],
-            "store_path": "/nix/store/bk19gqdhdnj4wjkv23qcg822ln1qfwl2-python3.12-numba-0.61.0"
+            "store_path": "/nix/store/fj2lkfaqsccpsgwmzrv921asxzsp1iin-python3-3.14.4"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/2pq48yi7qqai139qbihbibjxh16scp50-python3.12-numba-0.61.0",
+                "path": "/nix/store/dz3vgh7m1dsj9c3ahn1ab6wqpnz9bbww-python3-3.14.4",
                 "default": true
-              },
-              {
-                "name": "dist",
-                "path": "/nix/store/fpc3fv2h41a7imd128ysdrhb7dhgj8qa-python3.12-numba-0.61.0-dist"
               }
             ],
-            "store_path": "/nix/store/2pq48yi7qqai139qbihbibjxh16scp50-python3.12-numba-0.61.0"
+            "store_path": "/nix/store/dz3vgh7m1dsj9c3ahn1ab6wqpnz9bbww-python3-3.14.4"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/a34ybkgix8k31hvdz27k0k4xh864j453-python3.12-numba-0.61.0",
+                "path": "/nix/store/fk8c5cqd0npblqv1mcd8swhkcbng84qr-python3-3.14.4",
                 "default": true
               },
               {
-                "name": "dist",
-                "path": "/nix/store/hf550fcid8fkamcdxar5q6x0i16g6336-python3.12-numba-0.61.0-dist"
+                "name": "debug",
+                "path": "/nix/store/y6nmlnw8360r8lma5bjnp07vl9r4l07g-python3-3.14.4-debug"
               }
             ],
-            "store_path": "/nix/store/a34ybkgix8k31hvdz27k0k4xh864j453-python3.12-numba-0.61.0"
+            "store_path": "/nix/store/fk8c5cqd0npblqv1mcd8swhkcbng84qr-python3-3.14.4"
           }
         }
       },
-      "python3@3.12.8": {
-        "last_modified": "2025-01-06T03:40:18Z",
-        "plugin_version": "0.0.4",
-        "resolved": "github:NixOS/nixpkgs/3df3c47c19dc90fec35359e89ffb52b34d2b0e94#python3",
+      "python314Packages.numba@0.63.1": {
+        "last_modified": "2026-06-27T07:37:20Z",
+        "resolved": "github:NixOS/nixpkgs/3d46470bb3030020f7e1361f33514854f5bfa86d#python314Packages.numba",
         "source": "devbox-search",
-        "version": "3.12.8",
+        "version": "0.63.1",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/8zc3wcplydp8gsxms24scpzdca438dk5-python3-3.12.8",
+                "path": "/nix/store/ixh8sm6l33nz8s92dsk71qjd66678cma-python3.14-numba-0.63.1",
                 "default": true
+              },
+              {
+                "name": "dist",
+                "path": "/nix/store/8dyx51n44x9cfvqgrbddihy5bxndp4wc-python3.14-numba-0.63.1-dist"
               }
             ],
-            "store_path": "/nix/store/8zc3wcplydp8gsxms24scpzdca438dk5-python3-3.12.8"
+            "store_path": "/nix/store/ixh8sm6l33nz8s92dsk71qjd66678cma-python3.14-numba-0.63.1"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/66pn6ysmvx675061xaq2vz93s9vdc5p4-python3-3.12.8",
+                "path": "/nix/store/3150acc3mxg1q9vbjni56xszwvlmbnp6-python3.14-numba-0.63.1",
                 "default": true
               },
               {
-                "name": "debug",
-                "path": "/nix/store/brcg3a34fi45ffky63g5pqd22sksvq13-python3-3.12.8-debug"
+                "name": "dist",
+                "path": "/nix/store/vvagw2fzhj9is4qc54974a5z9qq7dbx5-python3.14-numba-0.63.1-dist"
               }
             ],
-            "store_path": "/nix/store/66pn6ysmvx675061xaq2vz93s9vdc5p4-python3-3.12.8"
+            "store_path": "/nix/store/3150acc3mxg1q9vbjni56xszwvlmbnp6-python3.14-numba-0.63.1"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/fpmkmdzgd1q7kqadc7czcjdhjj7bsc0i-python3-3.12.8",
+                "path": "/nix/store/qk9d0bjl6l9q584kjv72r7fii0bq5sl1-python3.14-numba-0.63.1",
                 "default": true
+              },
+              {
+                "name": "dist",
+                "path": "/nix/store/g5848xsakljfwb1s34ba4imfg3ga6cff-python3.14-numba-0.63.1-dist"
               }
             ],
-            "store_path": "/nix/store/fpmkmdzgd1q7kqadc7czcjdhjj7bsc0i-python3-3.12.8"
+            "store_path": "/nix/store/qk9d0bjl6l9q584kjv72r7fii0bq5sl1-python3.14-numba-0.63.1"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/c9m6yd8fg1flz2j5r4bif1ib5j20a0cy-python3-3.12.8",
+                "path": "/nix/store/ynzsdc1028x91mdd0gx4fx9pjpxv6gsg-python3.14-numba-0.63.1",
                 "default": true
               },
               {
-                "name": "debug",
-                "path": "/nix/store/cicfrcjr8pky8qd0gxw0x84ynyviy6b5-python3-3.12.8-debug"
+                "name": "dist",
+                "path": "/nix/store/pkvck6hnp6w4fqd007q2kd4jk9s1bs5r-python3.14-numba-0.63.1-dist"
               }
             ],
-            "store_path": "/nix/store/c9m6yd8fg1flz2j5r4bif1ib5j20a0cy-python3-3.12.8"
+            "store_path": "/nix/store/ynzsdc1028x91mdd0gx4fx9pjpxv6gsg-python3.14-numba-0.63.1"
           }
         }
       }
@@ -304,9 +294,9 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "python3@3.12.8",
-      "python312Packages.numba@0.61.0",
-      "hyperfine@1.18.0",
+      "python314@3.14.4",
+      "python314Packages.numba@0.63.1",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

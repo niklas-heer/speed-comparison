@@ -1,21 +1,21 @@
 {
-  "Mean": "1.158470939626667s",
-  "Max": "1.16534801696s",
+  "Mean": "1.125368819233333s",
+  "Max": "1.1314868139s",
   "Target": "java-graalvm",
-  "Stddev": "0.007200349529104032s",
-  "Version": "23.0.1",
+  "Stddev": "0.006082062210983707s",
+  "Version": "25.0.4",
   "Language": "Java (GraalVM)",
-  "UserTime": "1.142086073333333s",
-  "SystemTime": "0.007099066666666666s",
-  "Median": "1.15907892896s",
+  "UserTime": "1.11690044s",
+  "SystemTime": "0.004658466666666667s",
+  "Median": "1.1252963059s",
   "Command": "./leibniz-native",
   "TimesPerRun": [
-    1.15907892896,
-    1.15098587296,
-    1.16534801696
+    1.1314868139,
+    1.1252963059,
+    1.1193233379
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.15098587296s",
+  "Min": "1.1193233379s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -30,7 +30,7 @@
   "Compile": "javac leibniz.java && native-image leibniz -o leibniz-native",
   "Run": "./leibniz-native",
   "Nixpkgs": [
-    "graalvm-ce@23.0.1"
+    "graalvmPackages.graalvm-ce@25.4.4.1.1"
   ],
   "NixFlakes": [],
   "Category": "jvm",
@@ -41,18 +41,18 @@
   "SourceFile": "src/leibniz.java",
   "SourceFiles": {
     "src/leibniz.java": {
-      "content": "import java.util.Scanner;\nimport java.io.File;\nimport java.io.FileNotFoundException;\n\npublic class leibniz {\n    public static void main(String[] args) throws FileNotFoundException {\n        Scanner s = new Scanner(new File(\"rounds.txt\"));\n        long rounds = s.nextLong();\n        s.close();\n\n        double sum = 0.0;\n        double flip = -1.0;\n        for (long i = 1; i <= rounds; i++) {\n            flip *= -1.0;\n            sum += flip / (2 * i - 1);\n        }\n\n        System.out.println(sum * 4.0);\n    }\n}\n",
-      "sha256": "61f52444007fe14b55e1e0b1aabd2ffc732cf2bdb928189090647eea969bde66"
+      "content": "import java.io.IOException;\nimport java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.Locale;\n\npublic class leibniz {\n    private static double computePi(int rounds) {\n        double sum = 0.0;\n        double sign = 1.0;\n        double d = 1.0;\n        for (int i = 0; i < rounds; i++) {\n            sum += sign / d;\n            sign = -sign;\n            d += 2.0;\n        }\n        return sum * 4.0;\n    }\n\n    public static void main(String[] args) throws IOException {\n        int rounds = Integer.parseInt(Files.readString(Path.of(\"rounds.txt\")).trim());\n        System.out.printf(Locale.ROOT, \"%.16f%n\", computePi(rounds));\n    }\n}\n",
+      "sha256": "f4c4f20ef0d3dea62af830cd49886c1b69c72df61797dfb94f850198d5962fcf"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "739b2f5c04de4bfdb18a89ab9708c50a",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "d0f0ee96293d4b8f9f76d26d22a4b156",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -81,99 +81,79 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "graalvm-ce@23.0.1": {
-        "last_modified": "2024-12-11T16:51:25Z",
-        "resolved": "github:NixOS/nixpkgs/5a48e3c2e435e95103d56590188cfed7b70e108c#graalvm-ce",
+      "graalvmPackages.graalvm-ce@25.4.4.1.1": {
+        "last_modified": "2026-10-02T22:55:44Z",
+        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#graalvmPackages.graalvm-ce",
         "source": "devbox-search",
-        "version": "23.0.1",
+        "version": "25.4.4.1.1",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/dajgww5y1aiq035nacnn8d6npa8aad0j-graalvm-ce-23.0.1",
+                "path": "/nix/store/maq4636lajhk0a35g1qf772rawk60czk-graalvm-ce-25.4.4.1.1",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/dajgww5y1aiq035nacnn8d6npa8aad0j-graalvm-ce-23.0.1"
+            "store_path": "/nix/store/maq4636lajhk0a35g1qf772rawk60czk-graalvm-ce-25.4.4.1.1"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/g1q79h9by16mrzlj2jhy8gjk29wk7vyi-graalvm-ce-23.0.1",
+                "path": "/nix/store/s7ic10jbwp5lzfvnv61bvmpa1fjh17fz-graalvm-ce-25.4.4.1.1",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/g1q79h9by16mrzlj2jhy8gjk29wk7vyi-graalvm-ce-23.0.1"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/s27b9pklszqjrs9z8gy3iwndva90sli8-graalvm-ce-23.0.1",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/s27b9pklszqjrs9z8gy3iwndva90sli8-graalvm-ce-23.0.1"
+            "store_path": "/nix/store/s7ic10jbwp5lzfvnv61bvmpa1fjh17fz-graalvm-ce-25.4.4.1.1"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9imh5ijnmi6naxzcdz69l8a5kbi75nsa-graalvm-ce-23.0.1",
+                "path": "/nix/store/vvb46kdzqsij8rz9mn7bgxxawp9hwj4x-graalvm-ce-25.4.4.1.1",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9imh5ijnmi6naxzcdz69l8a5kbi75nsa-graalvm-ce-23.0.1"
+            "store_path": "/nix/store/vvb46kdzqsij8rz9mn7bgxxawp9hwj4x-graalvm-ce-25.4.4.1.1"
           }
         }
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -230,8 +210,8 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "graalvm-ce@23.0.1",
-      "hyperfine@1.18.0",
+      "graalvmPackages.graalvm-ce@25.4.4.1.1",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

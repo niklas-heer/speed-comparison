@@ -1,21 +1,21 @@
 {
-  "Mean": "1.132692550066667s",
-  "Max": "1.1370517134s",
+  "Mean": "1.127995385366667s",
+  "Max": "1.1325308817s",
   "Target": "swift-relaxed",
-  "Stddev": "0.003784168492726596s",
+  "Stddev": "0.00483365072676646s",
   "Version": "5.8",
   "Language": "Swift (relaxed)",
-  "UserTime": "1.124694693333333s",
-  "SystemTime": "0.00273772s",
-  "Median": "1.1307741244s",
+  "UserTime": "1.119049553333333s",
+  "SystemTime": "0.005495406666666667s",
+  "Median": "1.1285447517s",
   "Command": ". ./.swift-env && ./leibniz < rounds.txt",
   "TimesPerRun": [
-    1.1302518124,
-    1.1307741244,
-    1.1370517134
+    1.1285447517,
+    1.1229105227,
+    1.1325308817
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.1302518124s",
+  "Min": "1.1229105227s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -44,22 +44,22 @@
   "SourceFile": "src/leibniz-relaxed.swift",
   "SourceFiles": {
     "src/leibniz-relaxed.swift": {
-      "content": "let rounds = UInt64(readLine()!)! + 2\nvar pi = 1.0\n\nvar i: UInt64 = 2\n// Sum pairs while both terms are in range, then the final odd term if any.\nwhile i + 1 < rounds {\n    pi = relaxed_add(pi, -1.0 / Double(i * 2 - 1))\n    i += 1\n\n    pi = relaxed_add(pi, 1.0 / Double(i * 2 - 1))\n    i += 1\n}\nif i < rounds {\n    pi = relaxed_add(pi, -1.0 / Double(i * 2 - 1))\n}\n\npi *= 4.0\nprint(pi)\n",
-      "sha256": "ef0fbaacd13d9871d7061d5156254d4ddc036ede812850816e1cab6b3017a9f2"
+      "content": "let rounds = UInt64(readLine()!)! &+ 2\nlet pairEnd = rounds &- 1\nvar pi = 1.0\n\nvar i: UInt64 = 2\n// Sum pairs while both terms are in range, then the final odd term if any.\nwhile i < pairEnd {\n    pi = relaxed_add(pi, -1.0 / Double(i &* 2 &- 1))\n    pi = relaxed_add(pi, 1.0 / Double(i &* 2 &+ 1))\n    i &+= 2\n}\nif i < rounds {\n    pi = relaxed_add(pi, -1.0 / Double(i &* 2 &- 1))\n}\n\npi *= 4.0\nprint(pi)\n",
+      "sha256": "5d811960c72cb4357f347c22bcf7796c63c07eb074258fb62ad80b4d73824cee"
     },
     "src/relaxed.h": {
       "content": "static inline double relaxed_add(double a, double b) {\n    _Pragma(\"clang fp reassociate(on) contract(fast)\")\n    return a + b;\n}\n",
       "sha256": "c94191a8781a38516c7e8eef80666c8cd379f17072116bb4892f09dccd5a164e"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "0fa972d2a7d34b5daf84ff445843f725",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "3c7078f1c6814f49a52e95a4f0961f91",
   "ExecutionAdapter": "native",
   "NixSetup": "printf 'export LD_LIBRARY_PATH=%s\\n' \"$(nix --extra-experimental-features 'nix-command flakes' eval --raw github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#swiftPackages.Dispatch.outPath)/lib\" > .swift-env",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -104,51 +104,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -209,7 +199,7 @@
       "github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#gcc",
       "github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#llvmPackages_15.clang",
       "github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#swiftPackages.Dispatch",
-      "hyperfine@1.18.0",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {

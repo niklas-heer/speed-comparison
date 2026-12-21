@@ -1,21 +1,21 @@
 {
-  "Mean": "78.72291530881334s",
-  "Max": "79.05640757848001s",
+  "Mean": "59.37823627724s",
+  "Max": "59.95950751824s",
   "Target": "python",
-  "Stddev": "0.3361841242426415s",
-  "Version": "3.12.8",
+  "Stddev": "0.511150921754255s",
+  "Version": "3.14.4",
   "Language": "Python (CPython)",
-  "UserTime": "78.47842837333333s",
-  "SystemTime": "0.03357546666666666s",
-  "Median": "78.72823586148s",
-  "Command": "python leibniz.py",
+  "UserTime": "59.09828368s",
+  "SystemTime": "0.05805118s",
+  "Median": "59.17630281624s",
+  "Command": "python3 leibniz.py",
   "TimesPerRun": [
-    79.05640757848,
-    78.72823586148,
-    78.38410248648
+    59.17630281624,
+    58.99889849724,
+    59.95950751824
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "78.38410248648s",
+  "Min": "58.99889849724s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -28,9 +28,9 @@
   "Precision": "f64",
   "Rounds": 1000000000,
   "Compile": "",
-  "Run": "python leibniz.py",
+  "Run": "python3 leibniz.py",
   "Nixpkgs": [
-    "python3@3.12.8"
+    "python314@3.14.4"
   ],
   "NixFlakes": [],
   "Category": "interpreted",
@@ -41,18 +41,18 @@
   "SourceFile": "src/leibniz.py",
   "SourceFiles": {
     "src/leibniz.py": {
-      "content": "#!/usr/bin/env python\n# coding=utf-8\n\n\ndef main():\n    with open(\"rounds.txt\") as file:\n        rounds = int(file.read())\n\n    x = 1.0\n    pi = 1.0\n\n    for i in range(2, rounds + 3):\n        x = -x\n        pi += x / (2 * i - 1)\n\n    pi *= 4.0\n    print(\"{:.16f}\".format(pi))\n\n\nmain()\n",
-      "sha256": "d44a6eeabf2ffad9efb445a2b4dcb464e50cc3624b4b6ca718c8468dbf386666"
+      "content": "#!/usr/bin/env python\n# coding=utf-8\n\n\ndef main():\n    with open(\"rounds.txt\") as file:\n        rounds = int(file.read())\n\n    x = 1.0\n    pi = 1.0\n\n    # Iterate the odd denominators 3, 5, ..., 2 * (rounds + 2) - 1 directly:\n    # rounds + 2 terms with the initial 1. This drops the per-term 2 * i - 1\n    # arithmetic on CPython and MicroPython; a float denominator would allocate\n    # an extra boxed float per term on MicroPython.\n    for d in range(3, 2 * rounds + 4, 2):\n        x = -x\n        pi += x / d\n\n    pi *= 4.0\n    print(\"{:.16f}\".format(pi))\n\n\nmain()\n",
+      "sha256": "998abdf9f6b184c34906126a088d66c1c362607e57f0080d1b9e5e734cff36e0"
     }
   },
-  "SourceRevision": "882842e805e418f15ea223cfb8fe9e221ef64093",
-  "SuiteRunID": "speed-comparison-manual-625vl",
-  "MeasurementID": "d66c676d93fb40e8a7227aa596a3fe30",
+  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "SuiteRunID": "speed-comparison-manual-dtt4w",
+  "MeasurementID": "0e8d49ce78f14d62b4741839d603bb64",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
-    "hyperfine": "1.18.0",
+    "hyperfine": "1.21.0",
     "micropython": "1.24.1"
   },
   "Environment": {
@@ -81,51 +81,41 @@
         "last_modified": "2026-12-17T07:46:21Z",
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
-      "hyperfine@1.18.0": {
-        "last_modified": "2024-11-03T14:18:04Z",
-        "resolved": "github:NixOS/nixpkgs/4ae2e647537bcdbb82265469442713d066675275#hyperfine",
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
         "source": "devbox-search",
-        "version": "1.18.0",
+        "version": "1.21.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/9xndv63zi1n8i42l4fy4kdjw8rs8gnhf-hyperfine-1.18.0"
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/klirs2wv0wm9p7rkp6v70v5770x73bgf-hyperfine-1.18.0"
-          },
-          "x86_64-darwin": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0",
-                "default": true
-              }
-            ],
-            "store_path": "/nix/store/zvpjdyck0vj7w4piicfxbskv8fw7ik4i-hyperfine-1.18.0"
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7hj45kx7ln0ncn0i984zbh0gmbliya5j-hyperfine-1.18.0"
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
           }
         }
       },
@@ -177,60 +167,60 @@
           }
         }
       },
-      "python3@3.12.8": {
-        "last_modified": "2025-01-06T03:40:18Z",
+      "python314@3.14.4": {
+        "last_modified": "2026-06-27T07:37:20Z",
         "plugin_version": "0.0.4",
-        "resolved": "github:NixOS/nixpkgs/3df3c47c19dc90fec35359e89ffb52b34d2b0e94#python3",
+        "resolved": "github:NixOS/nixpkgs/3d46470bb3030020f7e1361f33514854f5bfa86d#python314",
         "source": "devbox-search",
-        "version": "3.12.8",
+        "version": "3.14.4",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/8zc3wcplydp8gsxms24scpzdca438dk5-python3-3.12.8",
+                "path": "/nix/store/bz7r3a1x3xby7ilac2ngzwr0szf3yzxc-python3-3.14.4",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/8zc3wcplydp8gsxms24scpzdca438dk5-python3-3.12.8"
+            "store_path": "/nix/store/bz7r3a1x3xby7ilac2ngzwr0szf3yzxc-python3-3.14.4"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/66pn6ysmvx675061xaq2vz93s9vdc5p4-python3-3.12.8",
+                "path": "/nix/store/fj2lkfaqsccpsgwmzrv921asxzsp1iin-python3-3.14.4",
                 "default": true
               },
               {
                 "name": "debug",
-                "path": "/nix/store/brcg3a34fi45ffky63g5pqd22sksvq13-python3-3.12.8-debug"
+                "path": "/nix/store/8sggbkg072yim06lsbggkiwc84z28cj9-python3-3.14.4-debug"
               }
             ],
-            "store_path": "/nix/store/66pn6ysmvx675061xaq2vz93s9vdc5p4-python3-3.12.8"
+            "store_path": "/nix/store/fj2lkfaqsccpsgwmzrv921asxzsp1iin-python3-3.14.4"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/fpmkmdzgd1q7kqadc7czcjdhjj7bsc0i-python3-3.12.8",
+                "path": "/nix/store/dz3vgh7m1dsj9c3ahn1ab6wqpnz9bbww-python3-3.14.4",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/fpmkmdzgd1q7kqadc7czcjdhjj7bsc0i-python3-3.12.8"
+            "store_path": "/nix/store/dz3vgh7m1dsj9c3ahn1ab6wqpnz9bbww-python3-3.14.4"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/c9m6yd8fg1flz2j5r4bif1ib5j20a0cy-python3-3.12.8",
+                "path": "/nix/store/fk8c5cqd0npblqv1mcd8swhkcbng84qr-python3-3.14.4",
                 "default": true
               },
               {
                 "name": "debug",
-                "path": "/nix/store/cicfrcjr8pky8qd0gxw0x84ynyviy6b5-python3-3.12.8-debug"
+                "path": "/nix/store/y6nmlnw8360r8lma5bjnp07vl9r4l07g-python3-3.14.4-debug"
               }
             ],
-            "store_path": "/nix/store/c9m6yd8fg1flz2j5r4bif1ib5j20a0cy-python3-3.12.8"
+            "store_path": "/nix/store/fk8c5cqd0npblqv1mcd8swhkcbng84qr-python3-3.14.4"
           }
         }
       }
@@ -239,8 +229,8 @@
   "DevboxConfig": {
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
     "packages": [
-      "python3@3.12.8",
-      "hyperfine@1.18.0",
+      "python314@3.14.4",
+      "hyperfine@1.21.0",
       "micropython@1.24.1"
     ],
     "shell": {
