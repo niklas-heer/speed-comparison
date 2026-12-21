@@ -1,0 +1,76 @@
+---
+title: "Why the rankings moved in December 2026."
+date: "2026-12-21"
+category: "Reading the results"
+summary: "Nearly twenty languages jumped sharply on the same hardware. Here is what changed in the code, the compilers, and how the table separates different methods."
+readingTime: 6
+art: "parity"
+---
+
+import ParityShift from "../../components/journal/ParityShift.astro";
+
+If you compare the December 21, 2026 leaderboard against earlier runs, almost twenty languages moved up by 2x to 17x. Did those languages suddenly become dramatically faster overnight, or did the benchmark itself change?
+
+Both happened, and separating the two is the whole point of keeping an inspectable benchmark.
+
+To make the comparison honest, we ran all 81 targets for one billion rounds on our homelab worker `slick-badger` right before the changes ([baseline run 2026-12-20T210636](/runs/2026-12-20T210636/)). Then we ran the same 81 targets on the same machine after the parity fixes and toolchain upgrades ([final run 2026-12-21T045227](/runs/2026-12-21T045227/)). Because the host stayed identical, every change points to code, compiler flags, or new releases rather than hardware drift.
+
+## Fixing unfair handicaps in the implementations
+
+Over several years of community contributions, small inconsistencies crept into the benchmark. Some compiled languages used native CPU tuning while others did not. Some JIT runtimes never warmed up during a single top-level call. A few numerical languages allocated gigabytes of memory to sum one billion terms in one shot.
+
+We audited all 81 targets under one rule: keep every target ID and its declared summation method intact, and remove avoidable handicaps that did not represent the language fairly.
+
+<ParityShift />
+
+Three patterns explain most of the movement:
+
+1. **Bounded memory instead of giant allocations.** `cpython-numpy` dropped from 17.29 seconds to 1.02 seconds (17.0x faster). `r` dropped from 11.18 seconds to 4.12 seconds, and `octave-vectorised` dropped from 16.53 seconds to 9.77 seconds. All three previously allocated enormous temporary arrays for all one billion terms at once, turning a math loop into a memory-bandwidth bottleneck. Summing fixed-size chunks keeps the active vector inside CPU cache.
+2. **Matching compiler flags and precompilation.** `d-ldc` gained `-mcpu=native` (matching C, Rust, and Zig) and dropped from 0.56 seconds to 0.15 seconds. `ruby` added `--yjit-call-threshold=1` because a single-entry script never crossed YJIT's default call threshold. That one flag cut Ruby's median from 39.91 seconds to 10.79 seconds. `gleam` and `groovy` now compile before timing begins instead of paying build startup on every timed run.
+3. **Cleaner idiomatic hot loops.** `java` dropped from 3.06s to 1.21s, `kotlin-native` from 3.40s to 1.15s, `mypyc` from 3.58s to 1.16s, and `java-vecops` from 1.14s to 0.34s. `janet`, `raku`, `php`, `perl`, `lua`, and `python` also shed avoidable boxing, dispatch, or loop overhead while keeping the direct Leibniz algorithm.
+
+> When a language jumps 3x without changing its algorithm, the old benchmark was usually measuring an accident in the harness rather than the language.
+
+## Correctness fixes that changed what gets checked
+
+During the audit, we also found and fixed five real numerical bugs:
+
+- **`cpp-avx2` and `sbcl-simd`** double-counted their scalar tail loops after the vector loop finished (and `sbcl-simd` used single-precision literals in its tail).
+- **`swift-simd`** called `.sum()` inside the vector loop, which caused floating-point absorption across the last ~866 million terms. Moving the horizontal reduction outside the loop fixed the accuracy and sped it up by 15%.
+- **`fortran`** missed remainder terms when the round count was not divisible by its unroll factor and printed fewer than 16 decimal places.
+- **`swift-relaxed`** overshot by one term on odd round counts.
+
+To stop similar bugs from sneaking back in, CI smoke checks now verify every target against the exact finite sum of the Leibniz series for both a short odd workload (7 rounds) and 1,000,000 rounds. Off-by-one loops and double-counted tails fail immediately in pull requests.
+
+## Upgrading the toolchains across the board
+
+Alongside the parity pass, we upgraded language runtimes and compilers to their latest stable releases (and latest working flakes) and measured them in the final run:
+
+- **Swift 5.8 to 6.2.4**: moved all three Swift targets off a 2024 Nixpkgs flake onto native Devbox `swift@6.2.4`.
+- **Clang 21.1.8 to 22.1.8**: upgraded `c-clang`, `cpp-clang`, `objc`, `goose`, and `scala` to `clang_22` and `lld_22`.
+- **.NET 8.0.425 to 10.0.401**: upgraded all five C# and F# targets. `csharp-avx512` improved from 0.145s to 0.128s, making it the fastest pure-`f64` Leibniz-series implementation on the board.
+- **Python 3.12.8 to 3.14.4**: upgraded `python`, `cpython-paired-terms`, `cpython-numpy`, `cpython-numba`, and `mypyc` (with NumPy 2.4.4, Numba 0.63.1, and mypy 2.5.0).
+- **Other major updates**: GraalVM 23 to 25.0.4, Erlang 27 to 28, Haskell GHC 9.10.3 to 9.14.1, and Haxe 4.3.4 to 4.3.7 (dropping an old insecure `mbedtls` workaround). We also upgraded Mojo (1.0 to 1.3.0), Rust nightly (1.100 to 1.103), WASI SDK (35), Hyperfine (1.21.0), and the Devbox runner image (0.16.0 to 0.23.1).
+
+Two targets intentionally stay pinned for now. `micropython` stays on 1.26.0 because the upstream Nix 1.27.0 derivation fails ten of its own tests. `strict` stays on revision `211c06ced26c` because newer upstream commits have not updated `flake.nix` for Nix sandbox builds.
+
+## Why the top two rows carry a Mixed f32/f64 badge
+
+At the very top of the full leaderboard sit [Goose](/results/2026-12-21T045227/goose/) (`0.024s`) and [Odin SIMD](/results/2026-12-21T045227/odin-simd/) (`0.029s`). Both combine two advantages: they pair consecutive terms into a faster formula, and they compute parts of the inner loop in 32-bit `f32` before widening to `f64`, which doubles vector lane width.
+
+We did not want to delete those entries, because they are valid experiments and interesting to inspect. At the same time, putting a mixed-precision paired-term vector loop next to a scalar `f64` loop without a clear visual signal misleads readers who scan the top of the chart.
+
+The results table now solves this in two ways:
+
+1. **Explicit `Mixed f32/f64` badges** right next to any implementation that uses 32-bit floats inside the calculation.
+2. **A "Standard only" filter toggle** in the table bar. Turning it on narrows the 81 rows to the 48 like-for-like implementations that use compiler-default math, the direct Leibniz series, no explicit SIMD, and full `f64` precision. In that cohort, [Rust](/results/2026-12-21T045227/rust/) leads at `0.624s`. Right behind it sits a tight pack of compiled and JIT runtimes between `1.11s` and `1.15s`: Hare, Ada, Odin, Mojo, Zebra, V, LuaJIT, Crystal, Scala, and Kotlin Native.
+
+## Faster runs and simpler infrastructure behind the scenes
+
+The runner and archive also got a cleanup:
+
+- **Full evidence on the homelab runner.** Every target in the native Argo workflow now captures pre-compilation `SourceFiles` with SHA-256 hashes, `run.json` wall-clock records, and `raw/SHA256SUMS`, matching the Dagger pipeline.
+- **Shorter full runs.** Sequential target pods now share `XDG_CACHE_HOME` on the run's scratch volume. Combined with the parity speedups, that cut the full 81-target one-billion-round workflow from 4 hours 27 minutes down to 3 hours 8 minutes.
+- **Cloudflare D1 + R2 archive.** The private archive moved off our homelab PostgreSQL cluster onto Cloudflare D1 and R2, with all 113 snapshots and 573 artifact objects verified by SHA-256. The weekly Sunday benchmark schedule is now active.
+
+If you want to inspect the numbers yourself, open the [final December 21 run](/runs/2026-12-21T045227/), toggle **Standard only**, or compare any target directly against the [December 20 baseline](/runs/2026-12-20T210636/).

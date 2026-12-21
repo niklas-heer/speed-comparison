@@ -86,8 +86,7 @@
   justify-content: space-between;
   gap: 15px;
   color: var(--muted);
-  font:
-    9px/1.6 var(--font-mono);
+  font: 9px/1.6 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.7px;
 }
@@ -112,8 +111,7 @@
 }
 .journal-art text {
   fill: var(--ink);
-  font:
-    24px var(--font-mono);
+  font: 24px var(--font-mono);
 }
 .journal-art .art-label {
   fill: var(--muted);
@@ -211,8 +209,7 @@
 }
 .story-toc a span {
   color: var(--accent);
-  font:
-    10px/2 var(--font-mono);
+  font: 10px/2 var(--font-mono);
 }
 .story-prose {
   min-width: 0;
@@ -348,8 +345,7 @@
 }
 .figure-tag {
   color: var(--accent);
-  font:
-    11px/1.6 var(--font-mono);
+  font: 11px/1.6 var(--font-mono);
   white-space: nowrap;
 }
 .figure-control {
@@ -414,8 +410,7 @@
 }
 .pipeline-track .step-number {
   display: block;
-  font:
-    10px var(--font-mono);
+  font: 10px var(--font-mono);
   color: var(--muted);
   margin-bottom: 8px;
 }
@@ -603,8 +598,7 @@
   font-size: 11px;
 }
 .evidence-sample strong {
-  font:
-    11px var(--font-mono);
+  font: 11px var(--font-mono);
   text-align: right;
 }
 .evidence-sample small {
@@ -687,8 +681,7 @@
 }
 .workload-legend strong {
   margin-left: auto;
-  font:
-    12px var(--font-mono);
+  font: 12px var(--font-mono);
 }
 .evolution {
   list-style: none;
@@ -720,8 +713,7 @@
 .evolution .milestone-date {
   display: block;
   color: var(--accent);
-  font:
-    10px/1.8 var(--font-mono);
+  font: 10px/1.8 var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.7px;
   margin-bottom: 8px;
@@ -759,6 +751,91 @@
 .cache-comparison span {
   display: block;
   font-size: 12px;
+  color: var(--muted);
+}
+.parity-group {
+  margin-top: 22px;
+}
+.parity-group h4 {
+  margin: 0 0 10px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.parity-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.parity-row {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.parity-row-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+}
+.parity-row-head a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.parity-row-head a:hover strong {
+  color: var(--accent);
+}
+.parity-target {
+  font:
+    400 12px "Geist Mono Variable",
+    monospace;
+  color: var(--muted);
+}
+.parity-times {
+  font:
+    400 13px "Geist Mono Variable",
+    monospace;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.parity-before {
+  color: var(--muted);
+}
+.parity-gain {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 12px;
+}
+.parity-bar-track {
+  margin-top: 8px;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 22%, transparent);
+  overflow: hidden;
+}
+.parity-bar-after {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+}
+.parity-reason {
+  margin: 7px 0 0;
+  font-size: 13px;
   color: var(--muted);
 }
 @keyframes flow-packet {

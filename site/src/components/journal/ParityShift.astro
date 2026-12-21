@@ -1,0 +1,135 @@
+---
+import { runData, timing } from "../../lib/results.mjs";
+
+const baselineId = "2026-12-20T210636";
+const finalId = "2026-12-21T045227";
+const baseline = runData(baselineId);
+const latest = runData(finalId);
+const beforeByTarget = new Map(baseline.results.map((r) => [r.target, r]));
+const afterByTarget = new Map(latest.results.map((r) => [r.target, r]));
+
+const groups = [
+  {
+    title: "Bounded memory and cache locality",
+    rows: [
+      { target: "cpython-numpy", reason: "Chunked array sum + Python 3.14" },
+      { target: "r", reason: "Bounded vector chunks instead of 1B alloc" },
+      { target: "octave-vectorised", reason: "Chunked vectorization in cache" },
+    ],
+  },
+  {
+    title: "Compiler flags and precompilation",
+    rows: [
+      { target: "d-ldc", reason: "Added -mcpu=native matching C/Rust/Zig" },
+      { target: "ruby", reason: "Enabled YJIT with --yjit-call-threshold=1" },
+      { target: "gleam", reason: "Precompiled BEAM via erl -noshell + OTP 28" },
+      { target: "groovy", reason: "Precompiled bytecode + @CompileStatic" },
+    ],
+  },
+  {
+    title: "Hot-loop parity, bug fixes, and toolchain upgrades",
+    rows: [
+      { target: "java-vecops", reason: "Tighter Vector API accumulation loop" },
+      { target: "mypyc", reason: "Typed loop parity + Python 3.14 / mypy 2.5" },
+      {
+        target: "kotlin-native",
+        reason: "Removed loop overhead in native binary",
+      },
+      {
+        target: "janet",
+        reason: "Idiomatic direct loop without extra dispatch",
+      },
+      {
+        target: "java",
+        reason: "Simpler scalar loop matching other JVM targets",
+      },
+      { target: "raku", reason: "Native int and num types in hot loop" },
+      { target: "php", reason: "Cleaner direct loop with local variables" },
+      { target: "perl", reason: "Direct arithmetic loop without extra ops" },
+      { target: "lua", reason: "Local bindings inside the hot loop" },
+      { target: "python", reason: "Direct loop parity + Python 3.14" },
+      {
+        target: "swift-simd",
+        reason: "Fixed in-loop .sum() absorption + Swift 6.2.4",
+      },
+      {
+        target: "csharp-avx512",
+        reason: ".NET 8.0.425 upgraded to .NET 10.0.401",
+      },
+    ],
+  },
+].map((group) => ({
+  ...group,
+  rows: group.rows.map(({ target, reason }) => {
+    const before = beforeByTarget.get(target);
+    const after = afterByTarget.get(target);
+    if (!before || !after) {
+      throw new Error(
+        `ParityShift missing ${target} in ${baselineId} or ${finalId}`,
+      );
+    }
+    const speedup = before.median / after.median;
+    const afterPercent = Math.max(
+      4,
+      Math.min(100, (after.median / before.median) * 100),
+    );
+    return {
+      target,
+      name: after.name,
+      before: before.median,
+      after: after.median,
+      speedup,
+      afterPercent,
+      reason,
+    };
+  }),
+}));
+---
+
+<figure class="explainer parity-shift" aria-labelledby="parity-shift-title">
+  <span class="eyebrow">
+    Same host comparison / December 20 vs. December 21, 2026
+  </span>
+  <h3 id="parity-shift-title">Where the biggest speedups came from</h3>
+  <p class="figure-intro">
+    Both full 81-target runs executed for 1 billion rounds on the same{" "}
+    <code>slick-badger</code> host. Each dark bar shows the final median as a
+    share of the pre-parity baseline (full width = baseline time).
+  </p>
+  {groups.map((group) => (
+    <div class="parity-group">
+      <h4>{group.title}</h4>
+      <ul class="parity-list">
+        {group.rows.map((row) => (
+          <li class="parity-row">
+            <div class="parity-row-head">
+              <a href={`/results/${finalId}/${row.target}/`}>
+                <strong>{row.name}</strong>
+                <span class="parity-target">{row.target}</span>
+              </a>
+              <span class="parity-times">
+                <span class="parity-before">{timing(row.before)}</span>
+                <span aria-hidden="true"> → </span>
+                <strong>{timing(row.after)}</strong>
+                <span class="parity-gain">{row.speedup.toFixed(2)}x</span>
+              </span>
+            </div>
+            <div class="parity-bar-track" aria-hidden="true">
+              <span
+                class="parity-bar-after"
+                style={`width:${row.afterPercent.toFixed(1)}%`}
+              />
+            </div>
+            <p class="parity-reason">{row.reason}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+  <figcaption>
+    Derived at build time from{" "}
+    <a href={`/runs/${baselineId}/`}>baseline run {baselineId}</a> and{" "}
+    <a href={`/runs/${finalId}/`}>final run {finalId}</a>. Zero targets
+    regressed by 10% or more across all 81 implementations.
+  </figcaption>
+</figure>

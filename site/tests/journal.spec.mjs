@@ -71,7 +71,7 @@ test("journal links, article navigation and both themes work at each viewport", 
     await page.goto("/journal/");
     if (theme === "light")
       await page.getByRole("button", { name: "Switch to light theme" }).click();
-    await expect(page.locator(".story-card")).toHaveCount(3);
+    await expect(page.locator(".story-card")).toHaveCount(4);
     await page.screenshot({
       path: `test-results/journal-${theme}-${testInfo.project.name}.png`,
       fullPage: true,
@@ -125,5 +125,7 @@ test("articles retain explanations and evidence when JavaScript is disabled", as
       .getAttribute("href"),
   );
   expect((await response.json()).TimesPerRun).toHaveLength(3);
+  await page.goto("/journal/why-the-rankings-moved-in-december-2026/");
+  await expect(page.locator(".parity-row")).toHaveCount(19);
   await context.close();
 });
