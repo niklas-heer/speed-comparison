@@ -1,0 +1,276 @@
+{
+  "Mean": "3.44729396914s",
+  "Max": "3.46256067914s",
+  "Target": "groovy",
+  "Stddev": "0.014056403702750114s",
+  "Version": "5.0.4",
+  "Language": "Groovy",
+  "UserTime": "3.4106396799999996s",
+  "SystemTime": "0.04987778666666667s",
+  "Median": "3.44443326114s",
+  "Command": "java -cp \".:$(cat .groovy-cp)\" Leibniz",
+  "TimesPerRun": [
+    3.46256067914,
+    3.43488796714,
+    3.44443326114
+  ],
+  "Accuracy": 9.496393691087722,
+  "Min": "3.43488796714s",
+  "ExitCodesPerRun": [
+    0,
+    0,
+    0
+  ],
+  "CalculatedPi": "3.1415926525880504",
+  "MathMode": "compiler-default",
+  "ExplicitSIMD": false,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "groovyc leibniz.groovy && groovy -e 'println(new File(System.getProperty(\"groovy.home\"), \"lib\").listFiles().findAll { it.name.endsWith(\".jar\") }.collect { it.absolutePath }.join(\":\"))' > .groovy-cp",
+  "Run": "java -cp \".:$(cat .groovy-cp)\" Leibniz",
+  "Nixpkgs": [
+    "groovy@5.0.4",
+    "jdk@25+36"
+  ],
+  "NixFlakes": [],
+  "Category": "jvm",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz.groovy",
+  "SourceFiles": {
+    "src/leibniz.groovy": {
+      "content": "import groovy.transform.CompileStatic\nimport java.nio.file.Files\nimport java.nio.file.Path\nimport java.util.Locale\n\n@CompileStatic\nclass Leibniz {\n    private static double computePi(int rounds) {\n        int end = rounds + 2\n        double pi = 1.0d\n        double x = 1.0d\n        double d = 3.0d\n\n        for (int i = 2; i <= end; i++) {\n            x = -x\n            pi += x / d\n            d += 2.0d\n        }\n\n        return pi * 4.0d\n    }\n\n    static void main(String[] args) {\n        int rounds = Integer.parseInt(Files.readString(Path.of(\"rounds.txt\")).trim())\n        System.out.printf(Locale.ROOT, \"%.16f%n\", computePi(rounds))\n    }\n}\n",
+      "sha256": "8204a992636822d847599b67dab3426c1369ac30276ea5bb7de1bb4614b22627"
+    }
+  },
+  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
+  "SuiteRunID": "speed-comparison-manual-qxrcj",
+  "MeasurementID": "0406f98ad35a4e6a83b9af49c0bb2b20",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
+    "hyperfine": "1.21.0",
+    "micropython": "1.26.0"
+  },
+  "Environment": {
+    "cpu_model": "AMD EPYC-Genoa Processor",
+    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
+    "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
+    "runner": "homelab-argo"
+  },
+  "BuildSource": "native-devbox",
+  "DevboxImage": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
+  "AllowNativeFlags": true,
+  "DevboxLock": {
+    "lockfile_version": "1",
+    "packages": {
+      "github:NixOS/nixpkgs/nixpkgs-unstable": {
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+      },
+      "groovy@5.0.4": {
+        "last_modified": "2026-11-04T21:12:09Z",
+        "resolved": "github:NixOS/nixpkgs/6dadaf4375be35033e1c84395adbd53ff5fded96#groovy",
+        "source": "devbox-search",
+        "version": "5.0.4",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/ljvh7klzra8jrmbm353mzap0wgb9jkb6-groovy-5.0.4",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/ljvh7klzra8jrmbm353mzap0wgb9jkb6-groovy-5.0.4"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/5grzygs1j31ibnlgway833nd6k64lff3-groovy-5.0.4",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/5grzygs1j31ibnlgway833nd6k64lff3-groovy-5.0.4"
+          },
+          "x86_64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/p7ld0cv7gw25d6m9002370py77g78nq0-groovy-5.0.4",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/p7ld0cv7gw25d6m9002370py77g78nq0-groovy-5.0.4"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/wqn1hml3zp23vfzk9hxb10m1xkmnv97i-groovy-5.0.4",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/wqn1hml3zp23vfzk9hxb10m1xkmnv97i-groovy-5.0.4"
+          }
+        }
+      },
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-10T12:58:50Z",
+        "resolved": "github:NixOS/nixpkgs/ca1659429c950a11a565b5764e37a1b704e17ec8#hyperfine",
+        "source": "devbox-search",
+        "version": "1.21.0",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
+          }
+        }
+      },
+      "jdk@25+36": {
+        "last_modified": "2025-10-22T20:59:19Z",
+        "resolved": "github:NixOS/nixpkgs/01b6809f7f9d1183a2b3e081f0a1e6f8f415cb09#jdk25",
+        "source": "devbox-search",
+        "version": "25+36",
+        "systems": {
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/lsr9sdklahf4msrjlwmp8ysn4sycj3h7-openjdk-25+36",
+                "default": true
+              },
+              {
+                "name": "debug",
+                "path": "/nix/store/j2183nlslm3k5bj04ikddddl63jgv8gl-openjdk-25+36-debug"
+              }
+            ],
+            "store_path": "/nix/store/lsr9sdklahf4msrjlwmp8ysn4sycj3h7-openjdk-25+36"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/6wjxc7yjlz14qzrmlzpzirv65wisx3wd-openjdk-25+36",
+                "default": true
+              },
+              {
+                "name": "debug",
+                "path": "/nix/store/9gr02286v02zjrrxlb71524wa0mxbl0p-openjdk-25+36-debug"
+              }
+            ],
+            "store_path": "/nix/store/6wjxc7yjlz14qzrmlzpzirv65wisx3wd-openjdk-25+36"
+          }
+        }
+      },
+      "micropython@1.26.0": {
+        "last_modified": "2026-01-23T17:20:52Z",
+        "resolved": "github:NixOS/nixpkgs/a1bab9e494f5f4939442a57a58d0449a109593fe#micropython",
+        "source": "devbox-search",
+        "version": "1.26.0",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0"
+          },
+          "x86_64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0"
+          }
+        }
+      }
+    }
+  },
+  "DevboxConfig": {
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.1/.schema/devbox.schema.json",
+    "packages": [
+      "groovy@5.0.4",
+      "jdk@25+36",
+      "hyperfine@1.21.0",
+      "micropython@1.26.0"
+    ],
+    "shell": {
+      "init_hook": [
+        "echo 'Welcome to devbox!' > /dev/null"
+      ],
+      "scripts": {
+        "test": [
+          "echo \"Error: no test specified\" && exit 1"
+        ]
+      }
+    }
+  }
+}

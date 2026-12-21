@@ -1,21 +1,21 @@
 {
-  "Mean": "0.14261368336s",
-  "Max": "0.14370739836s",
+  "Mean": "0.14143432927333335s",
+  "Max": "0.14244208194000002s",
   "Target": "rust-simd",
-  "Stddev": "0.0009504417174666685s",
+  "Stddev": "0.00087341816800965s",
   "Version": "1.98.1",
   "Language": "Rust (SIMD)",
-  "UserTime": "0.1399047733333334s",
-  "SystemTime": "0.002287446666666666s",
-  "Median": "0.14214543936s",
+  "UserTime": "0.14005031999999998s",
+  "SystemTime": "0.0011205533333333332s",
+  "Median": "0.14096487994s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.14214543936,
-    0.14198821236,
-    0.14370739836
+    0.14096487994,
+    0.14089602594000003,
+    0.14244208194000002
   ],
   "Accuracy": 9.496651887881681,
-  "Min": "0.14198821236s",
+  "Min": "0.14089602594000003s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,15 +45,15 @@
       "sha256": "8a35d0b0fc07b596df6ccf5fd8f1a1a006ef01f669a272e992d32e703e4a7f9e"
     }
   },
-  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
-  "SuiteRunID": "speed-comparison-manual-dtt4w",
-  "MeasurementID": "c5b4135bb2884860afe50b2bd465b3af",
+  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
+  "SuiteRunID": "speed-comparison-manual-qxrcj",
+  "MeasurementID": "c8420251b9bf46b0bb2fa015f74a720e",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
-    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "devbox_image": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
     "hyperfine": "1.21.0",
-    "micropython": "1.24.1"
+    "micropython": "1.26.0"
   },
   "Environment": {
     "cpu_model": "AMD EPYC-Genoa Processor",
@@ -72,7 +72,7 @@
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
-  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "DevboxImage": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
   "AllowNativeFlags": true,
   "DevboxLock": {
     "lockfile_version": "1",
@@ -82,8 +82,8 @@
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.21.0": {
-        "last_modified": "2026-10-08T19:21:32Z",
-        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
+        "last_modified": "2026-10-10T12:58:50Z",
+        "resolved": "github:NixOS/nixpkgs/ca1659429c950a11a565b5764e37a1b704e17ec8#hyperfine",
         "source": "devbox-search",
         "version": "1.21.0",
         "systems": {
@@ -119,58 +119,58 @@
           }
         }
       },
-      "micropython@1.24.1": {
-        "last_modified": "2025-04-10T20:20:34Z",
-        "resolved": "github:NixOS/nixpkgs/d19cf9dfc633816a437204555afeb9e722386b76#micropython",
+      "micropython@1.26.0": {
+        "last_modified": "2026-01-23T17:20:52Z",
+        "resolved": "github:NixOS/nixpkgs/a1bab9e494f5f4939442a57a58d0449a109593fe#micropython",
         "source": "devbox-search",
-        "version": "1.24.1",
+        "version": "1.26.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1",
+                "path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1"
+            "store_path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1",
+                "path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1"
+            "store_path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1",
+                "path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1"
+            "store_path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1",
+                "path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1"
+            "store_path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0"
           }
         }
       },
       "rustc@1.98.1": {
-        "last_modified": "2026-10-02T22:55:44Z",
+        "last_modified": "2026-10-16T02:15:57Z",
         "plugin_version": "0.0.1",
-        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#rustc",
+        "resolved": "github:NixOS/nixpkgs/f20cd90e28fe0403873f473b29e42662cd86e8c4#rustc",
         "source": "devbox-search",
         "version": "1.98.1",
         "systems": {
@@ -236,11 +236,11 @@
     }
   },
   "DevboxConfig": {
-    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.1/.schema/devbox.schema.json",
     "packages": [
       "rustc@1.98.1",
       "hyperfine@1.21.0",
-      "micropython@1.24.1"
+      "micropython@1.26.0"
     ],
     "shell": {
       "init_hook": [

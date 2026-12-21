@@ -1,21 +1,21 @@
 {
-  "Mean": "0.14298582336s",
-  "Max": "0.14419151036s",
+  "Mean": "0.14108456862000004s",
+  "Max": "0.14137875862000002s",
   "Target": "objc",
-  "Stddev": "0.001814375215882593s",
-  "Version": "21.1.8",
+  "Stddev": "0.0004864700358696264s",
+  "Version": "22.1.8",
   "Language": "Objective-C",
-  "UserTime": "0.1415237733333333s",
-  "SystemTime": "0.001149313333333333s",
-  "Median": "0.14386679136s",
+  "UserTime": "0.13972694s",
+  "SystemTime": "0.00108666s",
+  "Median": "0.14135189162000003s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.14419151036,
-    0.14386679136,
-    0.14089916836
+    0.14137875862000002,
+    0.14135189162000003,
+    0.14052305562000003
   ],
   "Accuracy": 9.496992149415638,
-  "Min": "0.14089916836s",
+  "Min": "0.14052305562000003s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -30,7 +30,7 @@
   "Compile": "clang -O3 -s -flto -march=native -mtune=native -fomit-frame-pointer -fno-signed-zeros -fno-trapping-math -fassociative-math $(gnustep-config --objc-flags) $(gnustep-config --base-libs) -o leibniz leibniz.m",
   "Run": "./leibniz",
   "Nixpkgs": [
-    "clang@21.1.8",
+    "clang_22@22.1.8",
     "gnustep-base@1.29.0"
   ],
   "NixFlakes": [],
@@ -46,15 +46,15 @@
       "sha256": "5f50ca5803d063c2c1992b1a265f4afc482a8cbaf50f66dd78e35bfc019a548a"
     }
   },
-  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
-  "SuiteRunID": "speed-comparison-manual-dtt4w",
-  "MeasurementID": "1ae9e69ca4f04710a36423d97b4711f1",
+  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
+  "SuiteRunID": "speed-comparison-manual-qxrcj",
+  "MeasurementID": "e491823ab55a44b5998044f810d71dce",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
-    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "devbox_image": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
     "hyperfine": "1.21.0",
-    "micropython": "1.24.1"
+    "micropython": "1.26.0"
   },
   "Environment": {
     "cpu_model": "AMD EPYC-Genoa Processor",
@@ -73,56 +73,56 @@
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
-  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "DevboxImage": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
   "AllowNativeFlags": true,
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
-      "clang@21.1.8": {
-        "last_modified": "2026-10-02T22:55:44Z",
-        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#clang",
+      "clang_22@22.1.8": {
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#clang_22",
         "source": "devbox-search",
-        "version": "21.1.8",
+        "version": "22.1.8",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/v1zb8pqd25hsj0wd748nfczsa8ygciba-clang-wrapper-21.1.8",
+                "path": "/nix/store/jh6cmxp3g2q50ysyr2vm9i7fgday5iz4-clang-wrapper-22.1.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/v1zb8pqd25hsj0wd748nfczsa8ygciba-clang-wrapper-21.1.8"
+            "store_path": "/nix/store/jh6cmxp3g2q50ysyr2vm9i7fgday5iz4-clang-wrapper-22.1.8"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/gzngzbvfpbznl72z728pyf7xh93cidjk-clang-wrapper-21.1.8",
+                "path": "/nix/store/mywipr0bdfr43xw5cmr85shs53fbrjdd-clang-wrapper-22.1.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/gzngzbvfpbznl72z728pyf7xh93cidjk-clang-wrapper-21.1.8"
+            "store_path": "/nix/store/mywipr0bdfr43xw5cmr85shs53fbrjdd-clang-wrapper-22.1.8"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vlqks7r68963zr1jbj8l546w4nw0i762-clang-wrapper-21.1.8",
+                "path": "/nix/store/kygzd9izydpi8sgwn43jjd5nqvnh65k4-clang-wrapper-22.1.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/vlqks7r68963zr1jbj8l546w4nw0i762-clang-wrapper-21.1.8"
+            "store_path": "/nix/store/kygzd9izydpi8sgwn43jjd5nqvnh65k4-clang-wrapper-22.1.8"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/2msw5nclhpsm80z65dqmjiv8kkras989-clang-wrapper-21.1.8",
+                "path": "/nix/store/zmdadfvcr1dhzzs8kygdd67pqsfgr043-clang-wrapper-22.1.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/2msw5nclhpsm80z65dqmjiv8kkras989-clang-wrapper-21.1.8"
+            "store_path": "/nix/store/zmdadfvcr1dhzzs8kygdd67pqsfgr043-clang-wrapper-22.1.8"
           }
         }
       },
@@ -131,8 +131,8 @@
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "gnustep-base@1.29.0": {
-        "last_modified": "2026-10-05T00:52:30Z",
-        "resolved": "github:NixOS/nixpkgs/8c6b39505383e6d5dcb431f00cb3597b71f8045c#gnustep-base",
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gnustep-base",
         "source": "devbox-search",
         "version": "1.29.0",
         "systems": {
@@ -140,43 +140,43 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/f36qxh6g6qn61c2zajygy20yz3n4d5av-gnustep-base-1.29.0",
+                "path": "/nix/store/ny1rc51cjh15vb7sgigi0i47sv9kyw4l-gnustep-base-1.29.0",
                 "default": true
               },
               {
                 "name": "dev",
-                "path": "/nix/store/8rb29f47v0znp7mdvhknb6akrbfibykh-gnustep-base-1.29.0-dev"
+                "path": "/nix/store/zlsjhmnyqjb00p464fyqf2yfpzwlkvnb-gnustep-base-1.29.0-dev"
               },
               {
                 "name": "lib",
-                "path": "/nix/store/gd8gby15lzn8h2vw18qrd3rrszq34dc5-gnustep-base-1.29.0-lib"
+                "path": "/nix/store/v1r1x4hj9w38xrdsy6cx0rhikc6fgzpp-gnustep-base-1.29.0-lib"
               }
             ],
-            "store_path": "/nix/store/f36qxh6g6qn61c2zajygy20yz3n4d5av-gnustep-base-1.29.0"
+            "store_path": "/nix/store/ny1rc51cjh15vb7sgigi0i47sv9kyw4l-gnustep-base-1.29.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/ym72f9v865vvz16843vsx7h4mcc8jhfa-gnustep-base-1.29.0",
+                "path": "/nix/store/chx0d9ksqy8l7ms70zy20hcyig5jq641-gnustep-base-1.29.0",
                 "default": true
               },
               {
                 "name": "dev",
-                "path": "/nix/store/ckq75mkq8ihjiy1a89s238ijjdb0didd-gnustep-base-1.29.0-dev"
+                "path": "/nix/store/xyghw47azgkm04b526fcjar5qxdb5zif-gnustep-base-1.29.0-dev"
               },
               {
                 "name": "lib",
-                "path": "/nix/store/cs0sl833rn8qv5wlc8y2s4q7rjgczrnz-gnustep-base-1.29.0-lib"
+                "path": "/nix/store/89ny4jk0lw1xgkvl18s1kw8vpn0dsyb5-gnustep-base-1.29.0-lib"
               }
             ],
-            "store_path": "/nix/store/ym72f9v865vvz16843vsx7h4mcc8jhfa-gnustep-base-1.29.0"
+            "store_path": "/nix/store/chx0d9ksqy8l7ms70zy20hcyig5jq641-gnustep-base-1.29.0"
           }
         }
       },
       "hyperfine@1.21.0": {
-        "last_modified": "2026-10-08T19:21:32Z",
-        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
+        "last_modified": "2026-10-10T12:58:50Z",
+        "resolved": "github:NixOS/nixpkgs/ca1659429c950a11a565b5764e37a1b704e17ec8#hyperfine",
         "source": "devbox-search",
         "version": "1.21.0",
         "systems": {
@@ -212,63 +212,63 @@
           }
         }
       },
-      "micropython@1.24.1": {
-        "last_modified": "2025-04-10T20:20:34Z",
-        "resolved": "github:NixOS/nixpkgs/d19cf9dfc633816a437204555afeb9e722386b76#micropython",
+      "micropython@1.26.0": {
+        "last_modified": "2026-01-23T17:20:52Z",
+        "resolved": "github:NixOS/nixpkgs/a1bab9e494f5f4939442a57a58d0449a109593fe#micropython",
         "source": "devbox-search",
-        "version": "1.24.1",
+        "version": "1.26.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1",
+                "path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1"
+            "store_path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1",
+                "path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1"
+            "store_path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1",
+                "path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1"
+            "store_path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1",
+                "path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1"
+            "store_path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0"
           }
         }
       }
     }
   },
   "DevboxConfig": {
-    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.1/.schema/devbox.schema.json",
     "packages": [
-      "clang@21.1.8",
+      "clang_22@22.1.8",
       "gnustep-base@1.29.0",
       "hyperfine@1.21.0",
-      "micropython@1.24.1"
+      "micropython@1.26.0"
     ],
     "shell": {
       "init_hook": [

@@ -1,21 +1,21 @@
 {
-  "Mean": "69.63291811890001s",
-  "Max": "70.00635838790001s",
+  "Mean": "69.86647582014001s",
+  "Max": "71.05219115314s",
   "Target": "perl",
-  "Stddev": "0.4685327393457353s",
+  "Stddev": "1.0830554733474989s",
   "Version": "5.42.3",
   "Language": "Perl",
-  "UserTime": "69.21128699999998s",
-  "SystemTime": "0.08763977333333333s",
-  "Median": "69.7852108189s",
+  "UserTime": "69.40983193333332s",
+  "SystemTime": "0.13761912s",
+  "Median": "69.61795595314s",
   "Command": "perl leibniz.pl",
   "TimesPerRun": [
-    69.7852108189,
-    70.00635838790001,
-    69.1071851499
+    69.61795595314,
+    71.05219115314,
+    68.92928035414
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "69.1071851499s",
+  "Min": "68.92928035414s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,15 +45,15 @@
       "sha256": "fa443a7836439020ff736ccae25892fd68b6bfe84d2dd683cb666af6dd1f0b5c"
     }
   },
-  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
-  "SuiteRunID": "speed-comparison-manual-dtt4w",
-  "MeasurementID": "0b75675457864ddbba0ee24f99c3f861",
+  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
+  "SuiteRunID": "speed-comparison-manual-qxrcj",
+  "MeasurementID": "33a9bedb0ab2483989e4c608d0e2c50c",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
-    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "devbox_image": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
     "hyperfine": "1.21.0",
-    "micropython": "1.24.1"
+    "micropython": "1.26.0"
   },
   "Environment": {
     "cpu_model": "AMD EPYC-Genoa Processor",
@@ -72,7 +72,7 @@
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
-  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "DevboxImage": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
   "AllowNativeFlags": true,
   "DevboxLock": {
     "lockfile_version": "1",
@@ -82,8 +82,8 @@
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.21.0": {
-        "last_modified": "2026-10-08T19:21:32Z",
-        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
+        "last_modified": "2026-10-10T12:58:50Z",
+        "resolved": "github:NixOS/nixpkgs/ca1659429c950a11a565b5764e37a1b704e17ec8#hyperfine",
         "source": "devbox-search",
         "version": "1.21.0",
         "systems": {
@@ -119,57 +119,57 @@
           }
         }
       },
-      "micropython@1.24.1": {
-        "last_modified": "2025-04-10T20:20:34Z",
-        "resolved": "github:NixOS/nixpkgs/d19cf9dfc633816a437204555afeb9e722386b76#micropython",
+      "micropython@1.26.0": {
+        "last_modified": "2026-01-23T17:20:52Z",
+        "resolved": "github:NixOS/nixpkgs/a1bab9e494f5f4939442a57a58d0449a109593fe#micropython",
         "source": "devbox-search",
-        "version": "1.24.1",
+        "version": "1.26.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1",
+                "path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1"
+            "store_path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1",
+                "path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1"
+            "store_path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1",
+                "path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1"
+            "store_path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1",
+                "path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1"
+            "store_path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0"
           }
         }
       },
       "perl@5.42.3": {
-        "last_modified": "2026-10-02T22:55:44Z",
-        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#perl",
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#perl",
         "source": "devbox-search",
         "version": "5.42.3",
         "systems": {
@@ -177,69 +177,69 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7rvr6qjfzk2ybzn1imjw6c6qq1n1a9cr-perl-5.42.3",
+                "path": "/nix/store/y4bisy7n724q3qdb5j1pwyy49npylfx6-perl-5.42.3",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/47hkdxfmj7y2hr0cs9mkfnykbca91xgk-perl-5.42.3-man",
+                "path": "/nix/store/6wwmj730fh62i6qa16kyakl5c308l1xp-perl-5.42.3-man",
                 "default": true
               },
               {
                 "name": "devdoc",
-                "path": "/nix/store/da4v0ms69835c4zmdnwsrp6lsrrk6ss1-perl-5.42.3-devdoc"
+                "path": "/nix/store/6anfdyzpax9ax3vhqfp2i7qlc37x6s8i-perl-5.42.3-devdoc"
               }
             ],
-            "store_path": "/nix/store/7rvr6qjfzk2ybzn1imjw6c6qq1n1a9cr-perl-5.42.3"
+            "store_path": "/nix/store/y4bisy7n724q3qdb5j1pwyy49npylfx6-perl-5.42.3"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/nyp5q4d2cb0pghi4i7nscb97bqkb6kp3-perl-5.42.3",
+                "path": "/nix/store/w3qi06m4lfxdv47xn3q91wh4ab56jhyn-perl-5.42.3",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/qfmh9mhplhbrvqm2qr0advrc83jc3iwq-perl-5.42.3-man",
+                "path": "/nix/store/g91k6iqazz6mf65jkv9ppi1kl8p0bili-perl-5.42.3-man",
                 "default": true
               },
               {
                 "name": "devdoc",
-                "path": "/nix/store/r8n0nx83r76qkvf88ln34ch2g6pri2bp-perl-5.42.3-devdoc"
+                "path": "/nix/store/rjgg5qp6y2w7zh5sc323xd4blnz4f2wc-perl-5.42.3-devdoc"
               }
             ],
-            "store_path": "/nix/store/nyp5q4d2cb0pghi4i7nscb97bqkb6kp3-perl-5.42.3"
+            "store_path": "/nix/store/w3qi06m4lfxdv47xn3q91wh4ab56jhyn-perl-5.42.3"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/8g4dmf7l8q1mf9w4wfmlcl8gvdgmhb8v-perl-5.42.3",
+                "path": "/nix/store/2l3v5hxlckyisq7q10mjyn8sm1wyn5aj-perl-5.42.3",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/2xmz7szywkppj8v5nm9a8dikc61gdkk1-perl-5.42.3-man",
+                "path": "/nix/store/1b2jh0529h666045p5ghlhwahdphy0nq-perl-5.42.3-man",
                 "default": true
               },
               {
                 "name": "devdoc",
-                "path": "/nix/store/mdi8r3i81asf1c236nhz440y6hl309ln-perl-5.42.3-devdoc"
+                "path": "/nix/store/0ildi35mlhdqz0frzwfhm01i6w2hph53-perl-5.42.3-devdoc"
               }
             ],
-            "store_path": "/nix/store/8g4dmf7l8q1mf9w4wfmlcl8gvdgmhb8v-perl-5.42.3"
+            "store_path": "/nix/store/2l3v5hxlckyisq7q10mjyn8sm1wyn5aj-perl-5.42.3"
           }
         }
       }
     }
   },
   "DevboxConfig": {
-    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.1/.schema/devbox.schema.json",
     "packages": [
       "perl@5.42.3",
       "hyperfine@1.21.0",
-      "micropython@1.24.1"
+      "micropython@1.26.0"
     ],
     "shell": {
       "init_hook": [

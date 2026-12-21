@@ -1,21 +1,21 @@
 {
-  "Mean": "99.65654536033333s",
-  "Max": "100.190102532s",
+  "Mean": "99.41071186880667s",
+  "Max": "100.53059247614s",
   "Target": "micropython",
-  "Stddev": "0.5671716971828431s",
+  "Stddev": "0.9971669247823292s",
   "Version": "1.26.0",
   "Language": "MicroPython",
-  "UserTime": "99.20631096666665s",
-  "SystemTime": "0.07740368s",
-  "Median": "99.71866081900001s",
+  "UserTime": "98.877178s",
+  "SystemTime": "0.13042053333333334s",
+  "Median": "99.08259573314s",
   "Command": "micropython leibniz.py",
   "TimesPerRun": [
-    100.190102532,
-    99.71866081900001,
-    99.06087273
+    100.53059247614,
+    99.08259573314,
+    98.61894739714
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "99.06087273s",
+  "Min": "98.61894739714s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,13 +45,13 @@
       "sha256": "998abdf9f6b184c34906126a088d66c1c362607e57f0080d1b9e5e734cff36e0"
     }
   },
-  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
-  "SuiteRunID": "speed-comparison-manual-dtt4w",
-  "MeasurementID": "a501d1059ae14a4b88359adcca8919d3",
+  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
+  "SuiteRunID": "speed-comparison-manual-qxrcj",
+  "MeasurementID": "904ea13bd78a40d1b9ba6274ef691cea",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
-    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "devbox_image": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
     "hyperfine": "1.21.0",
     "micropython": "1.26.0"
   },
@@ -72,7 +72,7 @@
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
-  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "DevboxImage": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
   "AllowNativeFlags": true,
   "DevboxLock": {
     "lockfile_version": "1",
@@ -82,8 +82,8 @@
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.21.0": {
-        "last_modified": "2026-10-08T19:21:32Z",
-        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
+        "last_modified": "2026-10-10T12:58:50Z",
+        "resolved": "github:NixOS/nixpkgs/ca1659429c950a11a565b5764e37a1b704e17ec8#hyperfine",
         "source": "devbox-search",
         "version": "1.21.0",
         "systems": {
@@ -170,7 +170,7 @@
     }
   },
   "DevboxConfig": {
-    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.1/.schema/devbox.schema.json",
     "packages": [
       "micropython@1.26.0",
       "hyperfine@1.21.0"

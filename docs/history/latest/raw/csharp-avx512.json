@@ -1,21 +1,21 @@
 {
-  "Mean": "0.1254705855133333s",
-  "Max": "0.13051923518s",
+  "Mean": "0.12738516102s",
+  "Max": "0.13431030802000002s",
   "Target": "csharp-avx512",
-  "Stddev": "0.004812603526436629s",
+  "Stddev": "0.007098694134176869s",
   "Version": "10.0.401",
   "Language": "C# (AVX-512)",
-  "UserTime": "0.0984093s",
-  "SystemTime": "0.02262437333333334s",
-  "Median": "0.12495735618s",
+  "UserTime": "0.10105509333333333s",
+  "SystemTime": "0.019262506666666665s",
+  "Median": "0.12772037802000002s",
   "Command": "./out/leibniz",
   "TimesPerRun": [
-    0.13051923518,
-    0.12093516518,
-    0.12495735618
+    0.12772037802000002,
+    0.13431030802000002,
+    0.12012479702000001
   ],
   "Accuracy": 10.07722188025924,
-  "Min": "0.12093516518s",
+  "Min": "0.12012479702000001s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,15 +45,15 @@
       "sha256": "801c6113fe22e80f663b43bb77246f630c2086af5d30db24d4e1bef84ec112a9"
     }
   },
-  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
-  "SuiteRunID": "speed-comparison-manual-dtt4w",
-  "MeasurementID": "bce42d54f05f41a587f8b530e5950920",
+  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
+  "SuiteRunID": "speed-comparison-manual-qxrcj",
+  "MeasurementID": "9b822bd94d7f4de0a8e3f5b0627a5d1b",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
-    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "devbox_image": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
     "hyperfine": "1.21.0",
-    "micropython": "1.24.1"
+    "micropython": "1.26.0"
   },
   "Environment": {
     "cpu_model": "AMD EPYC-Genoa Processor",
@@ -72,14 +72,14 @@
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
-  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "DevboxImage": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
   "AllowNativeFlags": true,
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
       "dotnet-sdk_10@10.0.401": {
-        "last_modified": "2026-10-02T22:55:44Z",
-        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#dotnet-sdk_10",
+        "last_modified": "2026-10-28T13:53:28Z",
+        "resolved": "github:NixOS/nixpkgs/58deea654ec5dd0644f31c840a07c29fa0592528#dotnet-sdk_10",
         "source": "devbox-search",
         "version": "10.0.401",
         "systems": {
@@ -87,46 +87,46 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/911iz6w9sdrl6gfnpc0a9kxx63rwykvg-dotnet-sdk-wrapped-10.0.401",
+                "path": "/nix/store/x9g2jvxm37jvj9imwgmjill7wya8crvf-dotnet-sdk-wrapped-10.0.401",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/6vd1qnhwgmdvp5lvbm57jiar3hk9scx9-dotnet-sdk-wrapped-10.0.401-man",
+                "path": "/nix/store/7chqqb8mjbrdd22y7qsw71aafyxd8dbq-dotnet-sdk-wrapped-10.0.401-man",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/911iz6w9sdrl6gfnpc0a9kxx63rwykvg-dotnet-sdk-wrapped-10.0.401"
+            "store_path": "/nix/store/x9g2jvxm37jvj9imwgmjill7wya8crvf-dotnet-sdk-wrapped-10.0.401"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/ffnlx0j6iam6kg70vwj4wfhkyw8lm8bb-dotnet-sdk-wrapped-10.0.401",
+                "path": "/nix/store/46xli0rs04jhy4h6ab7ph98c7ic9asgq-dotnet-sdk-wrapped-10.0.401",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/21gq6svkg2pyjjgnl4jcxcw4mq4h95jl-dotnet-sdk-wrapped-10.0.401-man",
+                "path": "/nix/store/wxxmsqwyr283bvhl395z3amlk3x56nj2-dotnet-sdk-wrapped-10.0.401-man",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/ffnlx0j6iam6kg70vwj4wfhkyw8lm8bb-dotnet-sdk-wrapped-10.0.401"
+            "store_path": "/nix/store/46xli0rs04jhy4h6ab7ph98c7ic9asgq-dotnet-sdk-wrapped-10.0.401"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/qivn469nzs5z0527x873v90wywl0mflf-dotnet-sdk-wrapped-10.0.401",
+                "path": "/nix/store/kw8iq4wqaxkn9d048apslx0qq1qzrxa1-dotnet-sdk-wrapped-10.0.401",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/nb2crcx93vxkxbrz8p6zj0hyjfp7miip-dotnet-sdk-wrapped-10.0.401-man",
+                "path": "/nix/store/40c77snfrz4qn7mj34lygwy3z4vfa9dy-dotnet-sdk-wrapped-10.0.401-man",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/qivn469nzs5z0527x873v90wywl0mflf-dotnet-sdk-wrapped-10.0.401"
+            "store_path": "/nix/store/kw8iq4wqaxkn9d048apslx0qq1qzrxa1-dotnet-sdk-wrapped-10.0.401"
           }
         }
       },
@@ -135,8 +135,8 @@
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.21.0": {
-        "last_modified": "2026-10-08T19:21:32Z",
-        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
+        "last_modified": "2026-10-10T12:58:50Z",
+        "resolved": "github:NixOS/nixpkgs/ca1659429c950a11a565b5764e37a1b704e17ec8#hyperfine",
         "source": "devbox-search",
         "version": "1.21.0",
         "systems": {
@@ -172,62 +172,62 @@
           }
         }
       },
-      "micropython@1.24.1": {
-        "last_modified": "2025-04-10T20:20:34Z",
-        "resolved": "github:NixOS/nixpkgs/d19cf9dfc633816a437204555afeb9e722386b76#micropython",
+      "micropython@1.26.0": {
+        "last_modified": "2026-01-23T17:20:52Z",
+        "resolved": "github:NixOS/nixpkgs/a1bab9e494f5f4939442a57a58d0449a109593fe#micropython",
         "source": "devbox-search",
-        "version": "1.24.1",
+        "version": "1.26.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1",
+                "path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1"
+            "store_path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1",
+                "path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1"
+            "store_path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1",
+                "path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1"
+            "store_path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1",
+                "path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1"
+            "store_path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0"
           }
         }
       }
     }
   },
   "DevboxConfig": {
-    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.1/.schema/devbox.schema.json",
     "packages": [
       "dotnet-sdk_10@10.0.401",
       "hyperfine@1.21.0",
-      "micropython@1.24.1"
+      "micropython@1.26.0"
     ],
     "shell": {
       "init_hook": [

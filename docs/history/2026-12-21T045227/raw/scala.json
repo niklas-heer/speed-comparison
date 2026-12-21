@@ -1,0 +1,345 @@
+{
+  "Mean": "1.1225972070466665s",
+  "Max": "1.12894835938s",
+  "Target": "scala",
+  "Stddev": "0.007548986439125842s",
+  "Version": "3.9.0",
+  "Language": "Scala",
+  "UserTime": "1.1125440666666666s",
+  "SystemTime": "0.004644446666666666s",
+  "Median": "1.12459215738s",
+  "Command": "./leibniz",
+  "TimesPerRun": [
+    1.12894835938,
+    1.11425110438,
+    1.12459215738
+  ],
+  "Accuracy": 9.49790739436573,
+  "Min": "1.11425110438s",
+  "ExitCodesPerRun": [
+    0,
+    0,
+    0
+  ],
+  "CalculatedPi": "3.1415926545880506",
+  "MathMode": "compiler-default",
+  "ExplicitSIMD": false,
+  "Algorithm": "leibniz-series",
+  "Precision": "f64",
+  "Rounds": 1000000000,
+  "Compile": "scala-cli package leibniz.scala -o leibniz --native --native-mode release-full --native-compile=-march=native --power",
+  "Run": "./leibniz",
+  "Nixpkgs": [
+    "scala-cli@1.17.1",
+    "clang_22@22.1.8",
+    "gcc@16.2.0"
+  ],
+  "NixFlakes": [],
+  "Category": "compiled",
+  "MeasurementProfile": "leibniz-1w-3m-v1",
+  "WarmupRuns": 1,
+  "MeasuredRuns": 3,
+  "OutputCapture": "first-warmup",
+  "SourceFile": "src/leibniz.scala",
+  "SourceFiles": {
+    "src/leibniz.scala": {
+      "content": "def computePi(rounds: Int): Double = {\n  val end = rounds + 2\n  var pi = 1.0\n  var i = 2\n  while (i < end) {\n    val x = -1.0 + 2.0 * (i & 1)\n    pi += x / (2 * i - 1)\n    i += 1\n  }\n  pi * 4.0\n}\n\n@main\ndef main(): Unit = {\n  val source = scala.io.Source.fromFile(\"rounds.txt\")\n  val rounds = try source.getLines().next().trim.toInt finally source.close()\n  println(computePi(rounds))\n}\n",
+      "sha256": "7d52b6d7efabae9e430df0d55cdd561de46fc9b03ad5c379f9d68d2b05ca86ce"
+    }
+  },
+  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
+  "SuiteRunID": "speed-comparison-manual-qxrcj",
+  "MeasurementID": "066c11ece3074eca97d18fae0d7f9814",
+  "ExecutionAdapter": "native",
+  "NixSetup": "",
+  "Tooling": {
+    "devbox_image": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
+    "hyperfine": "1.21.0",
+    "micropython": "1.26.0"
+  },
+  "Environment": {
+    "cpu_model": "AMD EPYC-Genoa Processor",
+    "cpu_flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core pti ssbd ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr wbnoinvd arat avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq la57 rdpid fsrm",
+    "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "cpu_cores": "4",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41",
+    "cpu_max": "max 100000",
+    "memory_max": "3221225472",
+    "pids_max": "max",
+    "cpuset_cpus_effective": "0-3",
+    "process_limits": "time(seconds)        unlimited;file(blocks)         unlimited;data(kbytes)         unlimited;stack(kbytes)        8192;coredump(blocks)     0;memory(kbytes)       unlimited;locked memory(kbytes) 8192;process              30530;nofiles              1048576;vmemory(kbytes)      unlimited;locks                unlimited;rtprio               0;",
+    "runner": "homelab-argo"
+  },
+  "BuildSource": "native-devbox",
+  "DevboxImage": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
+  "AllowNativeFlags": true,
+  "DevboxLock": {
+    "lockfile_version": "1",
+    "packages": {
+      "clang_22@22.1.8": {
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#clang_22",
+        "source": "devbox-search",
+        "version": "22.1.8",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/jh6cmxp3g2q50ysyr2vm9i7fgday5iz4-clang-wrapper-22.1.8",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/jh6cmxp3g2q50ysyr2vm9i7fgday5iz4-clang-wrapper-22.1.8"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/mywipr0bdfr43xw5cmr85shs53fbrjdd-clang-wrapper-22.1.8",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/mywipr0bdfr43xw5cmr85shs53fbrjdd-clang-wrapper-22.1.8"
+          },
+          "x86_64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/kygzd9izydpi8sgwn43jjd5nqvnh65k4-clang-wrapper-22.1.8",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/kygzd9izydpi8sgwn43jjd5nqvnh65k4-clang-wrapper-22.1.8"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/zmdadfvcr1dhzzs8kygdd67pqsfgr043-clang-wrapper-22.1.8",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/zmdadfvcr1dhzzs8kygdd67pqsfgr043-clang-wrapper-22.1.8"
+          }
+        }
+      },
+      "gcc@16.2.0": {
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gcc",
+        "source": "devbox-search",
+        "version": "16.2.0",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/0xj0g388jnlnpn4fxs2wrrkb037n95p9-gcc-wrapper-16.2.0",
+                "default": true
+              },
+              {
+                "name": "man",
+                "path": "/nix/store/b75a147agpmd1i9bdjplk0n5z3hqg4xj-gcc-wrapper-16.2.0-man",
+                "default": true
+              },
+              {
+                "name": "info",
+                "path": "/nix/store/7dpfgccvbrbzyv5iyamgaac5iqnry8d3-gcc-wrapper-16.2.0-info"
+              }
+            ],
+            "store_path": "/nix/store/0xj0g388jnlnpn4fxs2wrrkb037n95p9-gcc-wrapper-16.2.0"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/wks7h8mxdjc96avlgcl0vp1ydd2sib8r-gcc-wrapper-16.2.0",
+                "default": true
+              },
+              {
+                "name": "man",
+                "path": "/nix/store/dyy7sx6v2f1cq5cda7f0c09p61k2cnh4-gcc-wrapper-16.2.0-man",
+                "default": true
+              },
+              {
+                "name": "info",
+                "path": "/nix/store/j3dz31r7y3iar94l9wb335yc00sdmf26-gcc-wrapper-16.2.0-info"
+              }
+            ],
+            "store_path": "/nix/store/wks7h8mxdjc96avlgcl0vp1ydd2sib8r-gcc-wrapper-16.2.0"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0",
+                "default": true
+              },
+              {
+                "name": "man",
+                "path": "/nix/store/9ajaryv0602cskpgsa061l9kgzyrkl1r-gcc-wrapper-16.2.0-man",
+                "default": true
+              },
+              {
+                "name": "info",
+                "path": "/nix/store/qgjn12ns6ijaa6235yswn94j9spjpnq9-gcc-wrapper-16.2.0-info"
+              }
+            ],
+            "store_path": "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0"
+          }
+        }
+      },
+      "github:NixOS/nixpkgs/nixpkgs-unstable": {
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+      },
+      "hyperfine@1.21.0": {
+        "last_modified": "2026-10-10T12:58:50Z",
+        "resolved": "github:NixOS/nixpkgs/ca1659429c950a11a565b5764e37a1b704e17ec8#hyperfine",
+        "source": "devbox-search",
+        "version": "1.21.0",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/07md2ha3881avd8axy0jgynwp48amyha-hyperfine-1.21.0"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/aby3ac2zhlp1fs9x18gyljqf1xkp34ka-hyperfine-1.21.0"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/zfcn1gmnxyi6q9yryrqkyvy03r8kcki9-hyperfine-1.21.0"
+          }
+        }
+      },
+      "micropython@1.26.0": {
+        "last_modified": "2026-01-23T17:20:52Z",
+        "resolved": "github:NixOS/nixpkgs/a1bab9e494f5f4939442a57a58d0449a109593fe#micropython",
+        "source": "devbox-search",
+        "version": "1.26.0",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0"
+          },
+          "x86_64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0"
+          }
+        }
+      },
+      "scala-cli@1.17.1": {
+        "last_modified": "2026-10-08T19:21:32Z",
+        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#scala-cli",
+        "source": "devbox-search",
+        "version": "1.17.1",
+        "systems": {
+          "aarch64-darwin": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/irpixq0lzkj6q19k87l68dah21apcfbc-scala-cli-1.17.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/irpixq0lzkj6q19k87l68dah21apcfbc-scala-cli-1.17.1"
+          },
+          "aarch64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/5dd551p79wsa4mmsz8hzw4dbgb73xn2h-scala-cli-1.17.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/5dd551p79wsa4mmsz8hzw4dbgb73xn2h-scala-cli-1.17.1"
+          },
+          "x86_64-linux": {
+            "outputs": [
+              {
+                "name": "out",
+                "path": "/nix/store/ww44da9rd0jkhpjdn0qjhlp7431nrjs1-scala-cli-1.17.1",
+                "default": true
+              }
+            ],
+            "store_path": "/nix/store/ww44da9rd0jkhpjdn0qjhlp7431nrjs1-scala-cli-1.17.1"
+          }
+        }
+      }
+    }
+  },
+  "DevboxConfig": {
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.1/.schema/devbox.schema.json",
+    "packages": [
+      "scala-cli@1.17.1",
+      "clang_22@22.1.8",
+      "gcc@16.2.0",
+      "hyperfine@1.21.0",
+      "micropython@1.26.0"
+    ],
+    "shell": {
+      "init_hook": [
+        "echo 'Welcome to devbox!' > /dev/null"
+      ],
+      "scripts": {
+        "test": [
+          "echo \"Error: no test specified\" && exit 1"
+        ]
+      }
+    }
+  }
+}

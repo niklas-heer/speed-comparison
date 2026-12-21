@@ -1,7 +1,7 @@
 {
-  "run_id": "speed-comparison-manual-dtt4w",
+  "run_id": "speed-comparison-manual-qxrcj",
   "status": "succeeded",
-  "source_revision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
+  "source_revision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
   "targets": [
     "c",
     "c-clang",
@@ -168,9 +168,9 @@
     "zig",
     "zig-simd"
   ],
-  "started_at": "2026-12-20T21:26:46Z",
-  "finished_at": "2026-12-21T00:59:28Z",
-  "elapsed_seconds": 12762.161,
+  "started_at": "2026-12-21T01:45:13Z",
+  "finished_at": "2026-12-21T04:50:59Z",
+  "elapsed_seconds": 11146.309,
   "elapsed_scope": "Argo workflow wall clock from repository checkout through all benchmark target completions (before analysis and publication).",
   "publication_eligible": true
 }

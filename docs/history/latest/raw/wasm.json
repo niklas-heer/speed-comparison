@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1328897181s",
-  "Max": "1.1441278341s",
+  "Mean": "1.142419033793333s",
+  "Max": "1.1605556234599999s",
   "Target": "wasm",
-  "Stddev": "0.00988579872313117s",
+  "Stddev": "0.01802923147405424s",
   "Version": "49.0.2",
   "Language": "WASM (C via Wasmtime)",
-  "UserTime": "1.117211313333334s",
-  "SystemTime": "0.009899146666666665s",
-  "Median": "1.1290048971s",
+  "UserTime": "1.12228448s",
+  "SystemTime": "0.009703533333333333s",
+  "Median": "1.14220236446s",
   "Command": "wasmtime --dir=. leibniz.wasm",
   "TimesPerRun": [
-    1.1441278341,
-    1.1290048971,
-    1.1255364231
+    1.1605556234599999,
+    1.14220236446,
+    1.12449911346
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.1255364231s",
+  "Min": "1.12449911346s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,15 +46,15 @@
       "sha256": "a5ec546191d01ff3217e6500ecab8843a4b50ac04d497f12382774d64f67b99e"
     }
   },
-  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
-  "SuiteRunID": "speed-comparison-manual-dtt4w",
-  "MeasurementID": "bea13878bf4d41b6bdf984bfc8eeb924",
+  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
+  "SuiteRunID": "speed-comparison-manual-qxrcj",
+  "MeasurementID": "78225d2729494f7cb4b5d2c02a679ca8",
   "ExecutionAdapter": "native",
   "NixSetup": "wget -q https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/wasi-sdk-35.0-x86_64-linux.tar.gz && printf '%s  %s\\n' 92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72 wasi-sdk-35.0-x86_64-linux.tar.gz | sha256sum -c - && tar -xf wasi-sdk-35.0-x86_64-linux.tar.gz && rm -rf /tmp/wasi-sdk && mv wasi-sdk-35.0-x86_64-linux /tmp/wasi-sdk && rm wasi-sdk-35.0-x86_64-linux.tar.gz",
   "Tooling": {
-    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "devbox_image": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
     "hyperfine": "1.21.0",
-    "micropython": "1.24.1"
+    "micropython": "1.26.0"
   },
   "Environment": {
     "cpu_model": "AMD EPYC-Genoa Processor",
@@ -73,7 +73,7 @@
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
-  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "DevboxImage": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
   "AllowNativeFlags": true,
   "DevboxLock": {
     "lockfile_version": "1",
@@ -83,8 +83,8 @@
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.21.0": {
-        "last_modified": "2026-10-08T19:21:32Z",
-        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
+        "last_modified": "2026-10-10T12:58:50Z",
+        "resolved": "github:NixOS/nixpkgs/ca1659429c950a11a565b5764e37a1b704e17ec8#hyperfine",
         "source": "devbox-search",
         "version": "1.21.0",
         "systems": {
@@ -120,57 +120,57 @@
           }
         }
       },
-      "micropython@1.24.1": {
-        "last_modified": "2025-04-10T20:20:34Z",
-        "resolved": "github:NixOS/nixpkgs/d19cf9dfc633816a437204555afeb9e722386b76#micropython",
+      "micropython@1.26.0": {
+        "last_modified": "2026-01-23T17:20:52Z",
+        "resolved": "github:NixOS/nixpkgs/a1bab9e494f5f4939442a57a58d0449a109593fe#micropython",
         "source": "devbox-search",
-        "version": "1.24.1",
+        "version": "1.26.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1",
+                "path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1"
+            "store_path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1",
+                "path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1"
+            "store_path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1",
+                "path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1"
+            "store_path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1",
+                "path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1"
+            "store_path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0"
           }
         }
       },
       "wasmtime@49.0.2": {
-        "last_modified": "2026-10-08T19:21:32Z",
-        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#wasmtime",
+        "last_modified": "2026-10-26T12:37:34Z",
+        "resolved": "github:NixOS/nixpkgs/c4c49d9b94a6e75984cbb517136ca2b8566cad9f#wasmtime",
         "source": "devbox-search",
         "version": "49.0.2",
         "systems": {
@@ -178,61 +178,61 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/yabw3wvdygwg4jdfpqs233ay8rml8aa4-wasmtime-49.0.2",
+                "path": "/nix/store/ymlfby5klghv1d7aajs28s8ilhl49pkf-wasmtime-49.0.2",
                 "default": true
               },
               {
                 "name": "dev",
-                "path": "/nix/store/5q5hw3a5cq45xpjpibl0zh4jl6fmv9j3-wasmtime-49.0.2-dev"
+                "path": "/nix/store/azw8qiiwn5knfaqdri5hk315blzarx0c-wasmtime-49.0.2-dev"
               },
               {
                 "name": "lib",
-                "path": "/nix/store/00pgzabv02y0559li11s746kz2pmii2q-wasmtime-49.0.2-lib"
+                "path": "/nix/store/0q03vixdy32mgh9k4gajyi8c3fai6ipn-wasmtime-49.0.2-lib"
               }
             ],
-            "store_path": "/nix/store/yabw3wvdygwg4jdfpqs233ay8rml8aa4-wasmtime-49.0.2"
+            "store_path": "/nix/store/ymlfby5klghv1d7aajs28s8ilhl49pkf-wasmtime-49.0.2"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/a7dkq1hcpwd1ypqsfjr29xss5kps2cha-wasmtime-49.0.2",
+                "path": "/nix/store/rk4p4w559f7mmkm6pc2bplv2cjs53hzd-wasmtime-49.0.2",
                 "default": true
               },
               {
                 "name": "dev",
-                "path": "/nix/store/vzk92d191jmr1qw5awh29ihjyks7vlad-wasmtime-49.0.2-dev"
+                "path": "/nix/store/lfzpayspxkzcylp1211yjdfghj3yc2fc-wasmtime-49.0.2-dev"
               },
               {
                 "name": "lib",
-                "path": "/nix/store/r4zsvkv0rskcv7frdgz043h2709sqxcf-wasmtime-49.0.2-lib"
+                "path": "/nix/store/cfhmmj1p0fcahl908c1k0agk8wzs2c26-wasmtime-49.0.2-lib"
               }
             ],
-            "store_path": "/nix/store/a7dkq1hcpwd1ypqsfjr29xss5kps2cha-wasmtime-49.0.2"
+            "store_path": "/nix/store/rk4p4w559f7mmkm6pc2bplv2cjs53hzd-wasmtime-49.0.2"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/nzr0czqp4p51s9x2883kk8z1vsdj3aac-wasmtime-49.0.2",
+                "path": "/nix/store/4cixy6iv4xmk695dbpcnl989sdr2jrk3-wasmtime-49.0.2",
                 "default": true
               },
               {
                 "name": "dev",
-                "path": "/nix/store/ia35y14c3by5bc8xn2m8h68qykqrd6av-wasmtime-49.0.2-dev"
+                "path": "/nix/store/paw4jdz6vvwv811pp46dhnhqgphnaldx-wasmtime-49.0.2-dev"
               },
               {
                 "name": "lib",
-                "path": "/nix/store/3iryixx9zaqspizpr3db59l5bmic3kwl-wasmtime-49.0.2-lib"
+                "path": "/nix/store/aq92akn5hgn3sc3wgv1b88dpjc9g0gfp-wasmtime-49.0.2-lib"
               }
             ],
-            "store_path": "/nix/store/nzr0czqp4p51s9x2883kk8z1vsdj3aac-wasmtime-49.0.2"
+            "store_path": "/nix/store/4cixy6iv4xmk695dbpcnl989sdr2jrk3-wasmtime-49.0.2"
           }
         }
       },
       "wget@1.25.0": {
-        "last_modified": "2026-10-02T22:55:44Z",
-        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#wget",
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#wget",
         "source": "devbox-search",
         "version": "1.25.0",
         "systems": {
@@ -240,39 +240,39 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/ks7mz4s51w31fv6x9ndlyh0w3pgsq7ba-wget-1.25.0",
+                "path": "/nix/store/732gkn48k4qgyd7wc1jbx424kck16kqv-wget-1.25.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/fxbid95rkjn0sivm5srqy0ifry1xfqv3-wget-1.25.0-man",
+                "path": "/nix/store/5ms5nba7ippm2qp8zbd841cq319ypiif-wget-1.25.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/vdcv23halw9ddycqp3na1k8fkjc813v9-wget-1.25.0-info"
+                "path": "/nix/store/bf5hrdg599b6ksx95fb9dy9grv59z78z-wget-1.25.0-info"
               }
             ],
-            "store_path": "/nix/store/ks7mz4s51w31fv6x9ndlyh0w3pgsq7ba-wget-1.25.0"
+            "store_path": "/nix/store/732gkn48k4qgyd7wc1jbx424kck16kqv-wget-1.25.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/azapmkm2dp9wqimldrddi3znvy5qsnl7-wget-1.25.0",
+                "path": "/nix/store/k5bhv25y78x7975vmdf16mvvqx8w71v3-wget-1.25.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/m5k94nnhibfkj02652i07d7cd8dh664g-wget-1.25.0-man",
+                "path": "/nix/store/9bvpdhfrz1nq979i2a1iwdn5gh07i2wc-wget-1.25.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/9734v4nw7akspsvbwh3nm4bhbdnh19ky-wget-1.25.0-info"
+                "path": "/nix/store/41gyjsikg3q8wyl78sqs5lmgj5s64f76-wget-1.25.0-info"
               }
             ],
-            "store_path": "/nix/store/azapmkm2dp9wqimldrddi3znvy5qsnl7-wget-1.25.0"
+            "store_path": "/nix/store/k5bhv25y78x7975vmdf16mvvqx8w71v3-wget-1.25.0"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -297,32 +297,32 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/l60xx259knfbgfr7wzwsw7zg9ajmv3sn-wget-1.25.0",
+                "path": "/nix/store/5fmhnr5pc5ywrn9d3bx4fjdhv156zi9z-wget-1.25.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/myq293bzp0n95fyp3ff0fc65cxbmzlq7-wget-1.25.0-man",
+                "path": "/nix/store/bv9ywnw8gcy0wh4rngk694q4cmqf3mg1-wget-1.25.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/cmggm42w5wjp1j8ckllcgd3r19k37w3s-wget-1.25.0-info"
+                "path": "/nix/store/immsfk7ii7vfaiygyv9xac566wnp00ww-wget-1.25.0-info"
               }
             ],
-            "store_path": "/nix/store/l60xx259knfbgfr7wzwsw7zg9ajmv3sn-wget-1.25.0"
+            "store_path": "/nix/store/5fmhnr5pc5ywrn9d3bx4fjdhv156zi9z-wget-1.25.0"
           }
         }
       }
     }
   },
   "DevboxConfig": {
-    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.1/.schema/devbox.schema.json",
     "packages": [
       "wasmtime@49.0.2",
       "wget@1.25.0",
       "hyperfine@1.21.0",
-      "micropython@1.24.1"
+      "micropython@1.26.0"
     ],
     "shell": {
       "init_hook": [

@@ -1,21 +1,21 @@
 {
-  "Mean": "0.14373940456s",
-  "Max": "0.14607249156s",
+  "Mean": "0.14244374461333334s",
+  "Max": "0.14431412228s",
   "Target": "fortran",
-  "Stddev": "0.002542753759427572s",
+  "Stddev": "0.0016694388334755875s",
   "Version": "16.2.0",
   "Language": "Fortran 90",
-  "UserTime": "0.1405610466666667s",
-  "SystemTime": "0.001105713333333333s",
-  "Median": "0.14411659856s",
+  "UserTime": "0.13994986s",
+  "SystemTime": "0.0021434266666666662s",
+  "Median": "0.14191264928000002s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.14607249156,
-    0.14102912356,
-    0.14411659856
+    0.14191264928000002,
+    0.14110446228,
+    0.14431412228
   ],
   "Accuracy": 9.496652493092556,
-  "Min": "0.14102912356s",
+  "Min": "0.14110446228s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,15 +45,15 @@
       "sha256": "60e4895c3610ea6cd617bc863cf58d986975931dee989d192a83a7d7bba4fa5c"
     }
   },
-  "SourceRevision": "7d86e1a1397aa872a690da59c25c7b3019b6e08e",
-  "SuiteRunID": "speed-comparison-manual-dtt4w",
-  "MeasurementID": "256de44c3eeb4910a4700e23da843006",
+  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
+  "SuiteRunID": "speed-comparison-manual-qxrcj",
+  "MeasurementID": "b72d8901a5344a958e4c458a05562ba0",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
-    "devbox_image": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+    "devbox_image": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
     "hyperfine": "1.21.0",
-    "micropython": "1.24.1"
+    "micropython": "1.26.0"
   },
   "Environment": {
     "cpu_model": "AMD EPYC-Genoa Processor",
@@ -72,14 +72,14 @@
     "runner": "homelab-argo"
   },
   "BuildSource": "native-devbox",
-  "DevboxImage": "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd",
+  "DevboxImage": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
   "AllowNativeFlags": true,
   "DevboxLock": {
     "lockfile_version": "1",
     "packages": {
       "gfortran@16.2.0": {
-        "last_modified": "2026-10-02T22:55:44Z",
-        "resolved": "github:NixOS/nixpkgs/55ba7f49ef2962b42cbd126522b7df5f95037679#gfortran",
+        "last_modified": "2026-12-17T07:46:21Z",
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gfortran",
         "source": "devbox-search",
         "version": "16.2.0",
         "systems": {
@@ -87,58 +87,58 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/m76lgpp0swxjkshhgnsmcv9c78h6d5z2-gfortran-wrapper-16.2.0",
+                "path": "/nix/store/krb9n4yjz5a8wq2g5dzl0gjf4izf3j34-gfortran-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/miyxgdksz8v04als4znrbbmydj722hhh-gfortran-wrapper-16.2.0-man",
+                "path": "/nix/store/06avd7jd1jyzg2s169fid9bn0700aiiv-gfortran-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/6jyz0mfrj8bb0qdgff01plfvv2mbivw4-gfortran-wrapper-16.2.0-info"
+                "path": "/nix/store/j0lba66inp7k3m8kiq61c7x15m0s1s6m-gfortran-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/m76lgpp0swxjkshhgnsmcv9c78h6d5z2-gfortran-wrapper-16.2.0"
+            "store_path": "/nix/store/krb9n4yjz5a8wq2g5dzl0gjf4izf3j34-gfortran-wrapper-16.2.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/6yvhaiyam5k479i4lk8b4zhxs5mj0fm7-gfortran-wrapper-16.2.0",
+                "path": "/nix/store/y8a7lziv5pgb4267hma9dkwiry66vp15-gfortran-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/avg8ac0r2hlc8861ywlvvzy4jss0sfk8-gfortran-wrapper-16.2.0-man",
+                "path": "/nix/store/l444fj4rp5610liwxs6wviy8qgyyq3pb-gfortran-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/f4f4blnlavp4gvq2dxwr3bf3qwls8452-gfortran-wrapper-16.2.0-info"
+                "path": "/nix/store/f5f2mfzlra8wh0ddj19i776ja28l5f95-gfortran-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/6yvhaiyam5k479i4lk8b4zhxs5mj0fm7-gfortran-wrapper-16.2.0"
+            "store_path": "/nix/store/y8a7lziv5pgb4267hma9dkwiry66vp15-gfortran-wrapper-16.2.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/ivzfr36mlf3yk3ilcg3q92dzjfh81r50-gfortran-wrapper-16.2.0",
+                "path": "/nix/store/xwlmihmwcls8x873hcrl4azgsfswkdpl-gfortran-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/gz3pp4c0596i15yahl1bgywz7nibj8kz-gfortran-wrapper-16.2.0-man",
+                "path": "/nix/store/nm1mwbq4cxibzcric8qj657brmlhslsp-gfortran-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/7caiddwlwqav7bkrxmp061gpn6kay8il-gfortran-wrapper-16.2.0-info"
+                "path": "/nix/store/mpb8kp2r6w3v3qxdv6lcv3vgra6a6dsm-gfortran-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/ivzfr36mlf3yk3ilcg3q92dzjfh81r50-gfortran-wrapper-16.2.0"
+            "store_path": "/nix/store/xwlmihmwcls8x873hcrl4azgsfswkdpl-gfortran-wrapper-16.2.0"
           }
         }
       },
@@ -147,8 +147,8 @@
         "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
       },
       "hyperfine@1.21.0": {
-        "last_modified": "2026-10-08T19:21:32Z",
-        "resolved": "github:NixOS/nixpkgs/8edc0c72e3a38faf5434e40d1f19431125fe4b30#hyperfine",
+        "last_modified": "2026-10-10T12:58:50Z",
+        "resolved": "github:NixOS/nixpkgs/ca1659429c950a11a565b5764e37a1b704e17ec8#hyperfine",
         "source": "devbox-search",
         "version": "1.21.0",
         "systems": {
@@ -184,62 +184,62 @@
           }
         }
       },
-      "micropython@1.24.1": {
-        "last_modified": "2025-04-10T20:20:34Z",
-        "resolved": "github:NixOS/nixpkgs/d19cf9dfc633816a437204555afeb9e722386b76#micropython",
+      "micropython@1.26.0": {
+        "last_modified": "2026-01-23T17:20:52Z",
+        "resolved": "github:NixOS/nixpkgs/a1bab9e494f5f4939442a57a58d0449a109593fe#micropython",
         "source": "devbox-search",
-        "version": "1.24.1",
+        "version": "1.26.0",
         "systems": {
           "aarch64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1",
+                "path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/g4dz2lvzzhggnxkavi1jiiiy1dpa8c4p-micropython-1.24.1"
+            "store_path": "/nix/store/zpfvkk6xprb20kiipk14qrnjzgg56b21-micropython-1.26.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1",
+                "path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/3yggs5nl5pavnxh8k4adiq09s1f0ppry-micropython-1.24.1"
+            "store_path": "/nix/store/qwflsi9ggmp7xwvdihhc39lgbnr7jnid-micropython-1.26.0"
           },
           "x86_64-darwin": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1",
+                "path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/gav96yf4pxhj59idrs67z59cw3zfimfd-micropython-1.24.1"
+            "store_path": "/nix/store/wkjfwclzj3ds11j49vr2ax6krpqqblc8-micropython-1.26.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1",
+                "path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/vhfgy8vnd904mlzw35z61rh177cvcb40-micropython-1.24.1"
+            "store_path": "/nix/store/vd7fxkg2vx81mp6wlf4kizh43309yqxi-micropython-1.26.0"
           }
         }
       }
     }
   },
   "DevboxConfig": {
-    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.16.0/.schema/devbox.schema.json",
+    "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.1/.schema/devbox.schema.json",
     "packages": [
       "gfortran@16.2.0",
       "hyperfine@1.21.0",
-      "micropython@1.24.1"
+      "micropython@1.26.0"
     ],
     "shell": {
       "init_hook": [

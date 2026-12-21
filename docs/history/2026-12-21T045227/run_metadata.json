@@ -1,0 +1,26 @@
+{
+  "environment": {
+    "cpu_model": "AMD EPYC-Genoa Processor",
+    "cpu_cores": "4",
+    "cpu_threads": "4",
+    "arch": "x86_64",
+    "kernel": "Linux 6.18.57-talos",
+    "os_release": "Debian GNU/Linux 13 (trixie)",
+    "libc": "glibc 2.41"
+  },
+  "environment_variants": 1,
+  "languages": 81,
+  "execution": {
+    "run_id": "speed-comparison-manual-qxrcj",
+    "status": "succeeded",
+    "started_at": "2026-12-21T01:45:13Z",
+    "finished_at": "2026-12-21T04:50:59Z",
+    "elapsed_seconds": 11146.309,
+    "elapsed_scope": "Argo workflow wall clock from repository checkout through all benchmark target completions (before analysis and publication).",
+    "preparation_wall_seconds": null,
+    "total_wall_seconds": null,
+    "target_phases": null
+  },
+  "source_revision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
+  "generated": "2026-12-21 04:52"
+}
