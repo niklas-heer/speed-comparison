@@ -67,7 +67,7 @@ def test_flake_revisions_are_not_compiler_versions(monkeypatch):
     monkeypatch.setattr(
         check_versions, "get_nixhub_versions", lambda *a, **k: pytest.fail("no lookup")
     )
-    info = check_versions.check_language_version("haxe", LANGUAGES["haxe"])
+    info = check_versions.check_language_version("strict", LANGUAGES["strict"])
     assert info.package_type == "flake"
     assert not info.update_available
 

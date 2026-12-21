@@ -35,7 +35,7 @@ MARCH_NATIVE = "-march=native"
 
 # Shared tooling versions used for image builds
 HYPERFINE_VERSION = "1.21.0"
-MICROPYTHON_VERSION = "1.24.1"
+MICROPYTHON_VERSION = "1.26.0"
 
 
 @dataclass(frozen=True)
@@ -99,17 +99,10 @@ ZEBRA_DIST = ZEBRA.dist
 
 # Pinned Devbox base image for reproducibility.
 # Can be overridden by DEVBOX_IMAGE for experiments.
-DEFAULT_DEVBOX_IMAGE = "jetpackio/devbox:0.16.0@sha256:0475601f3ddbc1d06be7f7d4d51143dcc005400593407d5e3627fdf7edf6c7dd"
+DEFAULT_DEVBOX_IMAGE = "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a"
 
-# Swift 5.8 has cached binaries at this immutable Nixpkgs revision.
-SWIFT_NIXPKGS = "github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798"
-SWIFT_PACKAGES = tuple(f"{SWIFT_NIXPKGS}#{package}" for package in
-                       ("swift", "gcc", "llvmPackages_15.clang", "swiftPackages.Dispatch"))
-# Dispatch is a transitive runtime dependency outside Devbox's default outputs.
-SWIFT_SETUP = (
-    "printf 'export LD_LIBRARY_PATH=%s\\n' "
-    f"\"$(nix --extra-experimental-features 'nix-command flakes' eval --raw {SWIFT_NIXPKGS}#swiftPackages.Dispatch.outPath)/lib\" > .swift-env"
-)
+# Swift 6.2.4 with matching libdispatch from Devbox.
+SWIFT_PACKAGES = ("swift@6.2.4", "swift-corelibs-libdispatch@6.2.4", "clang_22@22.1.8", "gcc@16.2.0")
 SWIFT_COMPILER = (
     'env -u NIX_CC swiftc -tools-directory "$(dirname $(command -v clang))" '
     "-target x86_64-unknown-linux-gnu -O -o leibniz "
@@ -239,7 +232,7 @@ class Language:
 # still looks up the catalog latest, but it does not propose an update. Re-evaluate
 # holds occasionally so they do not outlive the reason they were added.
 VERSION_HOLDS: dict[str, str] = {
-    "micropython@1.26.0": "1.27.0 Nix derivation fails its upstream test suite (checked 2026-09-12, PR #331)",
+    "micropython@1.26.0": "1.27.0 Nix derivation fails its upstream test suite (re-verified 2026-12-21)",
 }
 
 
@@ -278,7 +271,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "c-clang": Language(
         name="C (clang)",
-        nixpkgs=("clang@21.1.8",),
+        nixpkgs=("clang_22@22.1.8",),
         file="leibniz.c",
         compile=f"clang {C_FLAGS} -o leibniz leibniz.c -lm",
         run="./leibniz",
@@ -299,7 +292,7 @@ LANGUAGES: dict[str, Language] = {
     "rust-nightly": Language(
         name="Rust (nightly SIMD)",
         nixpkgs=("gcc@16.2.0",),
-        nix_flakes=("github:nix-community/fenix/03864c059200a8a96f2ee6bb050c69eae96f57ca#minimal.toolchain",),
+        nix_flakes=("github:nix-community/fenix/66700cdbbb2ce4ba0009665bcb008f4525d4aaf2#minimal.toolchain",),
         file="leibniz_nightly.rs",
         compile="rustc -C debuginfo=0 -C opt-level=3 -C target-cpu=native -C lto=fat -C codegen-units=1 -C panic=abort leibniz_nightly.rs -o leibniz",
         run="./leibniz", version_cmd="rustc --version", base="rust", category="systems",
@@ -366,7 +359,7 @@ LANGUAGES: dict[str, Language] = {
         run="dotnet ./out/leibniz.dll", version_cmd="dotnet --version", base="fsharp", category="dotnet",
     ),
     "kotlin-native": Language(
-        name="Kotlin (Native)", nixpkgs=("kotlin-native@2.2.21", "curl@8.11.1"), file="leibniz-native.kt",
+        name="Kotlin (Native)", nixpkgs=("kotlin-native@2.2.21", "curl@8.17.0"), file="leibniz-native.kt",
         nix_setup=(
             "curl --fail --location --retry 3 https://download.jetbrains.com/kotlin/native/libffi-3.2.1-2-linux-x86-64.tar.gz -o /tmp/kotlin-libffi.tar.gz; "
             "echo '9d817bbca098a2fa0f1d5a8b9e57674c30d100bb4c6aeceff18d8acc5b9f382c  /tmp/kotlin-libffi.tar.gz' | sha256sum -c -; tar -xf /tmp/kotlin-libffi.tar.gz -C /tmp; "
@@ -392,7 +385,7 @@ LANGUAGES: dict[str, Language] = {
     "goose": Language(
         name="Goose",
         algorithm="paired-terms",
-        nixpkgs=("clang@21.1.8", "curl@8.11.1"),
+        nixpkgs=("clang_22@22.1.8", "curl@8.17.0"),
         file="leibniz.goose",
         nix_setup=GOOSE.setup("goose.tar.gz"),
         compile=(
@@ -440,7 +433,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "zebra": Language(
         name="Zebra",
-        nixpkgs=("curl@8.11.1",),
+        nixpkgs=("curl@8.17.0",),
         file="leibniz.zbr",
         nix_setup=ZEBRA.setup("zebra.tar.gz"),
         # Zebra emits Zig; the release bundles the Zig it was built with.
@@ -519,7 +512,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "cpp-clang": Language(
         name="C++ (clang++)",
-        nixpkgs=("clang@21.1.8", "lld@21.1.2", "gcc@16.2.0"),
+        nixpkgs=("clang_22@22.1.8", "lld_22@22.1.8", "gcc@16.2.0"),
         file="leibniz.cpp",
         # Note: -static removed because nixpkgs doesn't include glibc.static by default
         compile=(
@@ -546,6 +539,7 @@ LANGUAGES: dict[str, Language] = {
     "strict": Language(
         name="Strict",
         algorithm="paired-terms",
+        # Latest upstream commit whose flake.nix builds inside a Nix sandbox.
         nix_flakes=(
             "github:strict-lang/Strict/211c06ced26c31146c3d0acb22920fa5e15639c5#strict",
         ),
@@ -572,41 +566,38 @@ LANGUAGES: dict[str, Language] = {
     "swift": Language(
         name="Swift",
         algorithm="paired-terms",
-        nix_flakes=SWIFT_PACKAGES,
-        nix_setup=SWIFT_SETUP,
+        nixpkgs=SWIFT_PACKAGES,
         file="leibniz.swift",
         compile=SWIFT_COMPILER + "leibniz.swift",
-        run=". ./.swift-env && ./leibniz < rounds.txt",
+        run="./leibniz < rounds.txt",
         version_cmd="swift --version",
         base="swift",
         category="systems",
     ),
     "swift-simd": Language(
         name="Swift (SIMD)",
-        nix_flakes=SWIFT_PACKAGES,
-        nix_setup=SWIFT_SETUP,
+        nixpkgs=SWIFT_PACKAGES,
         file="leibniz-simd.swift",
         compile=SWIFT_COMPILER + "leibniz-simd.swift",
-        run=". ./.swift-env && ./leibniz < rounds.txt",
+        run="./leibniz < rounds.txt",
         version_cmd="swift --version",
         base="swift",
         category="systems",
     ),
     "swift-relaxed": Language(
         name="Swift (relaxed)",
-        nix_flakes=SWIFT_PACKAGES,
-        nix_setup=SWIFT_SETUP,
+        nixpkgs=SWIFT_PACKAGES,
         file="leibniz-relaxed.swift",
         extra_files=("relaxed.h",),
         compile=SWIFT_COMPILER + "leibniz-relaxed.swift -import-objc-header relaxed.h",
-        run=". ./.swift-env && ./leibniz < rounds.txt",
+        run="./leibniz < rounds.txt",
         version_cmd="swift --version",
         base="swift",
         category="systems",
     ),
     "objc": Language(
         name="Objective-C",
-        nixpkgs=("clang@21.1.8", "gnustep-base@1.29.0"),  # 21.1.2/1.30.0 not available
+        nixpkgs=("clang_22@22.1.8", "gnustep-base@1.29.0"),
         file="leibniz.m",
         compile=f"clang {C_FLAGS} $(gnustep-config --objc-flags) $(gnustep-config --base-libs) -o leibniz leibniz.m",
         run="./leibniz",
@@ -702,7 +693,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "scala": Language(
         name="Scala",
-        nixpkgs=("scala-cli@1.17.1", "clang@21.1.8", "gcc@14.2.0"),
+        nixpkgs=("scala-cli@1.17.1", "clang_22@22.1.8", "gcc@16.2.0"),
         file="leibniz.scala",
         compile="scala-cli package leibniz.scala -o leibniz --native --native-mode release-full --native-compile=-march=native --power",
         run="./leibniz",
@@ -915,7 +906,7 @@ LANGUAGES: dict[str, Language] = {
     # =========================================================================
     "haskell": Language(
         name="Haskell (GHC)",
-        nixpkgs=("ghc@9.10.3",),
+        nixpkgs=("haskell.compiler.ghc914@9.14.1",),
         file="leibniz.hs",
         compile="ghc -O2 -o leibniz leibniz.hs",
         run="./leibniz",
@@ -1044,7 +1035,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "janet-compiled": Language(
         name="Janet (compiled)",
-        nixpkgs=("janet@1.41.2", "git@2.47.1", "gcc@14.2.0", "gnumake@4.4.1"),
+        nixpkgs=("janet@1.41.2", "git@2.55.0", "gcc@16.2.0", "gnumake@4.4.1"),
         nix_setup=(
             "chmod -R u+w /tmp/jpm-prefix 2>/dev/null || true; "
             "rm -rf /tmp/jpm /tmp/janet-modules /tmp/jpm-prefix && "
@@ -1105,10 +1096,7 @@ LANGUAGES: dict[str, Language] = {
     ),
     "haxe": Language(
         name="Haxe",
-        nix_flakes=(
-            "github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#haxe",
-            "github:NixOS/nixpkgs/b134951a4c9f3c995fd7be05f3243f8ecd65d798#gcc",
-        ),
+        nixpkgs=("haxe@4.3.7", "gcc@16.2.0"),
         nix_setup="mkdir -p /tmp/haxelib && haxelib setup /tmp/haxelib && haxelib install hxcpp 4.3.2",
         file="Leibniz.hx",
         compile="haxe -main Leibniz -cpp out",
@@ -1116,7 +1104,6 @@ LANGUAGES: dict[str, Language] = {
         version_cmd="haxe --version",
         base="haxe",
         category="compiled",
-        allow_insecure=("mbedtls-2.28.10",),  # haxe depends on insecure mbedtls
     ),
     # =========================================================================
     # WebAssembly

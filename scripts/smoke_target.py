@@ -35,7 +35,7 @@ CONTAINER_SCRIPT = r"""
 mkdir -p /tmp/bootstrap
 cd /tmp/bootstrap
 devbox init
-devbox add python3@3.12.8
+devbox add python314@3.14.4
 out="$(devbox run -- sh -c 'command -v python3')"
 python_bin="$(printf '%s\n' "$out" | tail -n1)"
 test -x "$python_bin"

@@ -5,14 +5,16 @@ import check_versions
 from languages import LANGUAGES
 
 
-def test_held_micropython_does_not_report_available_update(monkeypatch):
+def test_held_package_does_not_report_available_update(monkeypatch):
+    spec = LANGUAGES["micropython"].nixpkgs[0]
+    monkeypatch.setitem(check_versions.VERSION_HOLDS, spec, "held for test")
     monkeypatch.setattr(
-        check_versions, "get_nixhub_versions", lambda *a, **k: ["1.27.0", "1.26.0"]
+        check_versions, "get_nixhub_versions", lambda *a, **k: ["99.0.0", "1.27.0"]
     )
     info = check_versions.check_language_version("micropython", LANGUAGES["micropython"])
     assert info.update_available is False
-    assert info.hold
-    assert info.latest == "1.27.0"
+    assert info.hold == "held for test"
+    assert info.latest == "99.0.0"
 
 
 def test_unheld_package_still_reports_available_update(monkeypatch):
@@ -74,7 +76,7 @@ def test_release_targets_report_the_release_not_the_download_tool(monkeypatch):
     rows = check_versions.check_all_versions(["goose", "zebra"])
     assert [(r.language, r.package_type, r.package) for r in rows] == [
         # Goose compiles its C output with Clang, so Clang is still checked.
-        ("goose", "devbox", "clang"),
+        ("goose", "devbox", "clang_22"),
         ("goose", "github-release", "aardappel/goose"),
         ("zebra", "github-release", "torial/zebra-language"),
     ]
