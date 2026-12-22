@@ -1009,6 +1009,16 @@ LANGUAGES: dict[str, Language] = {
         base="ada",
         category="systems",
     ),
+    "cobol": Language(
+        name="COBOL (GnuCOBOL)",
+        nixpkgs=("gnucobol@3.2",),
+        file="leibniz.cob",
+        compile="cobc -x -O2 leibniz.cob -o leibniz",
+        run="./leibniz",
+        version_cmd="cobc --version",
+        base="cobol",
+        category="compiled",
+    ),
     # =========================================================================
     # Additional Languages
     # =========================================================================

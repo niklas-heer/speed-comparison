@@ -41,6 +41,7 @@ ICON_MAP = {
     "Odin": "odin",
     "Odin (SIMD)": "odin",
     "Hare": "hare",
+    "COBOL (GnuCOBOL)": "cobol",
     "V": "v",
     "Java": "java",
     "Java graalvm": "java",

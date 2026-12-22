@@ -79,7 +79,7 @@ def results_template():
 
 @pytest.fixture
 def suite(tmp_path, results_template):
-    """A complete, valid 81-target result folder with its metadata files."""
+    """A complete, valid 82-target result folder with its metadata files."""
     folder = tmp_path / "results"
     folder.mkdir()
     for target, result in results_template.items():
@@ -102,8 +102,8 @@ def edit(folder: Path, target: str, change) -> None:
     path.write_text(json.dumps(data))
 
 
-def test_the_catalog_declares_81_targets():
-    assert len(LANGUAGES) == 81
+def test_the_catalog_declares_82_targets():
+    assert len(LANGUAGES) == 82
 
 
 def test_complete_suite_is_accepted(suite):
@@ -274,7 +274,7 @@ def test_full_suite_validates_and_publishes_with_checksums(suite, tmp_path):
     )
     manifest = json.loads((docs / "history" / "manifest.json").read_text())
     run_id = manifest["runs"][0]["id"]
-    assert manifest["runs"][0]["languages"] == 81
+    assert manifest["runs"][0]["languages"] == 82
     expected = sorted([f"{t}.json" for t in LANGUAGES] + ["rounds.txt", "source-revision.txt"])
     for folder in (run_id, "latest"):
         raw = docs / "history" / folder / "raw"
@@ -286,7 +286,7 @@ def test_full_suite_validates_and_publishes_with_checksums(suite, tmp_path):
         assert (docs / "history" / folder / "run.json").exists()
     text = readme.read_text()
     assert text.startswith("Intro\n<!-- latest-run:start -->\n**") and text.endswith("Outro\n")
-    assert "· 81 implementations · 1 billion terms per execution**" in text
+    assert "· 82 implementations · 1 billion terms per execution**" in text
     assert "We timed each program three times on one x86-64 virtual machine (Test CPU)." in text
     assert f"(https://speed-comparison.nheer.io/runs/{run_id}/)" in text
     assert "explain the 1h 2m 5s spent on the whole workflow." in text
