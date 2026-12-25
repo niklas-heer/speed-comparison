@@ -213,6 +213,7 @@ export function releaseTags(setup) {
   }));
 }
 export const mixedPrecision = "mixed-f32-f64";
+export const fixedPoint = "fixed-point";
 // The like-for-like cohort: one direct Leibniz loop in full f64 under the
 // compiler's default floating-point rules. Rows that never recorded their math
 // mode, method or SIMD use cannot show they belong, so they stay out. Precision
@@ -227,12 +228,15 @@ export function isStandardComparison(result) {
 }
 // The table badge for a row's precision; plain f64 needs none.
 export function precisionLabel(precision) {
-  return precision === mixedPrecision ? "Mixed f32/f64" : null;
+  if (precision === mixedPrecision) return "Mixed f32/f64";
+  return precision === fixedPoint ? "Fixed point" : null;
 }
 function precisionTerms(precision) {
   if (!precision) return [];
-  return precision === mixedPrecision
-    ? [precision, precisionLabel(precision), "mixed precision"]
+  if (precision === mixedPrecision)
+    return [precision, precisionLabel(precision), "mixed precision"];
+  return precision === fixedPoint
+    ? [precision, precisionLabel(precision)]
     : [precision];
 }
 // Everything the table shows or links for a row, so readers can find a row by

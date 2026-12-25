@@ -21,8 +21,9 @@
        01  TAIL                    PIC 9 COMP-5.
        01  D                       PIC 9(18) COMP-5 VALUE 1.
        01  Q                       PIC 9(18) COMP-5.
-      * Sum of the pair differences 1/(4J-1) - 1/(4J+1), scaled by
-      * ONE. It stays below 0.22 * ONE, so it fits in 18 digits.
+      * 1 - S is the series: each term 1/D, scaled by ONE and truncated,
+      * is added or subtracted in turn. S stays below 0.22 * ONE, so it
+      * fits in 18 digits.
        01  S                       PIC 9(18) COMP-5 VALUE 0.
        01  ONE                     PIC 9(18) COMP-5
                                    VALUE 100000000000000000.
