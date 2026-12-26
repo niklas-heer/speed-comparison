@@ -165,11 +165,11 @@ def test_mixed_precision_targets_record_precision_and_relaxed_math():
 def cobol_sum(rounds: int) -> str:
     """The printed result of src/leibniz.cob, computed the same way in integers."""
     one = 10**17
-    s = 0
+    total = one
     for k in range(1, rounds + 1):
         term = one // (2 * k + 1)
-        s += term if k % 2 else -term
-    pi = 4 * (one - s) // 10  # PIC 9V9(16) keeps 16 decimals and truncates
+        total += -term if k % 2 else term
+    pi = 4 * total // 10  # PIC 9.9(16) keeps 16 decimals and truncates
     return f"{pi // 10**16}.{pi % 10**16:016d}"
 
 
