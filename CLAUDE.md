@@ -2,9 +2,9 @@
 
 This repository compares single-threaded Leibniz implementations and publishes
 dated result snapshots under `docs/history/`. An Astro site in `site/` builds from
-those snapshots. It runs on a Cloudflare Worker at https://speed-comparison.nheer.io/,
-with a static Vercel fallback at https://speed-comparison.vercel.app. The old
-GitHub Pages address (`docs/index.html`) only redirects to the primary site.
+those snapshots. It runs on a Cloudflare Worker at https://speed-comparison.nheer.io/.
+The old addresses, https://speed-comparison.vercel.app (`vercel.json`) and GitHub
+Pages (`docs/index.html`), only redirect there.
 Read `docs/nix-migration.md` for the project map, contribution integration, and
 current validation gates, and `site/README.md` for website deployment.
 

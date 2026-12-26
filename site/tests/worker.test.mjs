@@ -68,7 +68,7 @@ test("only fixed, empty, same-origin POSTs can reach the private counters", asyn
   ])
     assert.equal((await send("view", headers)).status, 204);
 
-  // Fallback Vercel host must never reach counters.
+  // Another host must never reach counters.
   assert.equal(
     (
       await send(
