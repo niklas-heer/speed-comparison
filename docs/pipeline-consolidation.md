@@ -116,9 +116,8 @@ This is local analysis, not authorization to promote a quick/subset report as la
 
 The Astro report is now live, building directly from committed published
 snapshots. A Cloudflare Worker serves the primary site at
-https://speed-comparison.nheer.io/, Vercel keeps a static fallback at
-https://speed-comparison.vercel.app, and the old GitHub Pages address redirects to
-the primary site. A separate daily Argo job archives those same snapshots in private
+https://speed-comparison.nheer.io/, and the old Vercel and GitHub Pages addresses
+redirect there. A separate daily Argo job archives those same snapshots in private
 Postgres. Neither website builds nor archive retries repeat benchmarks. The
 maintainer requested this presentation/archive work while isolated runner selection
 remains pending; it does not replace the remaining Dagger dispatch/reporting gates.
@@ -203,7 +202,7 @@ runner checkpoint. The Argo adapter must supply and verify this identity and hol
 a global runner mutex; this CLI alone does not enable the suspended schedule.
 
 The separate Astro site builds from immutable published snapshots and deploys to
-the Cloudflare Worker, with the Vercel build as a fallback. The Cloudflare D1 and
+the Cloudflare Worker. The Cloudflare D1 and
 R2 archive (migrated from homelab Postgres in December 2026) indexes those snapshots
 for queries without putting a database request in the public page path. Publication,
 archive import and website deployment can each be retried without repeating measurements.

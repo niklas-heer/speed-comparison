@@ -161,8 +161,8 @@ An Astro build reads a validated snapshot, emits static assets and
 public JSON/CSV, passes browser checks, and only then publishes. Browsers never need
 database credentials. A website change rebuilds the website, not the benchmarks.
 The Astro site now serves these snapshots from a Cloudflare Worker at
-https://speed-comparison.nheer.io/ (Vercel fallback), and the GitHub Pages address
-redirects there. It must keep preserving historical links and downloadable datasets.
+https://speed-comparison.nheer.io/, and the old Vercel and GitHub Pages addresses
+redirect there. It must keep preserving historical links and downloadable datasets.
 
 Object storage holds immutable raw bundles under a dedicated results prefix with
 retention independent of Argo's 30-day log cleanup. Include source SHA, source and
