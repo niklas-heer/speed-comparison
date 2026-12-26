@@ -32,10 +32,15 @@ SOURCE_RELAXED_MATH |= {"odin-simd", "goose"}
 
 # Targets that compute part of the sum in single precision. All others use f64.
 MIXED_PRECISION = {"goose", "odin-simd"}
+# Targets that sum scaled integers instead of floating point. COBOL truncates
+# each term to 17 decimals.
+FIXED_POINT = {"cobol"}
 
 
 def precision(target: str) -> str:
-    return "mixed-f32-f64" if target in MIXED_PRECISION else "f64"
+    if target in MIXED_PRECISION:
+        return "mixed-f32-f64"
+    return "fixed-point" if target in FIXED_POINT else "f64"
 
 
 def methodology(target: str, lang: Language) -> dict:
@@ -83,7 +88,8 @@ MIXED_PRECISION_BOUNDARY_ROUNDS = (2_098_175, 2_098_176, 2_098_177)
 # Allowed difference from the exact sum for summation order and f32 blocks,
 # plus 1e-15 per term. Both stay far below one boundary term (about 4 / 2n),
 # so a doubled or missing term never passes.
-FINITE_SUM_TOLERANCE = {"f64": 1e-12, "mixed-f32-f64": 1e-9}
+# Fixed point loses under 4e-17 per truncated term, within the per-term allowance.
+FINITE_SUM_TOLERANCE = {"f64": 1e-12, "mixed-f32-f64": 1e-9, "fixed-point": 1e-12}
 
 
 @functools.lru_cache(maxsize=64)

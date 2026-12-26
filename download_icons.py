@@ -73,6 +73,7 @@ ICON_MAP = {
     "Julia (ux4)": "julia",
     "Fortran 90": "fortran",
     "Ada (gnat-gcc)": "ada",
+    "COBOL (GnuCOBOL)": "cobol",
     "Pascal (FPC)": "pascal",
     "Pony": "pony",
     "Pony(nightly)": "pony",

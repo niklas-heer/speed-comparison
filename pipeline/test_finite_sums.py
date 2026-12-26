@@ -19,6 +19,7 @@ import pytest
 from languages import LANGUAGES
 from result_metadata import (
     FINITE_SUM_BOUNDARY_ROUNDS,
+    FIXED_POINT,
     MIXED_PRECISION,
     MIXED_PRECISION_BOUNDARY_ROUNDS,
     check_finite_sum,
@@ -152,9 +153,32 @@ def test_mixed_precision_targets_record_precision_and_relaxed_math():
     assert MIXED_PRECISION == {"goose", "odin-simd"}
     for target, lang in LANGUAGES.items():
         recorded = methodology(target, lang)
-        assert recorded["Precision"] == ("mixed-f32-f64" if target in MIXED_PRECISION else "f64")
         if target in MIXED_PRECISION:
+            assert recorded["Precision"] == "mixed-f32-f64"
             assert recorded["MathMode"] == "relaxed"
+        elif target in FIXED_POINT:
+            assert recorded["Precision"] == "fixed-point"
+        else:
+            assert recorded["Precision"] == "f64"
+
+
+def cobol_sum(rounds: int) -> str:
+    """The printed result of src/leibniz.cob, computed the same way in integers."""
+    one = 10**17
+    s = 0
+    for k in range(1, rounds + 1):
+        term = one // (2 * k + 1)
+        s += term if k % 2 else -term
+    pi = 4 * (one - s) // 10  # PIC 9V9(16) keeps 16 decimals and truncates
+    return f"{pi // 10**16}.{pi % 10**16:016d}"
+
+
+def test_cobol_records_fixed_point_and_matches_an_exact_finite_sum():
+    assert FIXED_POINT == {"cobol"}
+    assert methodology("cobol", LANGUAGES["cobol"])["Precision"] == "fixed-point"
+    assert {
+        finite_sum_convention(cobol_sum(r), r, "fixed-point") for r in FINITE_SUM_BOUNDARY_ROUNDS
+    } == {"rounds+1"}
 
 
 def test_printed_digits_widen_the_tolerance_only_as_far_as_printed():
