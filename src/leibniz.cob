@@ -1,6 +1,6 @@
       * GnuCOBOL. Leibniz series in fixed-point binary arithmetic.
-      * Every term is ONE / D truncated to a multiple of 1E-18, the
-      * way a COBOL shop would keep money: exact integers, no floats.
+      * Every term is 1 / D cut off after 17 decimals, the way a COBOL
+      * shop would keep money: exact scaled integers, no floats.
       * Terms k = 0 .. ROUNDS (ROUNDS + 1 terms), as in Rust and C.
        IDENTIFICATION DIVISION.
        PROGRAM-ID. LEIBNIZ.
@@ -20,13 +20,10 @@
        01  PAIRS                   PIC 9(18) COMP-5.
        01  TAIL                    PIC 9 COMP-5.
        01  D                       PIC 9(18) COMP-5 VALUE 1.
-       01  Q                       PIC 9(18) COMP-5.
-      * 1 - S is the series: each term 1/D, scaled by ONE and truncated,
-      * is added or subtracted in turn. S stays below 0.22 * ONE, so it
-      * fits in 18 digits.
-       01  S                       PIC 9(18) COMP-5 VALUE 0.
-       01  ONE                     PIC 9(18) COMP-5
-                                   VALUE 100000000000000000.
+       01  TERM                    PIC V9(17) COMP-5.
+      * The running sum starts at the first term and never exceeds it,
+      * so one digit before the decimal point is enough.
+       01  TOTAL                   PIC 9V9(17) COMP-5 VALUE 1.
        01  PI                      PIC 9V9(17).
        01  PI-OUT                  PIC 9.9(16).
        PROCEDURE DIVISION.
@@ -50,19 +47,19 @@
 
            PERFORM PAIRS TIMES
                ADD 2 TO D
-               DIVIDE ONE BY D GIVING Q
-               ADD Q TO S
+               COMPUTE TERM = 1 / D
+               SUBTRACT TERM FROM TOTAL
                ADD 2 TO D
-               DIVIDE ONE BY D GIVING Q
-               SUBTRACT Q FROM S
+               COMPUTE TERM = 1 / D
+               ADD TERM TO TOTAL
            END-PERFORM
            IF TAIL = 1
                ADD 2 TO D
-               DIVIDE ONE BY D GIVING Q
-               ADD Q TO S
+               COMPUTE TERM = 1 / D
+               SUBTRACT TERM FROM TOTAL
            END-IF
 
-           COMPUTE PI = 4 * (ONE - S) / ONE
+           COMPUTE PI = 4 * TOTAL
            MOVE PI TO PI-OUT
            DISPLAY PI-OUT
            STOP RUN.
