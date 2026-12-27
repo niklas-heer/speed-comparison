@@ -26,6 +26,7 @@
     "prettier-plugin-astro": "1.1.2"
   },
   "overrides": {
+    "css-select": "7.0.0",
     "css-what": "8.1.0"
   }
 }
