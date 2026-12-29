@@ -94,7 +94,8 @@ To undo a Cloudflare deployment, pick the previous working version under
 On `master` pushes and manual dispatches, `.github/workflows/site.yml` runs the
 same Worker deploy and `npm run archive -- import` automatically when the
 `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, and `COUNTER_SERVICE` GitHub
-Actions secrets are set. Without them, the deploy step skips cleanly.
+Actions secrets are set. Without them, the deploy job fails, because the
+live site would otherwise keep showing old results. Forks skip the job.
 
 ## Editing the journal
 
