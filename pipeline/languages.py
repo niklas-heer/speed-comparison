@@ -88,9 +88,9 @@ GOOSE = GitHubRelease(
 )
 ZEBRA = GitHubRelease(
     repo="torial/zebra-language",
-    tag="v0.9.1_zig0.17",
+    tag="v0.9.2_zig0.17",
     asset_template="zebra-{version}-linux-x86_64.tar.gz",
-    sha256="f7fac30be60b5a82f85e44ae9ad7ae6b0492298abf02bc811d15a7e24b996b38",
+    sha256="7b9a696d55dbb662eed6df6fffd8c6731e41f40a91eb9522ea3f1ac5bdddadf7",
 )
 BLOOD = GitHubRelease(
     repo="anomalyco/blood",
