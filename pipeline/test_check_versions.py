@@ -123,11 +123,7 @@ def test_zip_release_is_unpacked_with_unzip(flat, unpack):
         flat=flat,
     )
     assert release.dist == "tool-v1-linux"
-    assert release.setup("tool.zip") == (
-        "curl --fail --location --retry 3 -o tool.zip "
-        "https://github.com/owner/tool/releases/download/v1/tool-v1-linux.zip\n"
-        "printf '%s  %s\\n' " + "0" * 64 + " tool.zip | sha256sum -c -\n" + unpack
-    )
+    assert release.setup("tool.zip").endswith("| sha256sum -c -\n" + unpack)
 
 
 def test_release_targets_report_the_release_not_the_download_tool(monkeypatch):

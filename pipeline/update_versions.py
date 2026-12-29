@@ -16,7 +16,7 @@ import tokenize
 
 def _release_replacements(row: dict) -> dict[str, str]:
     tag, sha256 = row["latest"], row.get("sha256")
-    if not re.fullmatch(r"(?:beta-)?v?[0-9][0-9A-Za-z.+_-]*", tag or ""):
+    if not re.fullmatch(r"(?:(?i:beta)\d*[-._])?v?[0-9][0-9A-Za-z.+_-]*", tag or ""):
         raise ValueError(f"Invalid proposed release tag: {tag!r}")
     if not re.fullmatch(r"[0-9a-f]{64}", sha256 or ""):
         raise ValueError(f"Invalid sha256 for {row['package']} {tag}: {sha256!r}")

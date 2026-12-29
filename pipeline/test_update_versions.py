@@ -51,7 +51,7 @@ def test_release_update_changes_the_pinned_download(monkeypatch):
     assert languages["GOOSE"].sha256 == GITHUB_RELEASES["goose"].sha256
 
 
-@pytest.mark.parametrize("tag", ["v99.0.0-beta-release", "v99.0.0-beta", "beta-v99.0.0"])
+@pytest.mark.parametrize("tag", ["v99.0.0-beta-release", "v99.0.0-beta", "beta-v99.0.0", "Beta2_v99.0.0"])
 def test_release_update_accepts_beta_tags(monkeypatch, tag):
     holyc = GITHUB_RELEASES["holyc"]
     row = release_row(
