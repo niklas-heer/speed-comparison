@@ -269,6 +269,7 @@ test("variant targets resolve to their language icon; unknown ones fall back", (
     ["luajit", "lua"],
     ["deno", "denojs"],
     ["blood-simd", "blood"],
+    ["holyc", "holyc"],
   ]) {
     assert.equal(iconName(target), icon);
     assert.ok(icons.has(icon), icon);
@@ -286,6 +287,7 @@ test("unsupported source languages render as exact plain text", async () => {
   assert.equal(sourceLanguage("src/leibniz.m", "objc"), "objective-c");
   assert.equal(sourceLanguage("src/leibniz.go", "go"), "go");
   assert.equal(sourceLanguage("src/leibniz.blood", "blood"), "rust");
+  assert.equal(sourceLanguage("src/leibniz.HC", "holyc"), "c");
   const decode = (html) =>
     html
       .replace(/<[^>]+>/g, "")
@@ -295,7 +297,7 @@ test("unsupported source languages render as exact plain text", async () => {
       .replaceAll("&gt;", ">")
       .replaceAll("&quot;", '"')
       .replaceAll("&amp;", "&");
-  for (const file of ["leibniz.strict", "leibniz.goose", "leibniz.zbr", "leibniz.blood"]) {
+  for (const file of ["leibniz.strict", "leibniz.goose", "leibniz.zbr", "leibniz.blood", "leibniz.HC"]) {
     const code = readFileSync(path.join(repoRoot, "src", file), "utf8");
     const html = await codeToHtml(code, {
       lang: sourceLanguage(file, ""),

@@ -51,12 +51,12 @@ class VersionInfo:
 
 # Packages a target installs only to download a pinned release. Their version
 # says nothing about the language, so they are not reported as its version.
-DOWNLOAD_TOOLS = {"curl"}
+DOWNLOAD_TOOLS = {"curl", "unzip"}
 
 # A pre-release marker anywhere in a tag, such as v0.9.0-rc9_zig0.17. GitHub's
-# prerelease flag is not always set for these.
+# prerelease flag is not always set for these. The group captures the marker.
 UNSTABLE_TAG_REGEX = re.compile(
-    r"(?:^|[-._])(?:alpha|beta|rc|pre|preview|dev|nightly|snapshot|canary)\d*(?=[-._+]|$)",
+    r"(?:^|[-._])(alpha|beta|rc|pre|preview|dev|nightly|snapshot|canary)\d*(?=[-._+]|$)",
     re.IGNORECASE,
 )
 
@@ -333,18 +333,27 @@ def get_github_releases(repo: str) -> tuple[dict, ...]:
     return tuple(releases)
 
 
+def is_stable_tag(tag: str, allow_beta: bool = False) -> bool:
+    """Check a release tag for pre-release markers, optionally accepting "beta"."""
+    markers = {marker.lower() for marker in UNSTABLE_TAG_REGEX.findall(tag)}
+    if allow_beta:
+        markers.discard("beta")
+    return not markers
+
+
 def check_github_release(
     target: str, release: GitHubRelease, stable_only: bool = True
 ) -> VersionInfo:
     """Compare a pinned release with the newest release that ships the same asset.
 
     A release counts only if it has the asset the target downloads, with a
-    sha256 digest, so an update can be pinned without downloading it.
+    sha256 digest, so an update can be pinned without downloading it. Beta tags
+    count only for a release that sets `allow_beta`.
     """
     candidates = {}
     for entry in get_github_releases(release.repo):
         tag = entry["tag"]
-        if stable_only and (entry["prerelease"] or UNSTABLE_TAG_REGEX.search(tag)):
+        if stable_only and (entry["prerelease"] or not is_stable_tag(tag, release.allow_beta)):
             continue
         sha256 = entry["assets"].get(release.asset_for(tag))
         if sha256 and re.fullmatch(r"[0-9a-f]{64}", sha256):

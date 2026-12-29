@@ -1,6 +1,8 @@
 import io
 import json
 
+import pytest
+
 import check_versions
 from languages import LANGUAGES
 
@@ -69,6 +71,64 @@ def test_github_release_without_newer_release_is_up_to_date(monkeypatch):
     assert info.latest == "v2026.4"
     assert info.update_available is False
     assert info.sha256 is None
+
+
+@pytest.mark.parametrize(
+    ("allow_beta", "latest", "update_available"),
+    [(True, "v0.0.17-beta-release", True), (False, None, False)],
+)
+def test_beta_releases_count_only_with_the_opt_in(
+    monkeypatch, allow_beta, latest, update_available
+):
+    def entry(tag, prerelease=False):
+        return {"tag": tag, "prerelease": prerelease,
+                "assets": {f"hcc-{tag}-linux-x86_64.zip": NEW_SHA}}
+
+    monkeypatch.setattr(check_versions, "get_github_releases", lambda repo: (
+        entry("v0.0.22-beta", prerelease=True),
+        entry("v0.0.21-nightly"),
+        entry("v0.0.20-alpha"),
+        entry("v0.0.19-rc1"),
+        entry("v0.0.18-beta-rc1"),
+        entry("beta-v0.0.12"),
+        entry("v0.0.16-beta"),
+        entry("v0.0.17-beta-release"),
+    ))
+    pin = check_versions.GitHubRelease(
+        repo="Jamesbarford/holyc-lang",
+        tag="v0.0.16-beta",
+        asset_template="hcc-{tag}-linux-x86_64.zip",
+        sha256="0" * 64,
+        allow_beta=allow_beta,
+    )
+    info = check_versions.check_github_release("holyc", pin)
+    assert info.latest == latest
+    assert info.update_available is update_available
+    assert info.sha256 == (NEW_SHA if update_available else None)
+
+
+@pytest.mark.parametrize(
+    ("flat", "unpack"),
+    [
+        (False, "unzip -qo tool.zip"),
+        (True, "mkdir -p tool-v1-linux\nunzip -qo tool.zip -d tool-v1-linux"),
+    ],
+)
+def test_zip_release_is_unpacked_with_unzip(flat, unpack):
+    release = check_versions.GitHubRelease(
+        repo="owner/tool",
+        tag="v1",
+        asset_template="tool-{tag}-linux.zip",
+        sha256="0" * 64,
+        flat=flat,
+    )
+    assert release.dist == "tool-v1-linux"
+    assert release.setup("tool.zip") == (
+        "curl --fail --location --retry 3 -o tool.zip "
+        "https://github.com/owner/tool/releases/download/v1/tool-v1-linux.zip\n"
+        "printf '%s  %s\\n' " + "0" * 64 + " tool.zip | sha256sum -c -\n" + unpack
+    )
+
 
 def test_release_targets_report_the_release_not_the_download_tool(monkeypatch):
     monkeypatch.setattr(check_versions, "get_nixhub_versions", lambda *a, **k: ["99.0.0"])
