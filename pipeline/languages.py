@@ -120,7 +120,7 @@ def blood_build(file: str) -> str:
     which cannot link.
     """
     return (
-        f"mkdir -p package && cp {file} package/ && "
+        f"rm -rf package && mkdir package && cp {file} package/ && "
         "echo 'Package { name: \"leibniz\", entry: \"leibniz.main\" }' > package/package.blood && "
         f"(cd package && BLOOD_CC=clang BLOOD_CPU=native ../{BLOOD_DIST}/blood build -o ../leibniz)"
     )

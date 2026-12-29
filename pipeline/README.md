@@ -81,8 +81,9 @@ block sum to `f64`. The largest pairs and any odd tail use `f64`. Goose uses
 Clang's automatic vectorization with reassociation. Odin uses explicit
 vectors and keeps the existing `odin` target as a scalar baseline.
 
-`blood-simd` uses the same fraction with explicit `f64` vectors and no `f32`. It
-sums the smallest terms first. `blood` is the scalar baseline.
+`blood-simd` pairs each positive term with the negative term after it:
+`1/(m-1) - 1/(m+1) = 2/(m*m-1)` with `m = 4k+2`. It uses explicit `f64` vectors, no
+`f32`, and sums the smallest terms first. `blood` is the scalar baseline.
 
 `check_versions.py --json` queries the Devbox catalog. Toolchains downloaded from a
 GitHub release, such as Goose, Zebra and Blood, are declared once in `GITHUB_RELEASES`; the

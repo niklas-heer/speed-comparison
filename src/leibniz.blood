@@ -1,13 +1,15 @@
 // Leibniz series for pi in Blood (https://blood-lang.org).
-// Release builds check integer arithmetic for overflow and keep IEEE float order.
+// Release builds keep IEEE float order, so this is one division per term.
 namespace leibniz
 
 fn leibniz(rounds: u64) -> f64 {
     let sum: f64 = 1.0
     let sign: f64 = 1.0
-    for i in 1..=rounds {
+    let den: f64 = 1.0
+    for _ in 0..rounds {
         sign = -sign
-        sum += sign / (2 * i + 1).to_f64()
+        den += 2.0
+        sum += sign / den
     }
     4.0 * sum
 }
