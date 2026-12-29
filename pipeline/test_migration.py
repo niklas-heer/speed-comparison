@@ -72,6 +72,13 @@ def test_flake_revisions_are_not_compiler_versions(monkeypatch):
     assert not info.update_available
 
 
+def test_compiler_next_to_a_flake_is_checked_in_the_devbox_catalog(monkeypatch):
+    monkeypatch.setattr(check_versions, "get_nixhub_versions", lambda *a, **k: ["99.0.0"])
+    info = check_versions.check_language_version("objc", LANGUAGES["objc"])
+    assert info.package_type == "devbox"
+    assert info.update_available
+
+
 def test_version_checker_sorts_release_numbers(monkeypatch):
     monkeypatch.setattr(check_versions, "get_nixhub_versions", lambda *a, **k: ["1.9.0", "1.100.0"])
     info = check_versions.check_language_version("rust", LANGUAGES["rust"])
