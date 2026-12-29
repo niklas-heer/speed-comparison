@@ -649,7 +649,10 @@ LANGUAGES: dict[str, Language] = {
     ),
     "objc": Language(
         name="Objective-C",
-        nixpkgs=("clang_22@22.1.8", "gnustep-base@1.29.0"),
+        nixpkgs=("clang_22@22.1.8",),
+        # gnustep-base 1.29.0. A version pin follows newer nixpkgs commits, and one
+        # where this package does not build stopped the run of 2026-12-27.
+        nix_flakes=("github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gnustep-base",),
         file="leibniz.m",
         compile=f"clang {C_FLAGS} $(gnustep-config --objc-flags) $(gnustep-config --base-libs) -o leibniz leibniz.m",
         run="./leibniz",

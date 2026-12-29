@@ -256,7 +256,9 @@ def check_language_version(target: str, lang: Language, stable_only: bool = True
     """
     package = lang.primary_package
     current = lang.primary_version
-    package_type = "flake" if lang.nix_flakes else "devbox"
+    # Some targets add a flake to a Devbox compiler. The compiler is still the
+    # primary package, so check it against the Devbox catalog.
+    package_type = "devbox" if lang.nixpkgs else "flake"
 
     # A flake revision is not a compiler version. Never compare its digits
     # with a release number or automatically replace it with one.
