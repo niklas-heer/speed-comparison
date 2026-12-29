@@ -126,6 +126,9 @@ def blood_build(file: str) -> str:
     )
 
 
+# The first release of a Java version is a bare "25", which the default pattern misses.
+JAVA_VERSION = r"openjdk (\d+(?:\.\d+)*)"
+
 # Pinned Devbox base image for reproducibility.
 # Can be overridden by DEVBOX_IMAGE for experiments.
 DEFAULT_DEVBOX_IMAGE = "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a"
@@ -713,6 +716,7 @@ LANGUAGES: dict[str, Language] = {
         compile="javac leibniz.java",
         run="java leibniz",
         version_cmd="java --version",
+        version_regex=JAVA_VERSION,
         base="java",
         category="jvm",
     ),
@@ -732,7 +736,8 @@ LANGUAGES: dict[str, Language] = {
         file="leibnizVecOps.java",
         compile="javac --add-modules jdk.incubator.vector leibnizVecOps.java",
         run="java --add-modules jdk.incubator.vector leibnizVecOps",
-        version_cmd="java -version 2>&1 | head -1",
+        version_cmd="java --version",
+        version_regex=JAVA_VERSION,
         base="java-vecops",
         category="jvm",
     ),
