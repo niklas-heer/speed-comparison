@@ -30,6 +30,8 @@ ICON_MAP = {
     "D (GDC)": "d",
     "D (LDC)": "d",
     "Odin": "odin",
+    "Blood": "blood",
+    "Blood (SIMD)": "blood",
     "V": "v",
     # JVM languages
     "Java": "java",
@@ -92,7 +94,7 @@ ICON_MAP = {
 DEVICON_BASE = "https://raw.githubusercontent.com/devicons/devicon/master/icons"
 
 # Custom icons (not in devicon) - these are created manually as SVG
-CUSTOM_ICONS = {"d", "odin", "v", "lisp", "ada", "pascal", "pony", "janet", "raku"}
+CUSTOM_ICONS = {"blood", "d", "odin", "v", "lisp", "ada", "pascal", "pony", "janet", "raku"}
 
 
 def download_and_convert_icon(name: str, output_dir: Path, size: int = 32):

@@ -9,6 +9,7 @@ from languages import Language
 
 
 EXPLICIT_SIMD = {
+    "blood-simd",
     "cpp-avx2",
     "csharp-simd",
     "csharp-avx512",

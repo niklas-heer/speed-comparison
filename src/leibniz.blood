@@ -1,0 +1,22 @@
+// Leibniz series for pi in Blood (https://blood-lang.org).
+// Release builds check integer arithmetic for overflow and keep IEEE float order.
+namespace leibniz
+
+fn leibniz(rounds: u64) -> f64 {
+    let sum: f64 = 1.0
+    let sign: f64 = 1.0
+    for i in 1..=rounds {
+        sign = -sign
+        sum += sign / (2 * i + 1).to_f64()
+    }
+    4.0 * sum
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("rounds.txt")?
+        let rounds = std.num.parse_u64(text.trim())?
+        let pi = std.text.fmt_f64_fixed(leibniz(rounds), 16)
+        std.sys.Stdio.write_out("${pi}\n")?
+    }
+}
