@@ -1,0 +1,37 @@
+// Leibniz series for pi in Blood, with explicit SIMD.
+namespace leibniz
+
+// 1/(4k+1) - 1/(4k+3) = 2/(m*m - 1) with m = 4k + 2, so one division covers two terms.
+// Four pairs fit in a vector. Going from the smallest pairs to the largest keeps
+// the rounding error low.
+fn leibniz(rounds: u64) -> f64 {
+    let terms = rounds + 1
+    let vectors = terms / 8
+
+    // Terms that do not fill a vector are the smallest, so they go first.
+    let tail: f64 = 0.0
+    for k in vectors * 8..terms {
+        let term: f64 = 1.0 / (2 * k + 1).to_f64()
+        if k % 2 == 0 { tail += term } else { tail -= term }
+    }
+
+    let two = std.simd.f64x4.splat(2.0)
+    let one = std.simd.f64x4.splat(1.0)
+    let step = std.simd.f64x4.splat(16.0)
+    let m = std.simd.f64x4.splat(16.0 * vectors.to_f64()) + std.simd.f64x4.from_array([2.0, 6.0, 10.0, 14.0])
+    let sum = std.simd.f64x4.splat(0.0)
+    for _ in 0..vectors {
+        m -= step
+        sum += two / (m * m - one)
+    }
+    4.0 * (tail + std.simd.f64x4.reduce_add(sum))
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("rounds.txt")?
+        let rounds = std.num.parse_u64(text.trim())?
+        let pi = std.text.fmt_f64_fixed(leibniz(rounds), 16)
+        std.sys.Stdio.write_out("${pi}\n")?
+    }
+}

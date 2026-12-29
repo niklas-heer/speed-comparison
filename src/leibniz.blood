@@ -1,0 +1,24 @@
+// Leibniz series for pi in Blood (https://blood-lang.org).
+// Release builds keep IEEE float order, so this is one division per term.
+namespace leibniz
+
+fn leibniz(rounds: u64) -> f64 {
+    let sum: f64 = 1.0
+    let sign: f64 = 1.0
+    let den: f64 = 1.0
+    for _ in 0..rounds {
+        sign = -sign
+        den += 2.0
+        sum += sign / den
+    }
+    4.0 * sum
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("rounds.txt")?
+        let rounds = std.num.parse_u64(text.trim())?
+        let pi = std.text.fmt_f64_fixed(leibniz(rounds), 16)
+        std.sys.Stdio.write_out("${pi}\n")?
+    }
+}

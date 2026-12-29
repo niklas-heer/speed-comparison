@@ -81,8 +81,12 @@ block sum to `f64`. The largest pairs and any odd tail use `f64`. Goose uses
 Clang's automatic vectorization with reassociation. Odin uses explicit
 vectors and keeps the existing `odin` target as a scalar baseline.
 
+`blood-simd` pairs each positive term with the negative term after it:
+`1/(m-1) - 1/(m+1) = 2/(m*m-1)` with `m = 4k+2`. It uses explicit `f64` vectors, no
+`f32`, and adds the smallest pairs first. `blood` is the scalar baseline.
+
 `check_versions.py --json` queries the Devbox catalog. Toolchains downloaded from a
-GitHub release, such as Goose and Zebra, are declared once in `GITHUB_RELEASES`; the
+GitHub release, such as Goose, Zebra and Blood, are declared once in `GITHUB_RELEASES`; the
 checker compares their tag with the newest stable release that ships the same asset
 and reports that asset's sha256 from GitHub. `update_versions.py` applies only
 literal package-version changes, including shared variants, and release tag/sha256

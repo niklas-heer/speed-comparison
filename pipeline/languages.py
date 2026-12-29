@@ -52,6 +52,8 @@ class GitHubRelease:
     # Asset file name; {tag} is the tag, {version} the tag without a leading "v".
     asset_template: str
     sha256: str
+    # Set when the archive has no top-level directory; setup() then creates `dist`.
+    flat: bool = False
 
     def asset_for(self, tag: str) -> str:
         return self.asset_template.format(tag=tag, version=tag.removeprefix("v"))
@@ -62,16 +64,19 @@ class GitHubRelease:
 
     @property
     def dist(self) -> str:
-        """Directory the archive unpacks to."""
+        """Directory the archive is unpacked to."""
         return self.asset.removesuffix(".tar.gz")
 
     def setup(self, archive: str) -> str:
         """Download the asset, check its pinned sha256 and unpack it."""
+        unpack = f"tar -xzf {archive}"
+        if self.flat:
+            unpack = f"mkdir -p {self.dist}\n{unpack} -C {self.dist}"
         return (
             f"curl --fail --location --retry 3 -o {archive} "
             f"https://github.com/{self.repo}/releases/download/{self.tag}/{self.asset}\n"
             f"printf '%s  %s\\n' {self.sha256} {archive} | sha256sum -c -\n"
-            f"tar -xzf {archive}"
+            f"{unpack}"
         )
 
 
@@ -87,15 +92,39 @@ ZEBRA = GitHubRelease(
     asset_template="zebra-{version}-linux-x86_64.tar.gz",
     sha256="f7fac30be60b5a82f85e44ae9ad7ae6b0492298abf02bc811d15a7e24b996b38",
 )
+BLOOD = GitHubRelease(
+    repo="anomalyco/blood",
+    tag="v0.0.26",
+    asset_template="blood-{version}-linux-x86_64.tar.gz",
+    sha256="48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6",
+    flat=True,
+)
 # GitHub publishes no digest or checksum file for this release. The pin is the
 # SHA-256 of the 114,450,290-byte asset (the size GitHub's release metadata
 # reports), downloaded on 2026-12-20, so later replacements of the asset fail.
 WASI_SDK_ARCHIVE = "wasi-sdk-35.0-x86_64-linux.tar.gz"
 WASI_SDK_SHA256 = "92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72"
 # Targets whose toolchain is a GitHub release rather than a Devbox package.
-GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA}
+GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA, "blood": BLOOD}
 GOOSE_DIST = GOOSE.dist
 ZEBRA_DIST = ZEBRA.dist
+BLOOD_DIST = BLOOD.dist
+
+
+def blood_build(file: str) -> str:
+    """Build one source file as a Blood package.
+
+    Blood reads every .blood file below the package directory. A directory of its
+    own keeps it away from the scripts in the unpacked toolchain. BLOOD_CC selects
+    Nix's Clang wrapper, because Blood's own search finds the unwrapped compiler,
+    which cannot link.
+    """
+    return (
+        f"rm -rf package && mkdir package && cp {file} package/ && "
+        "echo 'Package { name: \"leibniz\", entry: \"leibniz.main\" }' > package/package.blood && "
+        f"(cd package && BLOOD_CC=clang BLOOD_CPU=native ../{BLOOD_DIST}/blood build -o ../leibniz)"
+    )
+
 
 # Pinned Devbox base image for reproducibility.
 # Can be overridden by DEVBOX_IMAGE for experiments.
@@ -429,6 +458,29 @@ LANGUAGES: dict[str, Language] = {
         run="./leibniz",
         version_cmd="zig version",
         base="zig",
+        category="systems",
+    ),
+    "blood": Language(
+        name="Blood",
+        nixpkgs=("clang_22@22.1.8", "curl@8.17.0"),
+        file="leibniz.blood",
+        nix_setup=BLOOD.setup("blood.tar.gz"),
+        compile=blood_build("leibniz.blood"),
+        run="./leibniz",
+        version_cmd=f"./{BLOOD_DIST}/blood --version",
+        base="blood",
+        category="systems",
+    ),
+    "blood-simd": Language(
+        name="Blood (SIMD)",
+        algorithm="paired-terms",
+        nixpkgs=("clang_22@22.1.8", "curl@8.17.0"),
+        file="leibniz-simd.blood",
+        nix_setup=BLOOD.setup("blood.tar.gz"),
+        compile=blood_build("leibniz-simd.blood"),
+        run="./leibniz",
+        version_cmd=f"./{BLOOD_DIST}/blood --version",
+        base="blood",
         category="systems",
     ),
     "zebra": Language(

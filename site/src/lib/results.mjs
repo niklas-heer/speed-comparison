@@ -282,10 +282,11 @@ export const current = runData(latest.id);
 export const categories = [
   ...new Set(current.results.map((r) => r.category)),
 ].sort();
-// Shiki grammars by file extension. Anything unknown (Strict, Goose, Zebra)
+// Shiki grammars by file extension. Blood has no Shiki grammar and reads like
+// Rust, so it borrows that one. Anything unknown (Strict, Goose, Zebra)
 // renders as plain text, which keeps the recorded bytes and copy behavior.
 const sourceLanguages = {
-  adb:'ada', asm:'asm', ss:'scheme', rs:'rust', go:'go', c:'c', h:'c', cpp:'cpp', cc:'cpp', cs:'csharp', fs:'fsharp',
+  adb:'ada', asm:'asm', ss:'scheme', rs:'rust', blood:'rust', go:'go', c:'c', h:'c', cpp:'cpp', cc:'cpp', cs:'csharp', fs:'fsharp',
   java:'java', kt:'kotlin', scala:'scala', clj:'clojure', groovy:'groovy', py:'python',
   rb:'ruby', pl:'perl', raku:'raku', php:'php', lua:'lua', js:'javascript', ts:'typescript',
   hs:'haskell', ml:'ocaml', ex:'elixir', exs:'elixir', erl:'erlang', gleam:'gleam',
