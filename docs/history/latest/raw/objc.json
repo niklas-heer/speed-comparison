@@ -1,21 +1,21 @@
 {
-  "Mean": "0.14108456862000004s",
-  "Max": "0.14137875862000002s",
+  "Mean": "0.15676742862666668s",
+  "Max": "0.16083189696s",
   "Target": "objc",
-  "Stddev": "0.0004864700358696264s",
+  "Stddev": "0.004032273618006639s",
   "Version": "22.1.8",
   "Language": "Objective-C",
-  "UserTime": "0.13972694s",
-  "SystemTime": "0.00108666s",
-  "Median": "0.14135189162000003s",
+  "UserTime": "0.14580426666666665s",
+  "SystemTime": "0.008078746666666666s",
+  "Median": "0.15670224896s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.14137875862000002,
-    0.14135189162000003,
-    0.14052305562000003
+    0.16083189696,
+    0.15670224896,
+    0.15276813996
   ],
   "Accuracy": 9.496992149415638,
-  "Min": "0.14052305562000003s",
+  "Min": "0.15276813996s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -30,10 +30,11 @@
   "Compile": "clang -O3 -s -flto -march=native -mtune=native -fomit-frame-pointer -fno-signed-zeros -fno-trapping-math -fassociative-math $(gnustep-config --objc-flags) $(gnustep-config --base-libs) -o leibniz leibniz.m",
   "Run": "./leibniz",
   "Nixpkgs": [
-    "clang_22@22.1.8",
-    "gnustep-base@1.29.0"
+    "clang_22@22.1.8"
   ],
-  "NixFlakes": [],
+  "NixFlakes": [
+    "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gnustep-base"
+  ],
   "Category": "systems",
   "MeasurementProfile": "leibniz-1w-3m-v1",
   "WarmupRuns": 1,
@@ -46,9 +47,9 @@
       "sha256": "5f50ca5803d063c2c1992b1a265f4afc482a8cbaf50f66dd78e35bfc019a548a"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "e491823ab55a44b5998044f810d71dce",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "3557865905f24ce68ae2baac5d948316",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -79,8 +80,8 @@
     "lockfile_version": "1",
     "packages": {
       "clang_22@22.1.8": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#clang_22",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#clang_22",
         "source": "devbox-search",
         "version": "22.1.8",
         "systems": {
@@ -88,21 +89,21 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/jh6cmxp3g2q50ysyr2vm9i7fgday5iz4-clang-wrapper-22.1.8",
+                "path": "/nix/store/gvgfwi4qz6z0lrvkkq6mknamqni5qbmp-clang-wrapper-22.1.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/jh6cmxp3g2q50ysyr2vm9i7fgday5iz4-clang-wrapper-22.1.8"
+            "store_path": "/nix/store/gvgfwi4qz6z0lrvkkq6mknamqni5qbmp-clang-wrapper-22.1.8"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/mywipr0bdfr43xw5cmr85shs53fbrjdd-clang-wrapper-22.1.8",
+                "path": "/nix/store/9sfqf27ni8xg954kr0s45r9r5hr119xm-clang-wrapper-22.1.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/mywipr0bdfr43xw5cmr85shs53fbrjdd-clang-wrapper-22.1.8"
+            "store_path": "/nix/store/9sfqf27ni8xg954kr0s45r9r5hr119xm-clang-wrapper-22.1.8"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -118,61 +119,20 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/zmdadfvcr1dhzzs8kygdd67pqsfgr043-clang-wrapper-22.1.8",
+                "path": "/nix/store/kjawr55g0w4f2bnaz0qqax289mi6xl2i-clang-wrapper-22.1.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/zmdadfvcr1dhzzs8kygdd67pqsfgr043-clang-wrapper-22.1.8"
+            "store_path": "/nix/store/kjawr55g0w4f2bnaz0qqax289mi6xl2i-clang-wrapper-22.1.8"
           }
         }
+      },
+      "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gnustep-base": {
+        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gnustep-base"
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
-      },
-      "gnustep-base@1.29.0": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gnustep-base",
-        "source": "devbox-search",
-        "version": "1.29.0",
-        "systems": {
-          "aarch64-linux": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/ny1rc51cjh15vb7sgigi0i47sv9kyw4l-gnustep-base-1.29.0",
-                "default": true
-              },
-              {
-                "name": "dev",
-                "path": "/nix/store/zlsjhmnyqjb00p464fyqf2yfpzwlkvnb-gnustep-base-1.29.0-dev"
-              },
-              {
-                "name": "lib",
-                "path": "/nix/store/v1r1x4hj9w38xrdsy6cx0rhikc6fgzpp-gnustep-base-1.29.0-lib"
-              }
-            ],
-            "store_path": "/nix/store/ny1rc51cjh15vb7sgigi0i47sv9kyw4l-gnustep-base-1.29.0"
-          },
-          "x86_64-linux": {
-            "outputs": [
-              {
-                "name": "out",
-                "path": "/nix/store/chx0d9ksqy8l7ms70zy20hcyig5jq641-gnustep-base-1.29.0",
-                "default": true
-              },
-              {
-                "name": "dev",
-                "path": "/nix/store/xyghw47azgkm04b526fcjar5qxdb5zif-gnustep-base-1.29.0-dev"
-              },
-              {
-                "name": "lib",
-                "path": "/nix/store/89ny4jk0lw1xgkvl18s1kw8vpn0dsyb5-gnustep-base-1.29.0-lib"
-              }
-            ],
-            "store_path": "/nix/store/chx0d9ksqy8l7ms70zy20hcyig5jq641-gnustep-base-1.29.0"
-          }
-        }
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",
@@ -266,7 +226,7 @@
     "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.1/.schema/devbox.schema.json",
     "packages": [
       "clang_22@22.1.8",
-      "gnustep-base@1.29.0",
+      "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gnustep-base",
       "hyperfine@1.21.0",
       "micropython@1.26.0"
     ],

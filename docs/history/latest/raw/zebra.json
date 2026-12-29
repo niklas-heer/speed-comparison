@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1223830878133332s",
-  "Max": "1.1254063214799999s",
+  "Mean": "1.1170012842533332s",
+  "Max": "1.12438868992s",
   "Target": "zebra",
-  "Stddev": "0.0026237786922680916s",
+  "Stddev": "0.0065471827605861396s",
   "Version": "0.9.1",
   "Language": "Zebra",
-  "UserTime": "1.1142057866666666s",
-  "SystemTime": "0.0034311066666666665s",
-  "Median": "1.12104252148s",
+  "UserTime": "1.1114038933333334s",
+  "SystemTime": "0.003444213333333333s",
+  "Median": "1.11469872492s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.12104252148,
-    1.1254063214799999,
-    1.12070042048
+    1.11469872492,
+    1.12438868992,
+    1.11191643792
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.12070042048s",
+  "Min": "1.11191643792s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "00af418db4d97ddc5d8c9dedf541ada4ac4785005a15b17e58ef63f58b70b15f"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "1df60bf2b58e4c448384a66ddda9c73f",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "b56796326a354a87938cc24cc839e216",
   "ExecutionAdapter": "native",
   "NixSetup": "curl --fail --location --retry 3 -o zebra.tar.gz https://github.com/torial/zebra-language/releases/download/v0.9.1_zig0.17/zebra-0.9.1_zig0.17-linux-x86_64.tar.gz\nprintf '%s  %s\\n' f7fac30be60b5a82f85e44ae9ad7ae6b0492298abf02bc811d15a7e24b996b38 zebra.tar.gz | sha256sum -c -\ntar -xzf zebra.tar.gz",
   "Tooling": {
@@ -202,8 +202,8 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

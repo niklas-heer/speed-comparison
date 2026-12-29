@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1492565048266667s",
-  "Max": "1.15641632516s",
+  "Mean": "1.1776337382266666s",
+  "Max": "1.1893895085600001s",
   "Target": "pony",
-  "Stddev": "0.00721979170626406s",
+  "Stddev": "0.010449100129511975s",
   "Version": "0.68.0",
   "Language": "Pony",
-  "UserTime": "1.1606912066666668s",
-  "SystemTime": "0.015184193333333332s",
-  "Median": "1.14937498916s",
+  "UserTime": "1.2251504066666665s",
+  "SystemTime": "0.02742716666666667s",
+  "Median": "1.17410853056s",
   "Command": "./out/leibniz",
   "TimesPerRun": [
-    1.14937498916,
-    1.15641632516,
-    1.14197820016
+    1.16940317556,
+    1.1893895085600001,
+    1.17410853056
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.14197820016s",
+  "Min": "1.16940317556s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "1cd135d5656253323a27427bed13899b28fb9b1a530e8c4fc9df1673765bdca4"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "d6e2bdb5f72b40a791bfabb75b81e778",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "ba884e0847ec4a04a34f5fd2a3ff2b83",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",
@@ -168,8 +168,8 @@
         }
       },
       "ponyc@0.68.0": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#ponyc",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#ponyc",
         "source": "devbox-search",
         "version": "0.68.0",
         "systems": {
@@ -177,31 +177,31 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/bxj1z637026czcyj4r7clf9awpkmmbiq-ponyc-0.68.0",
+                "path": "/nix/store/qdy2fs7mi0kd0m3ipr4a73hipq502rqg-ponyc-0.68.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/bxj1z637026czcyj4r7clf9awpkmmbiq-ponyc-0.68.0"
+            "store_path": "/nix/store/qdy2fs7mi0kd0m3ipr4a73hipq502rqg-ponyc-0.68.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/68n9rq8zma9fi9yz283kzbv2yja9ss0c-ponyc-0.68.0",
+                "path": "/nix/store/bnlpbyga78rnckdgbisqq3zbkf6rqm7y-ponyc-0.68.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/68n9rq8zma9fi9yz283kzbv2yja9ss0c-ponyc-0.68.0"
+            "store_path": "/nix/store/bnlpbyga78rnckdgbisqq3zbkf6rqm7y-ponyc-0.68.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/xfk21ns7qsmsazfiqp50jww8lkail6ps-ponyc-0.68.0",
+                "path": "/nix/store/8d06xm3l7qbb0f42qmiv05wmpifqz7iv-ponyc-0.68.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/xfk21ns7qsmsazfiqp50jww8lkail6ps-ponyc-0.68.0"
+            "store_path": "/nix/store/8d06xm3l7qbb0f42qmiv05wmpifqz7iv-ponyc-0.68.0"
           }
         }
       }

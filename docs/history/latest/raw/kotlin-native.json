@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1469999348866666s",
-  "Max": "1.15379095222s",
+  "Mean": "1.1349302812666666s",
+  "Max": "1.1392868996s",
   "Target": "kotlin-native",
-  "Stddev": "0.008789704789236233s",
+  "Stddev": "0.005692620634694841s",
   "Version": "2.2.21",
   "Language": "Kotlin (Native)",
-  "UserTime": "1.1370331866666665s",
-  "SystemTime": "0.00433338s",
-  "Median": "1.15013669022s",
+  "UserTime": "1.1254435266666665s",
+  "SystemTime": "0.0035613066666666665s",
+  "Median": "1.1370146986s",
   "Command": "./leibniz.kexe",
   "TimesPerRun": [
-    1.15013669022,
-    1.13707216222,
-    1.15379095222
+    1.1370146986,
+    1.1392868996,
+    1.1284892456000002
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.13707216222s",
+  "Min": "1.1284892456000002s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "318e741f279f8a7ae98da60c34b4c03286963f405cd19a4a996d936846c63134"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "721167ed535b4c74b48f32e7a819510f",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "2aa99157a2e94798b04e1bbfee2c550e",
   "ExecutionAdapter": "native",
   "NixSetup": "curl --fail --location --retry 3 https://download.jetbrains.com/kotlin/native/libffi-3.2.1-2-linux-x86-64.tar.gz -o /tmp/kotlin-libffi.tar.gz; echo '9d817bbca098a2fa0f1d5a8b9e57674c30d100bb4c6aeceff18d8acc5b9f382c  /tmp/kotlin-libffi.tar.gz' | sha256sum -c -; tar -xf /tmp/kotlin-libffi.tar.gz -C /tmp; KOTLIN_ROOT=$(dirname $(readlink -f $(command -v kotlinc-native)))/..; mkdir -p /tmp/kotlin-home/klib/cache; for kotlin_entry in \"$KOTLIN_ROOT\"/*; do test \"$(basename $kotlin_entry)\" = klib || ln -sf \"$kotlin_entry\" /tmp/kotlin-home/; done; for kotlin_entry in \"$KOTLIN_ROOT\"/klib/*; do test \"$(basename $kotlin_entry)\" = cache || ln -sf \"$kotlin_entry\" /tmp/kotlin-home/klib/; done",
   "Tooling": {
@@ -203,8 +203,8 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

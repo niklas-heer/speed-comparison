@@ -1,21 +1,21 @@
 {
-  "Mean": "1.6961670047200001s",
-  "Max": "1.69936504872s",
+  "Mean": "1.7262142422533335s",
+  "Max": "1.7579961449200001s",
   "Target": "chezscheme",
-  "Stddev": "0.003403493302771821s",
+  "Stddev": "0.02941823535636235s",
   "Version": "10.4.1",
   "Language": "Chez Scheme",
-  "UserTime": "1.6636814s",
-  "SystemTime": "0.02859755333333333s",
-  "Median": "1.6965461517200002s",
+  "UserTime": "1.6866984333333335s",
+  "SystemTime": "0.03119008666666666s",
+  "Median": "1.72070912592s",
   "Command": "scheme --program leibniz.so",
   "TimesPerRun": [
-    1.69936504872,
-    1.6925898137200002,
-    1.6965461517200002
+    1.6999374559200002,
+    1.72070912592,
+    1.7579961449200001
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.6925898137200002s",
+  "Min": "1.6999374559200002s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "7a4553776136230016835051d83d4dd1b7374c6258905a7366da1c7cffdfa006"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "8959765277354d48b716c2c074f2cc15",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "0d5bc04aa2ac42c9a52fbf9020917244",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "chez@10.4.1": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#chez",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#chez",
         "source": "devbox-search",
         "version": "10.4.1",
         "systems": {
@@ -87,21 +87,21 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/kx7zdsc050rm71v6v36yjs4lhpwxv2ia-chez-scheme-10.4.1",
+                "path": "/nix/store/y0330p2lc24xpflvdhp38hrv4gxnbpn6-chez-scheme-10.4.1",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/kx7zdsc050rm71v6v36yjs4lhpwxv2ia-chez-scheme-10.4.1"
+            "store_path": "/nix/store/y0330p2lc24xpflvdhp38hrv4gxnbpn6-chez-scheme-10.4.1"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/g35m2y3rd9jlk5k652wnk320fqdcca5j-chez-scheme-10.4.1",
+                "path": "/nix/store/l7g1w4bi87iskr29m28qyri4zkh8vkn7-chez-scheme-10.4.1",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/g35m2y3rd9jlk5k652wnk320fqdcca5j-chez-scheme-10.4.1"
+            "store_path": "/nix/store/l7g1w4bi87iskr29m28qyri4zkh8vkn7-chez-scheme-10.4.1"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -117,17 +117,17 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/xlr45rabr3dk5csiqchadbw1q2ccgm3i-chez-scheme-10.4.1",
+                "path": "/nix/store/dqb2s96j0m5mzq8rkka38rfh8nvvk14k-chez-scheme-10.4.1",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/xlr45rabr3dk5csiqchadbw1q2ccgm3i-chez-scheme-10.4.1"
+            "store_path": "/nix/store/dqb2s96j0m5mzq8rkka38rfh8nvvk14k-chez-scheme-10.4.1"
           }
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

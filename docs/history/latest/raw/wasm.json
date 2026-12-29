@@ -1,21 +1,21 @@
 {
-  "Mean": "1.142419033793333s",
-  "Max": "1.1605556234599999s",
+  "Mean": "1.1665536615133334s",
+  "Max": "1.1791161161800001s",
   "Target": "wasm",
-  "Stddev": "0.01802923147405424s",
+  "Stddev": "0.012171678261973438s",
   "Version": "49.0.2",
   "Language": "WASM (C via Wasmtime)",
-  "UserTime": "1.12228448s",
-  "SystemTime": "0.009703533333333333s",
-  "Median": "1.14220236446s",
+  "UserTime": "1.1508255266666667s",
+  "SystemTime": "0.009785746666666666s",
+  "Median": "1.1657303001800001s",
   "Command": "wasmtime --dir=. leibniz.wasm",
   "TimesPerRun": [
-    1.1605556234599999,
-    1.14220236446,
-    1.12449911346
+    1.1791161161800001,
+    1.1548145681800002,
+    1.1657303001800001
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.12449911346s",
+  "Min": "1.1548145681800002s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "a5ec546191d01ff3217e6500ecab8843a4b50ac04d497f12382774d64f67b99e"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "78225d2729494f7cb4b5d2c02a679ca8",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "e2ced9461c9a49bc9a7bf2f1d102ed58",
   "ExecutionAdapter": "native",
   "NixSetup": "wget -q https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-35/wasi-sdk-35.0-x86_64-linux.tar.gz && printf '%s  %s\\n' 92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72 wasi-sdk-35.0-x86_64-linux.tar.gz | sha256sum -c - && tar -xf wasi-sdk-35.0-x86_64-linux.tar.gz && rm -rf /tmp/wasi-sdk && mv wasi-sdk-35.0-x86_64-linux /tmp/wasi-sdk && rm wasi-sdk-35.0-x86_64-linux.tar.gz",
   "Tooling": {
@@ -79,8 +79,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",
@@ -231,8 +231,8 @@
         }
       },
       "wget@1.25.0": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#wget",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#wget",
         "source": "devbox-search",
         "version": "1.25.0",
         "systems": {
@@ -240,39 +240,39 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/732gkn48k4qgyd7wc1jbx424kck16kqv-wget-1.25.0",
+                "path": "/nix/store/6hydici9iash11ddpnd8n6z7j4nh2x56-wget-1.25.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/5ms5nba7ippm2qp8zbd841cq319ypiif-wget-1.25.0-man",
+                "path": "/nix/store/y64yhz4y4r6f20iwha2dl45f8gpjf215-wget-1.25.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/bf5hrdg599b6ksx95fb9dy9grv59z78z-wget-1.25.0-info"
+                "path": "/nix/store/ddbmx0nqiym1fz21ynz6i2kgdgyidjww-wget-1.25.0-info"
               }
             ],
-            "store_path": "/nix/store/732gkn48k4qgyd7wc1jbx424kck16kqv-wget-1.25.0"
+            "store_path": "/nix/store/6hydici9iash11ddpnd8n6z7j4nh2x56-wget-1.25.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/k5bhv25y78x7975vmdf16mvvqx8w71v3-wget-1.25.0",
+                "path": "/nix/store/rmmfp73fi0lanci7bvbz4r1nfwi40mw9-wget-1.25.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/9bvpdhfrz1nq979i2a1iwdn5gh07i2wc-wget-1.25.0-man",
+                "path": "/nix/store/380rmlflzjmmnq4d90pgybfm7q4n71fd-wget-1.25.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/41gyjsikg3q8wyl78sqs5lmgj5s64f76-wget-1.25.0-info"
+                "path": "/nix/store/2p2fjrzaq7zba9yxhfvg8nvqxyh13brm-wget-1.25.0-info"
               }
             ],
-            "store_path": "/nix/store/k5bhv25y78x7975vmdf16mvvqx8w71v3-wget-1.25.0"
+            "store_path": "/nix/store/rmmfp73fi0lanci7bvbz4r1nfwi40mw9-wget-1.25.0"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -297,20 +297,20 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/5fmhnr5pc5ywrn9d3bx4fjdhv156zi9z-wget-1.25.0",
+                "path": "/nix/store/rb4500nysywlpqdvd9496ip529kipvam-wget-1.25.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/bv9ywnw8gcy0wh4rngk694q4cmqf3mg1-wget-1.25.0-man",
+                "path": "/nix/store/4i0p60ifkwvwayqkxc5y4vpjr4zsp4w9-wget-1.25.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/immsfk7ii7vfaiygyv9xac566wnp00ww-wget-1.25.0-info"
+                "path": "/nix/store/4djp4v5k6fk9si9zdx0qbl2clf2gg2qg-wget-1.25.0-info"
               }
             ],
-            "store_path": "/nix/store/5fmhnr5pc5ywrn9d3bx4fjdhv156zi9z-wget-1.25.0"
+            "store_path": "/nix/store/rb4500nysywlpqdvd9496ip529kipvam-wget-1.25.0"
           }
         }
       }

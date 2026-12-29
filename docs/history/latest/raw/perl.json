@@ -1,21 +1,21 @@
 {
-  "Mean": "69.86647582014001s",
-  "Max": "71.05219115314s",
+  "Mean": "71.90176190143333s",
+  "Max": "73.1511499941s",
   "Target": "perl",
-  "Stddev": "1.0830554733474989s",
+  "Stddev": "1.1663880472717567s",
   "Version": "5.42.3",
   "Language": "Perl",
-  "UserTime": "69.40983193333332s",
-  "SystemTime": "0.13761912s",
-  "Median": "69.61795595314s",
+  "UserTime": "71.64632562000001s",
+  "SystemTime": "0.04076625333333333s",
+  "Median": "71.7126515121s",
   "Command": "perl leibniz.pl",
   "TimesPerRun": [
-    69.61795595314,
-    71.05219115314,
-    68.92928035414
+    73.1511499941,
+    70.8414841981,
+    71.7126515121
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "68.92928035414s",
+  "Min": "70.84148419810001s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "fa443a7836439020ff736ccae25892fd68b6bfe84d2dd683cb666af6dd1f0b5c"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "33a9bedb0ab2483989e4c608d0e2c50c",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "686567eaf09e4d318e2d014ed376e9d2",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",
@@ -168,8 +168,8 @@
         }
       },
       "perl@5.42.3": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#perl",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#perl",
         "source": "devbox-search",
         "version": "5.42.3",
         "systems": {
@@ -177,58 +177,58 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/y4bisy7n724q3qdb5j1pwyy49npylfx6-perl-5.42.3",
+                "path": "/nix/store/5zxhkl6kqlvb0arypsg57p6h6z8x97fh-perl-5.42.3",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/6wwmj730fh62i6qa16kyakl5c308l1xp-perl-5.42.3-man",
+                "path": "/nix/store/s7qh43n1zys2ss334imqdj5f9h2rjn45-perl-5.42.3-man",
                 "default": true
               },
               {
                 "name": "devdoc",
-                "path": "/nix/store/6anfdyzpax9ax3vhqfp2i7qlc37x6s8i-perl-5.42.3-devdoc"
+                "path": "/nix/store/mmz0csmf4fj62m4s191gbapdgibbjhnn-perl-5.42.3-devdoc"
               }
             ],
-            "store_path": "/nix/store/y4bisy7n724q3qdb5j1pwyy49npylfx6-perl-5.42.3"
+            "store_path": "/nix/store/5zxhkl6kqlvb0arypsg57p6h6z8x97fh-perl-5.42.3"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/w3qi06m4lfxdv47xn3q91wh4ab56jhyn-perl-5.42.3",
+                "path": "/nix/store/xgn9rx8mcm10y5yd0lz1h0d7rzv93l6a-perl-5.42.3",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/g91k6iqazz6mf65jkv9ppi1kl8p0bili-perl-5.42.3-man",
+                "path": "/nix/store/x1rky657m3jzb5zg5lhj8dzzw870dis0-perl-5.42.3-man",
                 "default": true
               },
               {
                 "name": "devdoc",
-                "path": "/nix/store/rjgg5qp6y2w7zh5sc323xd4blnz4f2wc-perl-5.42.3-devdoc"
+                "path": "/nix/store/s32sq4g4p7v37fwwc1h74ys6yrmxbc74-perl-5.42.3-devdoc"
               }
             ],
-            "store_path": "/nix/store/w3qi06m4lfxdv47xn3q91wh4ab56jhyn-perl-5.42.3"
+            "store_path": "/nix/store/xgn9rx8mcm10y5yd0lz1h0d7rzv93l6a-perl-5.42.3"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/2l3v5hxlckyisq7q10mjyn8sm1wyn5aj-perl-5.42.3",
+                "path": "/nix/store/ymif46nghr0qmdzalr4zg9qlkf00a4pp-perl-5.42.3",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/1b2jh0529h666045p5ghlhwahdphy0nq-perl-5.42.3-man",
+                "path": "/nix/store/1999f68sxink0icpdn5ckcbwqpy2bkr0-perl-5.42.3-man",
                 "default": true
               },
               {
                 "name": "devdoc",
-                "path": "/nix/store/0ildi35mlhdqz0frzwfhm01i6w2hph53-perl-5.42.3-devdoc"
+                "path": "/nix/store/4v2kbykvq4kkzmd1ivhfx8afcxc8x9rp-perl-5.42.3-devdoc"
               }
             ],
-            "store_path": "/nix/store/2l3v5hxlckyisq7q10mjyn8sm1wyn5aj-perl-5.42.3"
+            "store_path": "/nix/store/ymif46nghr0qmdzalr4zg9qlkf00a4pp-perl-5.42.3"
           }
         }
       }

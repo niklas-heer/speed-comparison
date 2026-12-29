@@ -1,21 +1,21 @@
 {
-  "Mean": "4.723503702826666s",
-  "Max": "4.76935500016s",
+  "Mean": "5.017070326653333s",
+  "Max": "5.12373530432s",
   "Target": "php",
-  "Stddev": "0.07940989783381094s",
+  "Stddev": "0.13078633000141185s",
   "Version": "8.5.11",
   "Language": "PHP",
-  "UserTime": "4.676794180000001s",
-  "SystemTime": "0.029435939999999997s",
-  "Median": "4.76934705716s",
+  "UserTime": "4.9695883s",
+  "SystemTime": "0.03504616666666666s",
+  "Median": "5.05632293932s",
   "Command": "php -dopcache.enable_cli=1 -dopcache.jit=1255 -dopcache.jit_buffer_size=64M leibniz.php",
   "TimesPerRun": [
-    4.63180905116,
-    4.76935500016,
-    4.76934705716
+    4.87115273632,
+    5.12373530432,
+    5.05632293932
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "4.63180905116s",
+  "Min": "4.87115273632s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "5e4322cf38e584880a9645888081fe64e48fd9b7a662c74567fa980c6e95b775"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "f37d75eefed145d9a32309a6d3beb23e",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "6bbdb08cbb794170b432bf3605164452",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

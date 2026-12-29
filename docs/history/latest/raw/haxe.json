@@ -1,21 +1,21 @@
 {
-  "Mean": "1.14382836542s",
-  "Max": "1.14923889642s",
+  "Mean": "1.1832531558533332s",
+  "Max": "1.19815193452s",
   "Target": "haxe",
-  "Stddev": "0.005360969093897712s",
+  "Stddev": "0.012906474595482035s",
   "Version": "4.3.7",
   "Language": "Haxe",
-  "UserTime": "1.1330949466666667s",
-  "SystemTime": "0.0020720400000000003s",
-  "Median": "1.14372782742s",
+  "UserTime": "1.1746151733333334s",
+  "SystemTime": "0.002197186666666667s",
+  "Median": "1.17611502552s",
   "Command": "./out/Leibniz",
   "TimesPerRun": [
-    1.13851837242,
-    1.14923889642,
-    1.14372782742
+    1.19815193452,
+    1.17549250752,
+    1.17611502552
   ],
   "Accuracy": 9.49639353987506,
-  "Min": "1.13851837242s",
+  "Min": "1.17549250752s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "7145e8d7d9960bec38e5208721e2a0653c9e1dcbf5efc2b3f14f3a1e09fcf4ee"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "e04cfde5a57c4685acc2474c59654471",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "344e3e684a2540a88461bc160c26ae55",
   "ExecutionAdapter": "native",
   "NixSetup": "mkdir -p /tmp/haxelib && haxelib setup /tmp/haxelib && haxelib install hxcpp 4.3.2",
   "Tooling": {
@@ -79,8 +79,8 @@
     "lockfile_version": "1",
     "packages": {
       "gcc@16.2.0": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gcc",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#gcc",
         "source": "devbox-search",
         "version": "16.2.0",
         "systems": {
@@ -88,68 +88,68 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/0xj0g388jnlnpn4fxs2wrrkb037n95p9-gcc-wrapper-16.2.0",
+                "path": "/nix/store/wnf1pv25zc5zliysqbmww7z65n0acgz6-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/b75a147agpmd1i9bdjplk0n5z3hqg4xj-gcc-wrapper-16.2.0-man",
+                "path": "/nix/store/nq2vri65kn29nk72zdb935bh5hrmpj86-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/7dpfgccvbrbzyv5iyamgaac5iqnry8d3-gcc-wrapper-16.2.0-info"
+                "path": "/nix/store/x8gh9rirm9i6xpa6gw78brsfimnm644l-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/0xj0g388jnlnpn4fxs2wrrkb037n95p9-gcc-wrapper-16.2.0"
+            "store_path": "/nix/store/wnf1pv25zc5zliysqbmww7z65n0acgz6-gcc-wrapper-16.2.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/wks7h8mxdjc96avlgcl0vp1ydd2sib8r-gcc-wrapper-16.2.0",
+                "path": "/nix/store/zmxqrqiclp8ai7ywxwhp7ch0fgddipqp-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/dyy7sx6v2f1cq5cda7f0c09p61k2cnh4-gcc-wrapper-16.2.0-man",
+                "path": "/nix/store/q7wx0jz023p7bbk4ijjcfv02l8h8wf4n-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/j3dz31r7y3iar94l9wb335yc00sdmf26-gcc-wrapper-16.2.0-info"
+                "path": "/nix/store/kpmq615npzs23pr057vi95y61b1n20in-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/wks7h8mxdjc96avlgcl0vp1ydd2sib8r-gcc-wrapper-16.2.0"
+            "store_path": "/nix/store/zmxqrqiclp8ai7ywxwhp7ch0fgddipqp-gcc-wrapper-16.2.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0",
+                "path": "/nix/store/xpr2di452kmp3a60inpzr51drpfd9gxw-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/9ajaryv0602cskpgsa061l9kgzyrkl1r-gcc-wrapper-16.2.0-man",
+                "path": "/nix/store/6m6a8lbmhqvzxd03m6mwlx4q4mg320wc-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/qgjn12ns6ijaa6235yswn94j9spjpnq9-gcc-wrapper-16.2.0-info"
+                "path": "/nix/store/ca7py89q9l9v6mvbh7z41vzbjrm8875h-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0"
+            "store_path": "/nix/store/xpr2di452kmp3a60inpzr51drpfd9gxw-gcc-wrapper-16.2.0"
           }
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "haxe@4.3.7": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#haxe",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#haxe",
         "source": "devbox-search",
         "version": "4.3.7",
         "systems": {
@@ -157,21 +157,21 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/3qmvl3f4isa705dsxpfnl5bz0fkcc3gf-haxe-4.3.7",
+                "path": "/nix/store/9vbfbbw8z01vnrg6im1cb5qyk03r66c3-haxe-4.3.7",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/3qmvl3f4isa705dsxpfnl5bz0fkcc3gf-haxe-4.3.7"
+            "store_path": "/nix/store/9vbfbbw8z01vnrg6im1cb5qyk03r66c3-haxe-4.3.7"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7wxddm6bnliglw5hbx8qqrqn2swsr0m6-haxe-4.3.7",
+                "path": "/nix/store/7r90053lpwv9nnvxp3vpgkgjhwrhmi17-haxe-4.3.7",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7wxddm6bnliglw5hbx8qqrqn2swsr0m6-haxe-4.3.7"
+            "store_path": "/nix/store/7r90053lpwv9nnvxp3vpgkgjhwrhmi17-haxe-4.3.7"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -187,11 +187,11 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/5fgkw4zy8gyvyj9amfcimbf3npzrhnzq-haxe-4.3.7",
+                "path": "/nix/store/xvprwm1jq57rzblck3xscphxwh6k23yc-haxe-4.3.7",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/5fgkw4zy8gyvyj9amfcimbf3npzrhnzq-haxe-4.3.7"
+            "store_path": "/nix/store/xvprwm1jq57rzblck3xscphxwh6k23yc-haxe-4.3.7"
           }
         }
       },

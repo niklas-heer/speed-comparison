@@ -1,21 +1,21 @@
 {
-  "Mean": "0.6268087910000001s",
-  "Max": "0.6317056870000001s",
+  "Mean": "0.6439589603533333s",
+  "Max": "0.6451076910200001s",
   "Target": "rust-fastmath",
-  "Stddev": "0.004748231490904358s",
+  "Stddev": "0.001026886832367314s",
   "Version": "1.98.1",
   "Language": "Rust (fast-math)",
-  "UserTime": "0.61879974s",
-  "SystemTime": "0.005805460000000001s",
-  "Median": "0.6264959950000001s",
+  "UserTime": "0.64192986s",
+  "SystemTime": "0.0011143000000000001s",
+  "Median": "0.6436391730200001s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.6317056870000001,
-    0.6222246910000001,
-    0.6264959950000001
+    0.64313001702,
+    0.6451076910200001,
+    0.6436391730200001
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "0.6222246910000001s",
+  "Min": "0.6431300170200001s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "3db53dd8b09ae9fbd456daf478882518dc20b4b835fb41cfe98fa71d54688fce"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "74422ea09b07404488181642073d6a88",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "76b5e08b87624ffebfebd283b182da7c",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

@@ -1,21 +1,21 @@
 {
-  "Mean": "963.3639253234466s",
-  "Max": "967.13921769678s",
+  "Mean": "988.8177783544734s",
+  "Max": "993.1473591011401s",
   "Target": "octave",
-  "Stddev": "3.2720746917762766s",
+  "Stddev": "5.977104778387054s",
   "Version": "11.3.0",
   "Language": "Octave",
-  "UserTime": "959.7354613799999s",
-  "SystemTime": "0.7479306533333333s",
-  "Median": "961.60608056378s",
+  "UserTime": "985.2746512666666s",
+  "SystemTime": "0.5299543866666666s",
+  "Median": "991.30775214814s",
   "Command": "octave leibniz_octave.m",
   "TimesPerRun": [
-    961.60608056378,
-    967.13921769678,
-    961.34647770978
+    981.99822381414,
+    991.30775214814,
+    993.1473591011401
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "961.3464777097799s",
+  "Min": "981.99822381414s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "72c35e2c56a706639aba9696e004a9a71887d51520dfe6016412f19f5f39a026"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "ca45afa8b7244c438baf546f7ce104a9",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "098f2ffc5e7d4e26979f7674274331b8",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",
@@ -168,8 +168,8 @@
         }
       },
       "octave@11.3.0": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#octave",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#octave",
         "source": "devbox-search",
         "version": "11.3.0",
         "systems": {
@@ -177,21 +177,21 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/w1i0s7y5miq7nc5gy97l1bbs9c9lg4ns-octave-11.3.0",
+                "path": "/nix/store/1q0bs343cwxq8xvp3cxgi70ycsrgb1bs-octave-11.3.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/w1i0s7y5miq7nc5gy97l1bbs9c9lg4ns-octave-11.3.0"
+            "store_path": "/nix/store/1q0bs343cwxq8xvp3cxgi70ycsrgb1bs-octave-11.3.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/lr184pj0gdv1wam3ikkynrl20n8swwjg-octave-11.3.0",
+                "path": "/nix/store/9fqiq1697049d86wk8vjazhwhx2ii6dn-octave-11.3.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/lr184pj0gdv1wam3ikkynrl20n8swwjg-octave-11.3.0"
+            "store_path": "/nix/store/9fqiq1697049d86wk8vjazhwhx2ii6dn-octave-11.3.0"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -207,11 +207,11 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/4nn2h0v52lf3nzgismrs1y80nlljwjvf-octave-11.3.0",
+                "path": "/nix/store/qjhbr40avxs7vxj7ysgh42q4qkj4mc3w-octave-11.3.0",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/4nn2h0v52lf3nzgismrs1y80nlljwjvf-octave-11.3.0"
+            "store_path": "/nix/store/qjhbr40avxs7vxj7ysgh42q4qkj4mc3w-octave-11.3.0"
           }
         }
       }

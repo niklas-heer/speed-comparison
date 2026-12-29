@@ -1,21 +1,21 @@
 {
-  "Mean": "1.2452669924466664s",
-  "Max": "1.2910129747799999s",
+  "Mean": "1.2854510939200001s",
+  "Max": "1.30485423692s",
   "Target": "pypy",
-  "Stddev": "0.03992809205692487s",
+  "Stddev": "0.0187442310045026s",
   "Version": "3.11.13",
   "Language": "Python (PyPy)",
-  "UserTime": "1.2127546066666666s",
-  "SystemTime": "0.025780926666666665s",
-  "Median": "1.22736706478s",
+  "UserTime": "1.2613337066666668s",
+  "SystemTime": "0.017750366666666666s",
+  "Median": "1.28405522692s",
   "Command": "pypy3 leibniz.py",
   "TimesPerRun": [
-    1.22736706478,
-    1.2174209377799998,
-    1.2910129747799999
+    1.26744381792,
+    1.30485423692,
+    1.28405522692
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.2174209377799998s",
+  "Min": "1.26744381792s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "998abdf9f6b184c34906126a088d66c1c362607e57f0080d1b9e5e734cff36e0"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "bce6a66e96d84379a71ae3597c7c74e4",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "0f79f030212840d38bf8407127aec169",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",
@@ -168,8 +168,8 @@
         }
       },
       "pypy3@7.3.20": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#pypy3",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#pypy3",
         "source": "devbox-search",
         "version": "7.3.20",
         "systems": {
@@ -177,21 +177,21 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/7yrmmrlv8bq9xj58caql63m2q2malvx4-pypy3.11-7.3.20",
+                "path": "/nix/store/vaa0bqxd0667zj0g4r583xby6bqwpzjj-pypy3.11-7.3.20",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/7yrmmrlv8bq9xj58caql63m2q2malvx4-pypy3.11-7.3.20"
+            "store_path": "/nix/store/vaa0bqxd0667zj0g4r583xby6bqwpzjj-pypy3.11-7.3.20"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vhq1jadjwvpqpnkr5ixgq9rrn7imbngs-pypy3.11-7.3.20",
+                "path": "/nix/store/jmr3770hxr8aw8d26zy99vq7r6fwwwd9-pypy3.11-7.3.20",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/vhq1jadjwvpqpnkr5ixgq9rrn7imbngs-pypy3.11-7.3.20"
+            "store_path": "/nix/store/jmr3770hxr8aw8d26zy99vq7r6fwwwd9-pypy3.11-7.3.20"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -207,11 +207,11 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/mkqmf0l2sayjnxy41dv93f07389cf0lk-pypy3.11-7.3.20",
+                "path": "/nix/store/n1arsxbyg2bms6kds84if3za7f93sfw7-pypy3.11-7.3.20",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/mkqmf0l2sayjnxy41dv93f07389cf0lk-pypy3.11-7.3.20"
+            "store_path": "/nix/store/n1arsxbyg2bms6kds84if3za7f93sfw7-pypy3.11-7.3.20"
           }
         }
       }

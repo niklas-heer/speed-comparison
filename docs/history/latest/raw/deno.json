@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1540315433266666s",
-  "Max": "1.16730404666s",
+  "Mean": "1.1799708241533335s",
+  "Max": "1.1946926098200001s",
   "Target": "deno",
-  "Stddev": "0.011847911198026894s",
+  "Stddev": "0.012790268569733646s",
   "Version": "2.9.7",
   "Language": "Deno (TypeScript)",
-  "UserTime": "1.1324207533333333s",
-  "SystemTime": "0.01768634s",
-  "Median": "1.15026818066s",
+  "UserTime": "1.1624961933333333s",
+  "SystemTime": "0.011504313333333334s",
+  "Median": "1.17363107782s",
   "Command": "deno run --allow-read leibniz.ts",
   "TimesPerRun": [
-    1.16730404666,
-    1.15026818066,
-    1.1445224026599998
+    1.1946926098200001,
+    1.1715887848200002,
+    1.17363107782
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.1445224026599998s",
+  "Min": "1.1715887848200002s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "60eeefe9e58cbc23efc0e78370db6c151f663c8e605e33009681e126f082149d"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "f32c465cc01e4466b15740be778ac2d7",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "5040ca25842c455ea0cc508c6be8f156",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -140,8 +140,8 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

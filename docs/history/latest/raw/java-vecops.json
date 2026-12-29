@@ -1,21 +1,21 @@
 {
-  "Mean": "0.33773899108666666s",
-  "Max": "0.34641801842000003s",
+  "Mean": "0.3559768699533334s",
+  "Max": "0.36085122862s",
   "Target": "java-vecops",
-  "Stddev": "0.013386916357726467s",
+  "Stddev": "0.005445902079460961s",
   "Version": "openjdk version \"25\" 2025-09-16",
   "Language": "Java (Vec Ops)",
-  "UserTime": "0.4129206333333333s",
-  "SystemTime": "0.05840710666666666s",
-  "Median": "0.34447717542s",
+  "UserTime": "0.43332785999999995s",
+  "SystemTime": "0.06908074666666665s",
+  "Median": "0.35698037662000004s",
   "Command": "java --add-modules jdk.incubator.vector leibnizVecOps",
   "TimesPerRun": [
-    0.32232177942,
-    0.34447717542,
-    0.34641801842000003
+    0.35698037662000004,
+    0.36085122862,
+    0.35009900462000004
   ],
   "Accuracy": 9.498579822255827,
-  "Min": "0.32232177942s",
+  "Min": "0.35009900462000004s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "63857802e452959fa6d57b7f95cb8cc251faa45ebdd48aedb94cacae4df82ff2"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "57e3a413e21f407eb53bb1b658ba7411",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "b0242a327e954a29906d552bd1cf3b50",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",
