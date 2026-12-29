@@ -1,21 +1,21 @@
 {
-  "Mean": "11.3364100083s",
-  "Max": "11.5130481483s",
+  "Mean": "11.090190656466666s",
+  "Max": "11.1784901258s",
   "Target": "erlang",
-  "Stddev": "0.18047812269361282s",
+  "Stddev": "0.07985357558317371s",
   "Version": "28",
   "Language": "Erlang",
-  "UserTime": "11.289223326666667s",
-  "SystemTime": "0.11751962666666665s",
-  "Median": "11.3438592963s",
+  "UserTime": "11.068787513333334s",
+  "SystemTime": "0.08580465333333333s",
+  "Median": "11.0690408418s",
   "Command": "erl -noshell -s leibniz main -s init stop",
   "TimesPerRun": [
-    11.5130481483,
-    11.3438592963,
-    11.1523225803
+    11.1784901258,
+    11.0230410018,
+    11.0690408418
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "11.1523225803s",
+  "Min": "11.0230410018s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "526421089b0e31cdfdad9d3ffccca2f409280061e436f3101c4adcfc8a45bfe6"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "0f6074a201df4d8cbe0e381f7963a532",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "782ef1bf9cd9419e9a53dfd3e49498ac",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

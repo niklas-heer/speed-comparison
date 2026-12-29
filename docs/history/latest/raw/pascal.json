@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1621058304666667s",
-  "Max": "1.1784687448000002s",
+  "Mean": "1.13205169034s",
+  "Max": "1.14150818434s",
   "Target": "pascal",
-  "Stddev": "0.015073611527980904s",
+  "Stddev": "0.009000389886147616s",
   "Version": "3.2.2",
   "Language": "Pascal (FPC)",
-  "UserTime": "1.1479715066666667s",
-  "SystemTime": "0.006639213333333334s",
-  "Median": "1.1590629568000002s",
+  "UserTime": "1.1181109266666667s",
+  "SystemTime": "0.004593566666666667s",
+  "Median": "1.13105681434s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.1487857898,
-    1.1590629568000002,
-    1.1784687448000002
+    1.13105681434,
+    1.14150818434,
+    1.1235900723399999
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.1487857898s",
+  "Min": "1.1235900723399999s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "70dd293c75c59f0d3d34f493f7ee33f8159988d667c33e29d1344c4c5cdeafc2"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "b9cf0cca58a5455d8f324e31dec21366",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "41f7f90e550f44e9bdd69af355061471",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

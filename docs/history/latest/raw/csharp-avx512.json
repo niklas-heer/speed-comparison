@@ -1,21 +1,21 @@
 {
-  "Mean": "0.12615227228s",
-  "Max": "0.12693219728s",
+  "Mean": "0.12216028181333334s",
+  "Max": "0.12796568248s",
   "Target": "csharp-avx512",
-  "Stddev": "0.0006934725184540421s",
+  "Stddev": "0.0050327971214863595s",
   "Version": "10.0.401",
   "Language": "C# (AVX-512)",
-  "UserTime": "0.11091003999999999s",
-  "SystemTime": "0.012452453333333334s",
-  "Median": "0.12591944627999999s",
+  "UserTime": "0.10540783333333333s",
+  "SystemTime": "0.013504633333333333s",
+  "Median": "0.11948570248s",
   "Command": "./out/leibniz",
   "TimesPerRun": [
-    0.12693219728,
-    0.12560517328,
-    0.12591944627999999
+    0.12796568248,
+    0.11902946048,
+    0.11948570248
   ],
   "Accuracy": 10.07722188025924,
-  "Min": "0.12560517328s",
+  "Min": "0.11902946048s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "801c6113fe22e80f663b43bb77246f630c2086af5d30db24d4e1bef84ec112a9"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "134be138589e4410bfa119e5a222f5e6",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "a3a33f92a02b4313be1abd522ccb4066",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

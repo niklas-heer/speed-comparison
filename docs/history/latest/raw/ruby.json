@@ -1,21 +1,21 @@
 {
-  "Mean": "11.172155794166665s",
-  "Max": "11.3875794855s",
+  "Mean": "12.010277124540002s",
+  "Max": "13.39663565854s",
   "Target": "ruby",
-  "Stddev": "0.18694470611759556s",
+  "Stddev": "1.2452507411483145s",
   "Version": "4.0.7",
   "Language": "Ruby",
-  "UserTime": "11.057556646666667s",
-  "SystemTime": "0.04990150000000001s",
-  "Median": "11.076393762499999s",
+  "UserTime": "11.9579741s",
+  "SystemTime": "0.01239289333333333s",
+  "Median": "11.64748690054s",
   "Command": "ruby --yjit --yjit-call-threshold=1 leibniz.rb",
   "TimesPerRun": [
-    11.0524941345,
-    11.076393762499999,
-    11.3875794855
+    10.98670881454,
+    11.64748690054,
+    13.39663565854
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "11.0524941345s",
+  "Min": "10.98670881454s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "fe6e8bd45c027730c433706df67be3f7382e458919b299827e24341e970b9c6f"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "4949d08f2a8d441db0bedaf67ba0a98b",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "aad134d4712b46aa9a2dc2ef5ba34670",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

@@ -1,21 +1,21 @@
 {
-  "Mean": "0.15676742862666668s",
-  "Max": "0.16083189696s",
+  "Mean": "0.15589704004666669s",
+  "Max": "0.15910734737999999s",
   "Target": "objc",
-  "Stddev": "0.004032273618006639s",
+  "Stddev": "0.0028159942579906415s",
   "Version": "22.1.8",
   "Language": "Objective-C",
-  "UserTime": "0.14580426666666665s",
-  "SystemTime": "0.008078746666666666s",
-  "Median": "0.15670224896s",
+  "UserTime": "0.14931037333333333s",
+  "SystemTime": "0.00576502s",
+  "Median": "0.15473940038s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.16083189696,
-    0.15670224896,
-    0.15276813996
+    0.15473940038,
+    0.15384437238,
+    0.15910734737999999
   ],
   "Accuracy": 9.496992149415638,
-  "Min": "0.15276813996s",
+  "Min": "0.15384437238s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -47,9 +47,9 @@
       "sha256": "5f50ca5803d063c2c1992b1a265f4afc482a8cbaf50f66dd78e35bfc019a548a"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "3557865905f24ce68ae2baac5d948316",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "e76002b5701343088a389d6f56e41a50",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

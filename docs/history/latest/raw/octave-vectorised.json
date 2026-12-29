@@ -1,21 +1,21 @@
 {
-  "Mean": "9.85717980732s",
-  "Max": "9.905066360319999s",
+  "Mean": "9.769924067s",
+  "Max": "9.839843017s",
   "Target": "octave-vectorised",
-  "Stddev": "0.04312230070438413s",
+  "Stddev": "0.07390191269567241s",
   "Version": "11.3.0",
   "Language": "Octave (Vectorised)",
-  "UserTime": "3.81983222s",
-  "SystemTime": "5.996574306666666s",
-  "Median": "9.84505564032s",
+  "UserTime": "3.6944367533333335s",
+  "SystemTime": "6.007321219999999s",
+  "Median": "9.777332009s",
   "Command": "octave leibniz_octave_vectorised.m",
   "TimesPerRun": [
-    9.90506636032,
-    9.84505564032,
-    9.82141742132
+    9.692597175,
+    9.777332009,
+    9.839843017
   ],
   "Accuracy": 9.497143899969597,
-  "Min": "9.82141742132s",
+  "Min": "9.692597175s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "c1193d379cb56652fe64638f53cd92ab841e1161f19bf7387e2e35dc62bdf465"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "c96cd963393f4e65851cbfbc59dc7408",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "95c4eecddee847b89146b9a4c6aec83a",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

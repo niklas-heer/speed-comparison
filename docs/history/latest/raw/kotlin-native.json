@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1349302812666666s",
-  "Max": "1.1392868996s",
+  "Mean": "1.1676768542666667s",
+  "Max": "1.1832055746s",
   "Target": "kotlin-native",
-  "Stddev": "0.005692620634694841s",
+  "Stddev": "0.015953054775075016s",
   "Version": "2.2.21",
   "Language": "Kotlin (Native)",
-  "UserTime": "1.1254435266666665s",
-  "SystemTime": "0.0035613066666666665s",
-  "Median": "1.1370146986s",
+  "UserTime": "1.1541855400000003s",
+  "SystemTime": "0.003409866666666667s",
+  "Median": "1.1684941076s",
   "Command": "./leibniz.kexe",
   "TimesPerRun": [
-    1.1370146986,
-    1.1392868996,
-    1.1284892456000002
+    1.1513308806,
+    1.1684941076,
+    1.1832055746
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.1284892456000002s",
+  "Min": "1.1513308806s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "318e741f279f8a7ae98da60c34b4c03286963f405cd19a4a996d936846c63134"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "2aa99157a2e94798b04e1bbfee2c550e",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "476ab02717954a4a8daef28912ec7d21",
   "ExecutionAdapter": "native",
   "NixSetup": "curl --fail --location --retry 3 https://download.jetbrains.com/kotlin/native/libffi-3.2.1-2-linux-x86-64.tar.gz -o /tmp/kotlin-libffi.tar.gz; echo '9d817bbca098a2fa0f1d5a8b9e57674c30d100bb4c6aeceff18d8acc5b9f382c  /tmp/kotlin-libffi.tar.gz' | sha256sum -c -; tar -xf /tmp/kotlin-libffi.tar.gz -C /tmp; KOTLIN_ROOT=$(dirname $(readlink -f $(command -v kotlinc-native)))/..; mkdir -p /tmp/kotlin-home/klib/cache; for kotlin_entry in \"$KOTLIN_ROOT\"/*; do test \"$(basename $kotlin_entry)\" = klib || ln -sf \"$kotlin_entry\" /tmp/kotlin-home/; done; for kotlin_entry in \"$KOTLIN_ROOT\"/klib/*; do test \"$(basename $kotlin_entry)\" = cache || ln -sf \"$kotlin_entry\" /tmp/kotlin-home/klib/; done",
   "Tooling": {

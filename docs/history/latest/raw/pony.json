@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1776337382266666s",
-  "Max": "1.1893895085600001s",
+  "Mean": "1.1487101312799999s",
+  "Max": "1.15558529228s",
   "Target": "pony",
-  "Stddev": "0.010449100129511975s",
+  "Stddev": "0.006885396220986266s",
   "Version": "0.68.0",
   "Language": "Pony",
-  "UserTime": "1.2251504066666665s",
-  "SystemTime": "0.02742716666666667s",
-  "Median": "1.17410853056s",
+  "UserTime": "1.2161962533333333s",
+  "SystemTime": "0.01895698s",
+  "Median": "1.14873055628s",
   "Command": "./out/leibniz",
   "TimesPerRun": [
-    1.16940317556,
-    1.1893895085600001,
-    1.17410853056
+    1.14873055628,
+    1.15558529228,
+    1.14181454528
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.16940317556s",
+  "Min": "1.14181454528s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "1cd135d5656253323a27427bed13899b28fb9b1a530e8c4fc9df1673765bdca4"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "ba884e0847ec4a04a34f5fd2a3ff2b83",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "9b3ca1916c4d45499432ff8ea7844d9e",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

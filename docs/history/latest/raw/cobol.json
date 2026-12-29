@@ -1,21 +1,21 @@
 {
-  "Mean": "110.93451949207333s",
-  "Max": "111.59711231974s",
+  "Mean": "107.67296020836s",
+  "Max": "107.90336181636s",
   "Target": "cobol",
-  "Stddev": "0.7705929888200624s",
+  "Stddev": "0.2712967630009668s",
   "Version": "3.2.0",
   "Language": "COBOL (GnuCOBOL)",
-  "UserTime": "110.57072512666666s",
-  "SystemTime": "0.04712713333333333s",
-  "Median": "111.11755916774s",
+  "UserTime": "107.36335506s",
+  "SystemTime": "0.027102046666666667s",
+  "Median": "107.74157523036s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    110.08888698874,
-    111.59711231974,
-    111.11755916774
+    107.37394357836,
+    107.74157523036,
+    107.90336181636
   ],
   "Accuracy": 9.497172681006244,
-  "Min": "110.08888698874s",
+  "Min": "107.37394357836s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "d78b4a76f6f26c0b15700529075f0e8fe8a7dadca1c6d6a24d461e60c5119130"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "d52f14bbfcfd451d9ad741fe7b0ae54a",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "966047fe18cd4741a4c18f701a742dc9",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

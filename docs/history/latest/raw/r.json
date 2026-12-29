@@ -1,21 +1,21 @@
 {
-  "Mean": "4.3362438179s",
-  "Max": "4.3847959719s",
+  "Mean": "4.217686202306666s",
+  "Max": "4.26687175064s",
   "Target": "r",
-  "Stddev": "0.043140279574797276s",
+  "Stddev": "0.04895910225175426s",
   "Version": "4.6.1",
   "Language": "R",
-  "UserTime": "3.749530186666666s",
-  "SystemTime": "0.5665255533333333s",
-  "Median": "4.3216165739s",
+  "UserTime": "3.6275343133333333s",
+  "SystemTime": "0.5639419733333333s",
+  "Median": "4.217230123639999s",
   "Command": "Rscript leibniz.r",
   "TimesPerRun": [
-    4.3847959719,
-    4.3216165739,
-    4.3023189079
+    4.217230123639999,
+    4.16895673264,
+    4.26687175064
   ],
   "Accuracy": 9.49714874716852,
-  "Min": "4.3023189079s",
+  "Min": "4.16895673264s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "ce5d5e3cf2b38e30554221aa6d39f19bfc4c0cd8cfc832eb78f41e8f75e5c4b1"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "bc97eb0d82e64da2b441403e7e5a7bb1",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "84656ebff96745d4b992766cc7efdf19",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

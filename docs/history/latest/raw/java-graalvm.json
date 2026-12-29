@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1398972798133333s",
-  "Max": "1.14830375648s",
+  "Mean": "1.1372813984266665s",
+  "Max": "1.1412228867599998s",
   "Target": "java-graalvm",
-  "Stddev": "0.008249258425697702s",
+  "Stddev": "0.004955366141751063s",
   "Version": "25.0.4",
   "Language": "Java (GraalVM)",
-  "UserTime": "1.1322129133333332s",
-  "SystemTime": "0.0034388799999999996s",
-  "Median": "1.13957329748s",
+  "UserTime": "1.1273764066666665s",
+  "SystemTime": "0.004654726666666666s",
+  "Median": "1.13890288976s",
   "Command": "./leibniz-native",
   "TimesPerRun": [
-    1.14830375648,
-    1.13957329748,
-    1.13181478548
+    1.13890288976,
+    1.1412228867599998,
+    1.1317184187599998
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.13181478548s",
+  "Min": "1.1317184187599998s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "f4c4f20ef0d3dea62af830cd49886c1b69c72df61797dfb94f850198d5962fcf"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "d835c4468f93477bb7be8989d5be7216",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "0507783ad47c420ea20a4559767d2b39",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

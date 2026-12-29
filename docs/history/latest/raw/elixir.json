@@ -1,21 +1,21 @@
 {
-  "Mean": "10.537857675473333s",
-  "Max": "10.760525961139999s",
+  "Mean": "10.386184269793334s",
+  "Max": "10.65568507346s",
   "Target": "elixir",
-  "Stddev": "0.20208577165608746s",
+  "Stddev": "0.23452766728005384s",
   "Version": "1.18.1",
   "Language": "Elixir",
-  "UserTime": "10.58442972s",
-  "SystemTime": "0.1947807s",
-  "Median": "10.48696180714s",
+  "UserTime": "10.454427006666668s",
+  "SystemTime": "0.18970553999999998s",
+  "Median": "10.27446025146s",
   "Command": "elixir leibniz.ex",
   "TimesPerRun": [
-    10.48696180714,
-    10.36608525814,
-    10.760525961139999
+    10.27446025146,
+    10.65568507346,
+    10.22840748446
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "10.36608525814s",
+  "Min": "10.22840748446s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "015a15dc120d3b592fca190170ffd8c621fcde6de325956d664ec0f098858cdb"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "f203b74d025f4e7eaaaf5558ccda4259",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "0c255e304c264b74b2f061e5c717e91c",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

@@ -1,21 +1,21 @@
 {
-  "Mean": "0.18491253447333333s",
-  "Max": "0.18836080414s",
+  "Mean": "0.18853823772s",
+  "Max": "0.19287292572s",
   "Target": "csharp-simd",
-  "Stddev": "0.0031850525693263346s",
+  "Stddev": "0.0048150091212101585s",
   "Version": "10.0.401",
   "Language": "C# (SIMD)",
-  "UserTime": "0.16721386000000002s",
-  "SystemTime": "0.013819733333333334s",
-  "Median": "0.18429593614s",
+  "UserTime": "0.16960302000000002s",
+  "SystemTime": "0.016107306666666668s",
+  "Median": "0.18938621672s",
   "Command": "./out/leibniz",
   "TimesPerRun": [
-    0.18836080414,
-    0.18429593614,
-    0.18208086314000002
+    0.18938621672,
+    0.19287292572,
+    0.18335557072
   ],
   "Accuracy": 9.494634873481123,
-  "Min": "0.18208086314000002s",
+  "Min": "0.18335557072s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "7d5bc67ffad3b4f6f366808dad36baefb4c17e6f54e9445eac91de9e4ac67d29"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "49d6f95e79624557bbb5e11c6086293d",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "b3fcdd6c7c9340d38ca765488937010f",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

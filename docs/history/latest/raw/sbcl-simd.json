@@ -1,21 +1,21 @@
 {
-  "Mean": "0.2975329569066667s",
-  "Max": "0.30132684424s",
+  "Mean": "0.3055131214466667s",
+  "Max": "0.30766750678000004s",
   "Target": "sbcl-simd",
-  "Stddev": "0.0035072343431258217s",
+  "Stddev": "0.0020592180062796524s",
   "Version": "2.6.8",
   "Language": "Common Lisp (SBCL SIMD)",
-  "UserTime": "0.28536876666666666s",
-  "SystemTime": "0.010063919999999999s",
-  "Median": "0.29686300424s",
+  "UserTime": "0.2926522466666667s",
+  "SystemTime": "0.009677199999999999s",
+  "Median": "0.30530733378s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.30132684424,
-    0.29440902224000004,
-    0.29686300424
+    0.30766750678000004,
+    0.30530733378,
+    0.30356452378000004
   ],
   "Accuracy": 9.4973117657337,
-  "Min": "0.29440902224000004s",
+  "Min": "0.30356452378000004s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "78113907f6789a0f152d72df229000843d9cd3ecc18e7b6e5685433107a6b4e3"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "81a7fea8416c4e0bb8765029d80dede1",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "ba2efa1d9eb34a7d939473546b557ec9",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

@@ -1,21 +1,21 @@
 {
-  "Mean": "17.236457700986666s",
-  "Max": "17.433038538319998s",
+  "Mean": "17.619795407659996s",
+  "Max": "17.79477282066s",
   "Target": "janet",
-  "Stddev": "0.17542445375920163s",
+  "Stddev": "0.19015519362459019s",
   "Version": "1.41.2",
   "Language": "Janet",
-  "UserTime": "17.157979686666668s",
-  "SystemTime": "0.017561386666666665s",
-  "Median": "17.18048417932s",
+  "UserTime": "17.522230026666666s",
+  "SystemTime": "0.024697693333333336s",
+  "Median": "17.64718131266s",
   "Command": "janet leibniz.janet",
   "TimesPerRun": [
-    17.09585038532,
-    17.433038538319998,
-    17.18048417932
+    17.41743208966,
+    17.79477282066,
+    17.64718131266
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "17.09585038532s",
+  "Min": "17.41743208966s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "3d433b296e7c48667fb86264a172a0735e85679d01761acd795b9b5ffe9aef9a"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "d6f3fb4fdc9a43bd898c278096f7ca71",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "cd730961acdd4fa0962b4b8c4b4f5cd8",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

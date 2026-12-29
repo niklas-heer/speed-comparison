@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1218314728933334s",
-  "Max": "1.12468835556s",
+  "Mean": "1.1570687261s",
+  "Max": "1.1678187330999998s",
   "Target": "blood",
-  "Stddev": "0.002741227161569543s",
+  "Stddev": "0.014069637788654754s",
   "Version": "0.0.26",
   "Language": "Blood",
-  "UserTime": "1.11366512s",
-  "SystemTime": "0.0021129333333333336s",
-  "Median": "1.12158328256s",
+  "UserTime": "1.1500179266666668s",
+  "SystemTime": "0.0022777866666666663s",
+  "Median": "1.1622427851s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.11922278056,
-    1.12468835556,
-    1.12158328256
+    1.1411446601,
+    1.1622427851,
+    1.1678187330999998
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.11922278056s",
+  "Min": "1.1411446601s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "a78c3e5d6ef384a20bfaff84bd7149faede11e0f121acf21b037584b1fdd45d9"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "ed21a6cf0d5d4d558dc7626df9330dbc",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "d49c4b52383648b2948139b74cf9e7bc",
   "ExecutionAdapter": "native",
   "NixSetup": "curl --fail --location --retry 3 -o blood.tar.gz https://github.com/anomalyco/blood/releases/download/v0.0.26/blood-0.0.26-linux-x86_64.tar.gz\nprintf '%s  %s\\n' 48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6 blood.tar.gz | sha256sum -c -\nmkdir -p blood-0.0.26-linux-x86_64\ntar -xzf blood.tar.gz -C blood-0.0.26-linux-x86_64",
   "Tooling": {

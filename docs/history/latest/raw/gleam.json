@@ -1,21 +1,21 @@
 {
-  "Mean": "19.186039302626668s",
-  "Max": "19.27971798496s",
+  "Mean": "18.631737542426663s",
+  "Max": "19.176656134759998s",
   "Target": "gleam",
-  "Stddev": "0.1385822184910251s",
+  "Stddev": "0.5735631590765169s",
   "Version": "1.19.0",
   "Language": "Gleam",
-  "UserTime": "19.11736516666667s",
-  "SystemTime": "0.1267109s",
-  "Median": "19.25155324196s",
+  "UserTime": "18.52736464s",
+  "SystemTime": "0.14295242s",
+  "Median": "18.68527286776s",
   "Command": "(cd leibniz_app && erl -noshell -pa build/dev/erlang/*/ebin -eval \"leibniz_app:main(), halt().\")",
   "TimesPerRun": [
-    19.25155324196,
-    19.02684668096,
-    19.27971798496
+    18.68527286776,
+    18.03328362476,
+    19.176656134759998
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "19.02684668096s",
+  "Min": "18.03328362476s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "9dce768af631b8119e90630a559267c8f52290ff4d2ed1627ad24b5b556da475"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "f17f118478d849e59676cb8ff3881863",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "4793eaa25ef440e0a67a29947236db8a",
   "ExecutionAdapter": "native",
   "NixSetup": "gleam new leibniz_app && cd leibniz_app && sed -i 's/\\[dependencies\\]/[dependencies]\\nsimplifile = \"~> 2.0\"/' gleam.toml && gleam deps download",
   "Tooling": {

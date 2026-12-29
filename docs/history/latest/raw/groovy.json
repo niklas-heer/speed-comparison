@@ -1,21 +1,21 @@
 {
-  "Mean": "3.4352342807866663s",
-  "Max": "3.48571785512s",
+  "Mean": "3.628932658706667s",
+  "Max": "3.69907198004s",
   "Target": "groovy",
-  "Stddev": "0.04502701144155002s",
+  "Stddev": "0.06199834547123594s",
   "Version": "5.0.4",
   "Language": "Groovy",
-  "UserTime": "3.4191612133333336s",
-  "SystemTime": "0.039874799999999995s",
-  "Median": "3.42076228012s",
+  "UserTime": "3.6165762066666667s",
+  "SystemTime": "0.04093169333333333s",
+  "Median": "3.60627877604s",
   "Command": "java -cp \".:$(cat .groovy-cp)\" Leibniz",
   "TimesPerRun": [
-    3.39922270712,
-    3.42076228012,
-    3.48571785512
+    3.69907198004,
+    3.58144722004,
+    3.60627877604
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "3.39922270712s",
+  "Min": "3.58144722004s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "8204a992636822d847599b67dab3426c1369ac30276ea5bb7de1bb4614b22627"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "2e145434a60c4f93bc3316141a605fb4",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "ca1d08972532434abb711da8e2d9f639",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

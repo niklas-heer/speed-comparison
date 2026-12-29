@@ -1,21 +1,21 @@
 {
-  "Mean": "0.14626210828s",
-  "Max": "0.14837734528000002s",
+  "Mean": "0.14668993538666666s",
+  "Max": "0.14851056572000002s",
   "Target": "rust-simd",
-  "Stddev": "0.0018319814457458362s",
+  "Stddev": "0.00242170151593717s",
   "Version": "1.98.1",
   "Language": "Rust (SIMD)",
-  "UserTime": "0.14425766666666667s",
-  "SystemTime": "0.0010941666666666665s",
-  "Median": "0.14522652028000002s",
+  "UserTime": "0.14401879999999997s",
+  "SystemTime": "0.002145653333333333s",
+  "Median": "0.14761772172s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.14522652028000002,
-    0.14518245928,
-    0.14837734528000002
+    0.14761772172,
+    0.14851056572000002,
+    0.14394151872
   ],
   "Accuracy": 9.496651887881681,
-  "Min": "0.14518245928s",
+  "Min": "0.14394151872s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "8a35d0b0fc07b596df6ccf5fd8f1a1a006ef01f669a272e992d32e703e4a7f9e"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "ae0b6f245e784daeb76f6d747d1fc995",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "eba1eda2703747fe990743e6c962f639",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

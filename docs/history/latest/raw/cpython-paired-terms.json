@@ -1,21 +1,21 @@
 {
-  "Mean": "37.55756877748001s",
-  "Max": "38.49667675948s",
+  "Mean": "36.766479179373334s",
+  "Max": "37.33394014204s",
   "Target": "cpython-paired-terms",
-  "Stddev": "0.8536139884167655s",
+  "Stddev": "0.5131622834197316s",
   "Version": "3.14.4",
   "Language": "Python (CPython paired terms)",
-  "UserTime": "37.430314939999995s",
-  "SystemTime": "0.0230693s",
-  "Median": "37.347271396480004s",
+  "UserTime": "36.52638774666667s",
+  "SystemTime": "0.07309175999999999s",
+  "Median": "36.630486882039996s",
   "Command": "python3 leibniz_paired.py",
   "TimesPerRun": [
-    38.49667675948,
-    37.347271396480004,
-    36.82875817648
+    37.33394014204,
+    36.33501051404,
+    36.630486882039996
   ],
   "Accuracy": 9.497149807500497,
-  "Min": "36.82875817648s",
+  "Min": "36.33501051404s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "1d33ffbbded00d838762f42d92f9f9c570248ef5645cb923caf0bb7daf813cf8"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "e46f1f743db042feaac31e39ea5dd153",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "5c576010e78f493dba3b1f455f3810a9",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

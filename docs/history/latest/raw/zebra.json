@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1170012842533332s",
-  "Max": "1.12438868992s",
+  "Mean": "1.1562212943933332s",
+  "Max": "1.16591139606s",
   "Target": "zebra",
-  "Stddev": "0.0065471827605861396s",
-  "Version": "0.9.1",
+  "Stddev": "0.008729701918069932s",
+  "Version": "0.9.2",
   "Language": "Zebra",
-  "UserTime": "1.1114038933333334s",
-  "SystemTime": "0.003444213333333333s",
-  "Median": "1.11469872492s",
+  "UserTime": "1.14596162s",
+  "SystemTime": "0.0033725133333333338s",
+  "Median": "1.15378126806s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.11469872492,
-    1.12438868992,
-    1.11191643792
+    1.15378126806,
+    1.16591139606,
+    1.1489712190599999
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.11191643792s",
+  "Min": "1.1489712190599999s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -27,7 +27,7 @@
   "Algorithm": "leibniz-series",
   "Precision": "f64",
   "Rounds": 1000000000,
-  "Compile": "./zebra-0.9.1_zig0.17-linux-x86_64/zebra --release --emit-zig --output-dir zbr-out leibniz.zbr > /dev/null && ./zebra-0.9.1_zig0.17-linux-x86_64/zig/zig build-exe zbr-out/leibniz.zig -OReleaseFast -lc -femit-bin=leibniz",
+  "Compile": "./zebra-0.9.2_zig0.17-linux-x86_64/zebra --release --emit-zig --output-dir zbr-out leibniz.zbr > /dev/null && ./zebra-0.9.2_zig0.17-linux-x86_64/zig/zig build-exe zbr-out/leibniz.zig -OReleaseFast -lc -femit-bin=leibniz",
   "Run": "./leibniz",
   "Nixpkgs": [
     "curl@8.17.0"
@@ -45,11 +45,11 @@
       "sha256": "00af418db4d97ddc5d8c9dedf541ada4ac4785005a15b17e58ef63f58b70b15f"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "b56796326a354a87938cc24cc839e216",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "313be40a7a5443b2b9f2a85241a09bd4",
   "ExecutionAdapter": "native",
-  "NixSetup": "curl --fail --location --retry 3 -o zebra.tar.gz https://github.com/torial/zebra-language/releases/download/v0.9.1_zig0.17/zebra-0.9.1_zig0.17-linux-x86_64.tar.gz\nprintf '%s  %s\\n' f7fac30be60b5a82f85e44ae9ad7ae6b0492298abf02bc811d15a7e24b996b38 zebra.tar.gz | sha256sum -c -\ntar -xzf zebra.tar.gz",
+  "NixSetup": "curl --fail --location --retry 3 -o zebra.tar.gz https://github.com/torial/zebra-language/releases/download/v0.9.2_zig0.17/zebra-0.9.2_zig0.17-linux-x86_64.tar.gz\nprintf '%s  %s\\n' 7b9a696d55dbb662eed6df6fffd8c6731e41f40a91eb9522ea3f1ac5bdddadf7 zebra.tar.gz | sha256sum -c -\ntar -xzf zebra.tar.gz",
   "Tooling": {
     "devbox_image": "jetpackio/devbox:0.23.1@sha256:5aff413c44f7c7dad0b7811aee82709f0914a14fb42fb8051d5e22dfb1501d4a",
     "hyperfine": "1.21.0",

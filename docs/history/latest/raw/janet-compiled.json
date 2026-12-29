@@ -1,21 +1,21 @@
 {
-  "Mean": "14.708959488073333s",
-  "Max": "14.84837821774s",
+  "Mean": "14.487381570946667s",
+  "Max": "14.55450679428s",
   "Target": "janet-compiled",
-  "Stddev": "0.12915436290348423s",
+  "Stddev": "0.06572967881205535s",
   "Version": "1.41.2",
   "Language": "Janet (compiled)",
-  "UserTime": "14.657590926666666s",
-  "SystemTime": "0.006114773333333334s",
-  "Median": "14.68510492474s",
+  "UserTime": "14.423091693333333s",
+  "SystemTime": "0.015123313333333332s",
+  "Median": "14.48449539928s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    14.84837821774,
-    14.59339532174,
-    14.68510492474
+    14.48449539928,
+    14.55450679428,
+    14.42314251928
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "14.59339532174s",
+  "Min": "14.42314251928s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -48,9 +48,9 @@
       "sha256": "8d2b941c87a4940b04121389ae07a8a8d7194b234942a37213c493461fa37bfd"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "ca5101f7f0fb417287ab5cf375aebdf1",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "f184d085dfa34595a2eff3bc1fdbf3e1",
   "ExecutionAdapter": "native",
   "NixSetup": "chmod -R u+w /tmp/jpm-prefix 2>/dev/null || true; rm -rf /tmp/jpm /tmp/janet-modules /tmp/jpm-prefix && mkdir -p /tmp/janet-modules /tmp/jpm-prefix && git clone https://github.com/janet-lang/jpm.git /tmp/jpm && git -C /tmp/jpm checkout --detach 2430dec269f485473502bcdc2049ee332bc63908 && cd /tmp/jpm && JANET_PATH=/tmp/janet-modules JANET_PREFIX=/tmp/jpm-prefix janet bootstrap.janet && mkdir -p /tmp/jpm-prefix/bin /tmp/jpm-prefix/lib /tmp/jpm-prefix/include && cp -r --no-preserve=mode \"$(dirname $(readlink -f $(command -v janet)))/../include/\"* /tmp/jpm-prefix/include/ && ln -sf \"$(command -v janet)\" /tmp/jpm-prefix/bin/janet && ln -sf \"$(dirname $(command -v janet))/../lib/libjanet.a\" /tmp/jpm-prefix/lib/libjanet.a",
   "Tooling": {

@@ -9,18 +9,18 @@
     "libc": "glibc 2.41"
   },
   "environment_variants": 1,
-  "languages": 85,
+  "languages": 86,
   "execution": {
-    "run_id": "speed-comparison-manual-kbnwv",
+    "run_id": "speed-comparison-manual-wtnjf",
     "status": "succeeded",
-    "started_at": "2026-12-29T04:57:50Z",
-    "finished_at": "2026-12-29T08:18:16Z",
-    "elapsed_seconds": 12026.932,
+    "started_at": "2026-12-29T16:59:36Z",
+    "finished_at": "2026-12-29T20:14:27Z",
+    "elapsed_seconds": 11691.447,
     "elapsed_scope": "Argo workflow wall clock from repository checkout through all benchmark target completions (before analysis and publication).",
     "preparation_wall_seconds": null,
     "total_wall_seconds": null,
     "target_phases": null
   },
-  "source_revision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "generated": "2026-12-29 08:19"
+  "source_revision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "generated": "2026-12-29 20:15"
 }

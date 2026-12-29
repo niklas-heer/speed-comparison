@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1484452051s",
-  "Max": "1.1565870431s",
+  "Mean": "1.1964691585066667s",
+  "Max": "1.20580904684s",
   "Target": "go",
-  "Stddev": "0.01180570194127941s",
+  "Stddev": "0.013204716103770092s",
   "Version": "1.27.1",
   "Language": "Go",
-  "UserTime": "1.14488932s",
-  "SystemTime": "0.00249226s",
-  "Median": "1.1538430481s",
+  "UserTime": "1.1871974266666667s",
+  "SystemTime": "0.006774153333333332s",
+  "Median": "1.20223661784s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.1349055241,
-    1.1538430481,
-    1.1565870431
+    1.20580904684,
+    1.20223661784,
+    1.18136181084
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.1349055241s",
+  "Min": "1.18136181084s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "cbd91139fe92220e3ee179f7e0ffc1e02ff9712729e34a930140372473c9098e"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "17e0629be528450ea2275e78fa6ca439",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "115c5d03040d4a25bbb489ae72a42e02",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

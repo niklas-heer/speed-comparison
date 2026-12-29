@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1832531558533332s",
-  "Max": "1.19815193452s",
+  "Mean": "1.1634499395800002s",
+  "Max": "1.16875082958s",
   "Target": "haxe",
-  "Stddev": "0.012906474595482035s",
+  "Stddev": "0.005058399453091703s",
   "Version": "4.3.7",
   "Language": "Haxe",
-  "UserTime": "1.1746151733333334s",
-  "SystemTime": "0.002197186666666667s",
-  "Median": "1.17611502552s",
+  "UserTime": "1.1527891866666664s",
+  "SystemTime": "0.00457272s",
+  "Median": "1.16292383658s",
   "Command": "./out/Leibniz",
   "TimesPerRun": [
-    1.19815193452,
-    1.17549250752,
-    1.17611502552
+    1.16875082958,
+    1.16292383658,
+    1.15867515258
   ],
   "Accuracy": 9.49639353987506,
-  "Min": "1.17549250752s",
+  "Min": "1.15867515258s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "7145e8d7d9960bec38e5208721e2a0653c9e1dcbf5efc2b3f14f3a1e09fcf4ee"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "344e3e684a2540a88461bc160c26ae55",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "bd29e614879d4e2d88ea5413ca19023a",
   "ExecutionAdapter": "native",
   "NixSetup": "mkdir -p /tmp/haxelib && haxelib setup /tmp/haxelib && haxelib install hxcpp 4.3.2",
   "Tooling": {

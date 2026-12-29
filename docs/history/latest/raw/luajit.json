@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1480662745466665s",
-  "Max": "1.15469395588s",
+  "Mean": "1.1576580596133332s",
+  "Max": "1.16374811728s",
   "Target": "luajit",
-  "Stddev": "0.006310630846700039s",
+  "Stddev": "0.00570836101729424s",
   "Version": "2.1.1785763465",
   "Language": "LuaJIT",
-  "UserTime": "1.1442650533333334s",
-  "SystemTime": "0.0011368399999999999s",
-  "Median": "1.14737530288s",
+  "UserTime": "1.1506627666666667s",
+  "SystemTime": "0.0036324933333333333s",
+  "Median": "1.1567967852799999s",
   "Command": "luajit leibniz.lua",
   "TimesPerRun": [
-    1.15469395588,
-    1.14737530288,
-    1.14212956488
+    1.1567967852799999,
+    1.16374811728,
+    1.15242927628
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.14212956488s",
+  "Min": "1.15242927628s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "3eca81b4de7ed75bff73e5285e2ca0e63ae75f2f91a2c3c9460fa4fbe3b721fd"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "dd4435cb71074ad4980b65fdbd9da3dd",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "07c4f9af57544d588ad7da6e19c07cad",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

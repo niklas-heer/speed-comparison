@@ -1,21 +1,21 @@
 {
-  "Mean": "1.2399986804066667s",
-  "Max": "1.25278511074s",
+  "Mean": "1.2126763939s",
+  "Max": "1.2253805209s",
   "Target": "kotlin",
-  "Stddev": "0.01362310971320839s",
+  "Stddev": "0.014060753217436531s",
   "Version": "2.4.20",
   "Language": "Kotlin",
-  "UserTime": "1.2170612533333331s",
-  "SystemTime": "0.03811982s",
-  "Median": "1.24154079874s",
+  "UserTime": "1.1986822866666664s",
+  "SystemTime": "0.026468326666666667s",
+  "Median": "1.2150798229s",
   "Command": "java -jar leibniz.jar",
   "TimesPerRun": [
-    1.25278511074,
-    1.22567013174,
-    1.24154079874
+    1.2253805209,
+    1.1975688379,
+    1.2150798229
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.22567013174s",
+  "Min": "1.1975688379s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "d7e133fb288eca817fc7dfd7b4a79861b40658c4e29e5598aad5826fb7c7c9a8"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "aa2414f663f942bdaae5aca0d61223b2",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "6b2272d41f4747cbb2fa9f21643289f3",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

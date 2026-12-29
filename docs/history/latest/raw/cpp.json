@@ -1,21 +1,21 @@
 {
-  "Mean": "0.1562402308866667s",
-  "Max": "0.15684163422000003s",
+  "Mean": "0.1634448841066667s",
+  "Max": "0.17573491344000003s",
   "Target": "cpp",
-  "Stddev": "0.0009425216152027172s",
+  "Stddev": "0.010648935272341854s",
   "Version": "16.2.0",
   "Language": "C++ (g++)",
-  "UserTime": "0.15643117999999998s",
-  "SystemTime": "0.0s",
-  "Median": "0.15672507522s",
+  "UserTime": "0.15979543333333332s",
+  "SystemTime": "0.003319586666666666s",
+  "Median": "0.15764076044000003s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.15515398322,
-    0.15672507522,
-    0.15684163422000003
+    0.15695897844,
+    0.15764076044000003,
+    0.17573491344000003
   ],
   "Accuracy": 9.49920063086518,
-  "Min": "0.15515398322s",
+  "Min": "0.15695897844s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "8eae5347d7c509f79d15f4dd6c0548af24950c67dc66cfa2783c73e6109842c4"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "4b847451fc27451a84c0ec0adaf7bdb4",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "d9519094f4884d418e4392f5f759636d",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

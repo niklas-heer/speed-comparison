@@ -1,21 +1,21 @@
 {
-  "Mean": "4.997585013206666s",
-  "Max": "5.10619630254s",
+  "Mean": "4.941882449593334s",
+  "Max": "5.09817148926s",
   "Target": "dart",
-  "Stddev": "0.10514810216019752s",
+  "Stddev": "0.23623392296315449s",
   "Version": "3.13.0",
   "Language": "Dart",
-  "UserTime": "4.365845666666667s",
-  "SystemTime": "0.6273796333333332s",
-  "Median": "4.9902773925399995s",
+  "UserTime": "4.3834090733333335s",
+  "SystemTime": "0.5495328933333332s",
+  "Median": "5.05735293026s",
   "Command": "dart leibniz.dill",
   "TimesPerRun": [
-    5.10619630254,
-    4.89628134454,
-    4.9902773925399995
+    5.09817148926,
+    5.05735293026,
+    4.670122929260001
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "4.89628134454s",
+  "Min": "4.670122929260001s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "b0ddec7db72f3eec87ddd68ea25ff9eeeba1755a0a5650d9cfeae5ba14ad83ac"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "2aeadbcd6e454a48ae283d7504427655",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "61b2620585fc4de9b2b00d1fbe46e24b",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

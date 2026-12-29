@@ -1,21 +1,21 @@
 {
-  "Mean": "1.7262142422533335s",
-  "Max": "1.7579961449200001s",
+  "Mean": "1.7678498687666666s",
+  "Max": "1.7954489311s",
   "Target": "chezscheme",
-  "Stddev": "0.02941823535636235s",
+  "Stddev": "0.024068172904455697s",
   "Version": "10.4.1",
   "Language": "Chez Scheme",
-  "UserTime": "1.6866984333333335s",
-  "SystemTime": "0.03119008666666666s",
-  "Median": "1.72070912592s",
+  "UserTime": "1.7226729333333335s",
+  "SystemTime": "0.03487041333333333s",
+  "Median": "1.7568780161s",
   "Command": "scheme --program leibniz.so",
   "TimesPerRun": [
-    1.6999374559200002,
-    1.72070912592,
-    1.7579961449200001
+    1.7512226591,
+    1.7568780161,
+    1.7954489311
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.6999374559200002s",
+  "Min": "1.7512226591s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "7a4553776136230016835051d83d4dd1b7374c6258905a7366da1c7cffdfa006"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "0d5bc04aa2ac42c9a52fbf9020917244",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "e117eb5834a44447a02e4864f9795f66",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

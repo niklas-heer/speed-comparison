@@ -1,21 +1,21 @@
 {
-  "Mean": "71.90176190143333s",
-  "Max": "73.1511499941s",
+  "Mean": "69.80466860798667s",
+  "Max": "70.09874763932s",
   "Target": "perl",
-  "Stddev": "1.1663880472717567s",
+  "Stddev": "0.25795043534657636s",
   "Version": "5.42.3",
   "Language": "Perl",
-  "UserTime": "71.64632562000001s",
-  "SystemTime": "0.04076625333333333s",
-  "Median": "71.7126515121s",
+  "UserTime": "69.60093370666665s",
+  "SystemTime": "0.014791966666666665s",
+  "Median": "69.69857502731999s",
   "Command": "perl leibniz.pl",
   "TimesPerRun": [
-    73.1511499941,
-    70.8414841981,
-    71.7126515121
+    69.69857502731999,
+    70.09874763932,
+    69.61668315732
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "70.84148419810001s",
+  "Min": "69.61668315732s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "fa443a7836439020ff736ccae25892fd68b6bfe84d2dd683cb666af6dd1f0b5c"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "686567eaf09e4d318e2d014ed376e9d2",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "50bb17220ab24231b3eb5a5afe1168b9",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

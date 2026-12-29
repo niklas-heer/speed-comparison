@@ -1,21 +1,21 @@
 {
-  "Mean": "3.9707958285000005s",
-  "Max": "4.0151526655000005s",
+  "Mean": "3.7945114668466666s",
+  "Max": "3.83299518818s",
   "Target": "clojure",
-  "Stddev": "0.04684733918002533s",
+  "Stddev": "0.05054023947342706s",
   "Version": "1.12.6",
   "Language": "Clojure",
-  "UserTime": "4.333772246666666s",
-  "SystemTime": "0.11167598s",
-  "Median": "3.9754320785s",
+  "UserTime": "4.14378478s",
+  "SystemTime": "0.10158044s",
+  "Median": "3.81326392418s",
   "Command": "java -cp \"classes:$(cat .clj-cp)\" leibniz",
   "TimesPerRun": [
-    4.0151526655000005,
-    3.9218027415,
-    3.9754320785
+    3.83299518818,
+    3.81326392418,
+    3.73727528818
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "3.9218027415s",
+  "Min": "3.73727528818s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "5734a1097a7ebdb44efd68517dbdbbc3f233017c3663bd67e84ac07ceda83155"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "7c991b40a0654935850393178b99483a",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "bd3622b460b340a0a2343af4e95bfbf9",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

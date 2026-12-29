@@ -1,21 +1,21 @@
 {
-  "Mean": "1.2854510939200001s",
-  "Max": "1.30485423692s",
+  "Mean": "1.2571449725266666s",
+  "Max": "1.26543928786s",
   "Target": "pypy",
-  "Stddev": "0.0187442310045026s",
+  "Stddev": "0.008401185647847561s",
   "Version": "3.11.13",
   "Language": "Python (PyPy)",
-  "UserTime": "1.2613337066666668s",
-  "SystemTime": "0.017750366666666666s",
-  "Median": "1.28405522692s",
+  "UserTime": "1.2235462799999999s",
+  "SystemTime": "0.02985717333333333s",
+  "Median": "1.25735478286s",
   "Command": "pypy3 leibniz.py",
   "TimesPerRun": [
-    1.26744381792,
-    1.30485423692,
-    1.28405522692
+    1.26543928786,
+    1.25735478286,
+    1.24864084686
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.26744381792s",
+  "Min": "1.24864084686s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "998abdf9f6b184c34906126a088d66c1c362607e57f0080d1b9e5e734cff36e0"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "0f79f030212840d38bf8407127aec169",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "aaf5c4d70e994219af0f99eae3e773a5",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

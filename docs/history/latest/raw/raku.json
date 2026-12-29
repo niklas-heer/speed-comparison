@@ -1,21 +1,21 @@
 {
-  "Mean": "37.9611540328s",
-  "Max": "38.3091048258s",
+  "Mean": "37.17374647246667s",
+  "Max": "38.0621728288s",
   "Target": "raku",
-  "Stddev": "0.31266588316521593s",
+  "Stddev": "0.8872086219743771s",
   "Version": "2026.07.",
   "Language": "Raku",
-  "UserTime": "37.69695222s",
-  "SystemTime": "0.14583678666666666s",
-  "Median": "37.8705910978s",
+  "UserTime": "36.822132993333334s",
+  "SystemTime": "0.19763758666666667s",
+  "Median": "37.1713059688s",
   "Command": "raku leibniz.raku",
   "TimesPerRun": [
-    37.8705910978,
-    37.7037661748,
-    38.3091048258
+    36.287760619800004,
+    37.1713059688,
+    38.0621728288
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "37.7037661748s",
+  "Min": "36.287760619800004s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "5397c57ee743abc336df50242ac4e408c6776746380ee936600b47b1b3b6c991"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "e5ef0ca85ae84620aace06458c0a9bae",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "d27033df7709445b923d8abea066acde",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

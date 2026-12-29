@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1270491623933332s",
-  "Max": "1.1399388450599999s",
+  "Mean": "1.169903656s",
+  "Max": "1.1911487690000002s",
   "Target": "v",
-  "Stddev": "0.014970515192766215s",
+  "Stddev": "0.018604422741675893s",
   "Version": "0.5.2",
   "Language": "V",
-  "UserTime": "1.1181543200000001s",
-  "SystemTime": "0.0021617066666666665s",
-  "Median": "1.13057971006s",
+  "UserTime": "1.1529081733333333s",
+  "SystemTime": "0.00440698s",
+  "Median": "1.162039437s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.1399388450599999,
-    1.13057971006,
-    1.11062893206
+    1.162039437,
+    1.1911487690000002,
+    1.156522762
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.11062893206s",
+  "Min": "1.156522762s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "8d039082c50af291fe5a2b733f14d73253ab4e17818c097fdf78d6abaa8f036b"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "5fa6723cfc964e958d44e4f2aea2ebd9",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "af8346b193474694b3070a96283c34da",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

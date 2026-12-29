@@ -1,21 +1,21 @@
 {
-  "Mean": "5.017070326653333s",
-  "Max": "5.12373530432s",
+  "Mean": "4.70974183664s",
+  "Max": "4.72730916164s",
   "Target": "php",
-  "Stddev": "0.13078633000141185s",
+  "Stddev": "0.028763678810354625s",
   "Version": "8.5.11",
   "Language": "PHP",
-  "UserTime": "4.9695883s",
-  "SystemTime": "0.03504616666666666s",
-  "Median": "5.05632293932s",
+  "UserTime": "4.661031093333334s",
+  "SystemTime": "0.027113719999999997s",
+  "Median": "4.72536905364s",
   "Command": "php -dopcache.enable_cli=1 -dopcache.jit=1255 -dopcache.jit_buffer_size=64M leibniz.php",
   "TimesPerRun": [
-    4.87115273632,
-    5.12373530432,
-    5.05632293932
+    4.72536905364,
+    4.67654729464,
+    4.72730916164
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "4.87115273632s",
+  "Min": "4.67654729464s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "5e4322cf38e584880a9645888081fe64e48fd9b7a662c74567fa980c6e95b775"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "6bbdb08cbb794170b432bf3605164452",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "463a6d12d8a14c4d83feb641551fb0b2",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

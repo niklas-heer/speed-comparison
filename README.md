@@ -56,11 +56,11 @@ sits outside the comparison.
 ## Latest results
 
 <!-- latest-run:start -->
-**29 December 2026 · 85 implementations · 1 billion terms per execution**
+**29 December 2026 · 86 implementations · 1 billion terms per execution**
 
 We timed each program three times on one x86-64 virtual machine (AMD EPYC-Genoa Processor).
-The [run details](https://speed-comparison.nheer.io/runs/2026-12-29T081942/)
-include raw downloads and explain the 3h 20m 27s spent on the whole workflow.
+The [run details](https://speed-comparison.nheer.io/runs/2026-12-29T201553/)
+include raw downloads and explain the 3h 14m 51s spent on the whole workflow.
 
 [Download the chart](https://speed-comparison.nheer.io/report-images/latest.png) ·
 [Why a billion terms?](https://speed-comparison.nheer.io/journal/why-a-billion-terms/)

@@ -1,21 +1,21 @@
 {
-  "Mean": "4.642578897686667s",
-  "Max": "4.6599353280199995s",
+  "Mean": "4.734715328766666s",
+  "Max": "4.7916228161s",
   "Target": "nasm",
-  "Stddev": "0.015277352975028026s",
+  "Stddev": "0.0678892160292717s",
   "Version": "3.02",
   "Language": "Assembly (NASM x64)",
-  "UserTime": "4.623592913333334s",
-  "SystemTime": "0.006171386666666666s",
-  "Median": "4.63663257902s",
+  "UserTime": "4.7007444666666665s",
+  "SystemTime": "0.008499039999999999s",
+  "Median": "4.7529531161s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    4.63663257902,
-    4.63116878602,
-    4.6599353280199995
+    4.6595700541,
+    4.7916228161,
+    4.7529531161
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "4.63116878602s",
+  "Min": "4.6595700541s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "23b56103d0878a94315df583aa617b68c894a4999a3396196fd30efbef93a949"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "141504800ce7433e89f7abf58ed97c0b",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "7d17324573c84772bc6b27ec60dff04e",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1666520388866666s",
-  "Max": "1.1776987452199998s",
+  "Mean": "1.1472185928066667s",
+  "Max": "1.15111173514s",
   "Target": "sbcl",
-  "Stddev": "0.010190502425179276s",
+  "Stddev": "0.006266732293145303s",
   "Version": "2.6.8",
   "Language": "Common Lisp (SBCL)",
-  "UserTime": "1.1435061533333335s",
-  "SystemTime": "0.011086613333333334s",
-  "Median": "1.1646392482199999s",
+  "UserTime": "1.1240841333333333s",
+  "SystemTime": "0.01494922s",
+  "Median": "1.15055449414s",
   "Command": "sbcl --noinform --load leibniz.fasl --eval '(main)' --quit",
   "TimesPerRun": [
-    1.15761812322,
-    1.1646392482199999,
-    1.1776987452199998
+    1.13998954914,
+    1.15055449414,
+    1.15111173514
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.15761812322s",
+  "Min": "1.13998954914s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "11e35be52e800e7eebd4e5518469b5de792b16e29cb4959389ce92634e31f4c1"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "1e5fde3fa1704e13a9a05a1b10b31f5c",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "649490b3cc0749528ed29686533b469c",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1564456458866668s",
-  "Max": "1.16948993722s",
+  "Mean": "1.1545372672333334s",
+  "Max": "1.1644662909s",
   "Target": "fortran-66",
-  "Stddev": "0.011951035217230321s",
+  "Stddev": "0.009749189379627043s",
   "Version": "16.2.0",
   "Language": "Fortran 66",
-  "UserTime": "1.1492085600000002s",
-  "SystemTime": "0.004055233333333332s",
-  "Median": "1.15382376822s",
+  "UserTime": "1.1421743333333334s",
+  "SystemTime": "0.004392386666666667s",
+  "Median": "1.1541670519s",
   "Command": "./leibniz < rounds.txt",
   "TimesPerRun": [
-    1.16948993722,
-    1.1460232322200001,
-    1.15382376822
+    1.1644662909,
+    1.1541670519,
+    1.1449784589
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.1460232322200001s",
+  "Min": "1.1449784589s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "5dd4393dcdfede2d9a4d8d1ba28784ffdc55d38fa8944eb8a32f3af802a0c82a"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "ff1f90a73697432c881d595f4699e531",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "e3b30f2e6d1d4fb28027d947a2c044a5",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

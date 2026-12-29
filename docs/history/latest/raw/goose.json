@@ -1,21 +1,21 @@
 {
-  "Mean": "0.024144361460000003s",
-  "Max": "0.024499569460000002s",
+  "Mean": "0.02508586986666667s",
+  "Max": "0.025711594200000003s",
   "Target": "goose",
-  "Stddev": "0.00047709570894004065s",
+  "Stddev": "0.0007958373469901579s",
   "Version": "2026.6",
   "Language": "Goose",
-  "UserTime": "0.021061399999999997s",
-  "SystemTime": "0.0029936999999999997s",
-  "Median": "0.02433143646s",
+  "UserTime": "0.02054754s",
+  "SystemTime": "0.004624333333333334s",
+  "Median": "0.025355853200000004s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.023602078460000002,
-    0.024499569460000002,
-    0.02433143646
+    0.024190162200000004,
+    0.025355853200000004,
+    0.025711594200000003
   ],
   "Accuracy": 9.49714905012025,
-  "Min": "0.023602078460000002s",
+  "Min": "0.024190162200000004s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "b2af3f32832d14feeb2b8a59cb425a123843f87ae1ebe2f93b26e52d3bd7ef63"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "79f2f0bddd5f42e29f044c6892c524f3",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "93d6cf6b8e9e435abf47cd2337f6297f",
   "ExecutionAdapter": "native",
   "NixSetup": "curl --fail --location --retry 3 -o goose.tar.gz https://github.com/aardappel/goose/releases/download/v2026.6/goose-v2026.6-linux-x64.tar.gz\nprintf '%s  %s\\n' 76a4b32b72f8af6e2dbe117a7bcb39318a95781c1f0292e27bc946a83702640b goose.tar.gz | sha256sum -c -\ntar -xzf goose.tar.gz",
   "Tooling": {

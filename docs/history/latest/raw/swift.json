@@ -1,21 +1,21 @@
 {
-  "Mean": "0.2922137590333333s",
-  "Max": "0.2938720747s",
+  "Mean": "0.2973096204066667s",
+  "Max": "0.30285134674s",
   "Target": "swift",
-  "Stddev": "0.0017267680552333232s",
+  "Stddev": "0.0051828800306289525s",
   "Version": "6.2.4",
   "Language": "Swift",
-  "UserTime": "0.28566153999999994s",
-  "SystemTime": "0.004327313333333333s",
-  "Median": "0.2923433607s",
+  "UserTime": "0.29192656s",
+  "SystemTime": "0.0036168666666666666s",
+  "Median": "0.29649559074s",
   "Command": "./leibniz < rounds.txt",
   "TimesPerRun": [
-    0.2923433607,
-    0.2904258417,
-    0.2938720747
+    0.29258192374,
+    0.29649559074,
+    0.30285134674
   ],
   "Accuracy": 9.856454691599629,
-  "Min": "0.2904258417s",
+  "Min": "0.29258192374s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -48,9 +48,9 @@
       "sha256": "9745176c9665fdb94e654caa5e682cdfbd995b7359983b9b9d6efe3917039533"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "7fbf502e9cbc4accbcf594cb8a9c40f1",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "0e76eaa3ba624f40867bdf88ac54c0ed",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

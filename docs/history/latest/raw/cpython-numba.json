@@ -1,21 +1,21 @@
 {
-  "Mean": "1.6536183458533333s",
-  "Max": "1.67892063552s",
+  "Mean": "1.67424209156s",
+  "Max": "1.69288448056s",
   "Target": "cpython-numba",
-  "Stddev": "0.022638434203388687s",
+  "Stddev": "0.01996211890303014s",
   "Version": "3.14.4",
   "Language": "Python (Numba)",
-  "UserTime": "1.5648723866666667s",
-  "SystemTime": "0.08235368666666666s",
-  "Median": "1.6466544065200002s",
+  "UserTime": "1.5867279866666666s",
+  "SystemTime": "0.07332805333333332s",
+  "Median": "1.67666109256s",
   "Command": "python3 leibniz_numba.py",
   "TimesPerRun": [
-    1.6466544065200002,
-    1.67892063552,
-    1.63527999552
+    1.65318070156,
+    1.69288448056,
+    1.67666109256
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.63527999552s",
+  "Min": "1.65318070156s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "700dc95a55e0e7658fd9d51980897763e0aade802e1014fe327b44d9861f795f"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "6f9867efe6aa490ab8bacb346e2e6a64",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "3cf1fd1fb6124dd28cf204b04fd6c8a5",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

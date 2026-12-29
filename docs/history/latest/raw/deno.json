@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1799708241533335s",
-  "Max": "1.1946926098200001s",
+  "Mean": "1.1686844089466666s",
+  "Max": "1.17537689028s",
   "Target": "deno",
-  "Stddev": "0.012790268569733646s",
+  "Stddev": "0.00637405102858164s",
   "Version": "2.9.7",
   "Language": "Deno (TypeScript)",
-  "UserTime": "1.1624961933333333s",
-  "SystemTime": "0.011504313333333334s",
-  "Median": "1.17363107782s",
+  "UserTime": "1.1469044933333332s",
+  "SystemTime": "0.01507781333333333s",
+  "Median": "1.16799081728s",
   "Command": "deno run --allow-read leibniz.ts",
   "TimesPerRun": [
-    1.1946926098200001,
-    1.1715887848200002,
-    1.17363107782
+    1.16799081728,
+    1.17537689028,
+    1.1626855192799999
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.1715887848200002s",
+  "Min": "1.1626855192799999s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "60eeefe9e58cbc23efc0e78370db6c151f663c8e605e33009681e126f082149d"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "5040ca25842c455ea0cc508c6be8f156",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "89c7f4bc138c4621b4320c4b4efb038a",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

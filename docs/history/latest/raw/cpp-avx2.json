@@ -1,21 +1,21 @@
 {
-  "Mean": "0.28186630813999997s",
-  "Max": "0.28427317114s",
+  "Mean": "0.2911969299733333s",
+  "Max": "0.29392848964s",
   "Target": "cpp-avx2",
-  "Stddev": "0.0021474940821727515s",
+  "Stddev": "0.0023657957289931666s",
   "Version": "16.2.0",
   "Language": "C++ (AVX2)",
-  "UserTime": "0.2773441933333333s",
-  "SystemTime": "0.0032211600000000003s",
-  "Median": "0.28117958614s",
+  "UserTime": "0.28750702666666667s",
+  "SystemTime": "0.002277453333333333s",
+  "Median": "0.28986157664s",
   "Command": "./leibniz_avx2",
   "TimesPerRun": [
-    0.28117958614,
-    0.28427317114,
-    0.28014616714
+    0.29392848964,
+    0.28986157664,
+    0.28980072364000004
   ],
   "Accuracy": 9.4973117657337,
-  "Min": "0.28014616714s",
+  "Min": "0.28980072364000004s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "4e1375fdb5012c549e670734230fceae82ab93140747760d3d11c478373f253d"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "3ad4129ca0d944ad89addbbc17c3d0a5",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "62faaf64233043fc9e1e82f0559aaa12",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

@@ -1,21 +1,21 @@
 {
-  "Mean": "1.14951787016s",
-  "Max": "1.15546289116s",
+  "Mean": "1.1331114951266665s",
+  "Max": "1.1382801804599998s",
   "Target": "ada",
-  "Stddev": "0.005282363933930292s",
+  "Stddev": "0.006069147565621243s",
   "Version": "16.2.0",
   "Language": "Ada (gnat-gcc)",
-  "UserTime": "1.144233s",
-  "SystemTime": "0.002414393333333333s",
-  "Median": "1.14772684716s",
+  "UserTime": "1.1224684933333333s",
+  "SystemTime": "0.00461302s",
+  "Median": "1.13462569746s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.14536387216,
-    1.14772684716,
-    1.15546289116
+    1.1264286074599998,
+    1.13462569746,
+    1.1382801804599998
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.14536387216s",
+  "Min": "1.1264286074599998s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "479398f68b0aa400ea4d611a4dfc59674e715e9460e109ecde69151723ef4449"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "9229d2fdbb504bc99ae5bb688ca79d77",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "893ac40652be4e45af401e40f496ed72",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

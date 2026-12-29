@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1401733067066666s",
-  "Max": "1.14758027804s",
+  "Mean": "1.1456698517666668s",
+  "Max": "1.1589941281s",
   "Target": "zig",
-  "Stddev": "0.007241941889206306s",
+  "Stddev": "0.01182110952711764s",
   "Version": "0.16.0",
   "Language": "Zig",
-  "UserTime": "1.1365900133333333s",
+  "UserTime": "1.1403620866666666s",
   "SystemTime": "0.0s",
-  "Median": "1.1398311160399999s",
+  "Median": "1.1415741071s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.13310852604,
-    1.14758027804,
-    1.1398311160399999
+    1.1589941281,
+    1.1364413201,
+    1.1415741071
   ],
   "Accuracy": 9.497294794405043,
-  "Min": "1.13310852604s",
+  "Min": "1.1364413201s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "5de85a5c968a29ca54379aeca973c0d5c73a11cffa258b9e96f148e6d64274d6"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "8604086d01c5437191d490c661b391eb",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "57b545dc826b439e91d2a880c861a870",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

@@ -1,21 +1,21 @@
 {
-  "Mean": "1.4967610172533334s",
-  "Max": "1.7648694529200002s",
+  "Mean": "1.1794034764666668s",
+  "Max": "1.1867886868s",
   "Target": "haskell",
-  "Stddev": "0.2565428654907675s",
+  "Stddev": "0.007112940727299181s",
   "Version": "9.14.1",
   "Language": "Haskell (GHC)",
-  "UserTime": "1.4882486400000001s",
-  "SystemTime": "0.004419413333333333s",
-  "Median": "1.4718060289200001s",
+  "UserTime": "1.1711201666666666s",
+  "SystemTime": "0.004478693333333333s",
+  "Median": "1.1788234148s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.4718060289200001,
-    1.7648694529200002,
-    1.2536075699200002
+    1.1788234148,
+    1.1867886868,
+    1.1725983278
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.2536075699200002s",
+  "Min": "1.1725983278s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "ad4580003ff4617ac67124ffa0ff76e7d8bcd0b1d01573431232314ff5b9f4b9"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "2304949e5afc42f7bc46c671a556a308",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "7c9c683937f543d58218b302452a853f",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

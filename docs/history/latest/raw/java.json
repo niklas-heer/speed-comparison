@@ -1,21 +1,21 @@
 {
-  "Mean": "1.21901660648s",
-  "Max": "1.22792133548s",
+  "Mean": "1.210163706553333s",
+  "Max": "1.21560100222s",
   "Target": "java",
-  "Stddev": "0.009874639941806505s",
-  "Version": "openjdk 25 2025-09-16",
+  "Stddev": "0.005670001419888228s",
+  "Version": "25",
   "Language": "Java",
-  "UserTime": "1.1858740933333332s",
-  "SystemTime": "0.041178306666666664s",
-  "Median": "1.22073172648s",
+  "UserTime": "1.1904787333333333s",
+  "SystemTime": "0.03102874s",
+  "Median": "1.2106035042199998s",
   "Command": "java leibniz",
   "TimesPerRun": [
-    1.20839675748,
-    1.22792133548,
-    1.22073172648
+    1.2106035042199998,
+    1.2042866132199999,
+    1.21560100222
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.20839675748s",
+  "Min": "1.2042866132199999s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "f4c4f20ef0d3dea62af830cd49886c1b69c72df61797dfb94f850198d5962fcf"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "5cfc87bf76614747acef78c6f6d79405",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "c7cc12375b8b43cebd65541b5abbdb69",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

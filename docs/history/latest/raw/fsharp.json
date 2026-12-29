@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1984607493933332s",
-  "Max": "1.20076410006s",
+  "Mean": "1.1959117810800002s",
+  "Max": "1.21354605908s",
   "Target": "fsharp",
-  "Stddev": "0.003505616975050463s",
+  "Stddev": "0.016639276789249476s",
   "Version": "10.0.401",
   "Language": "F#",
-  "UserTime": "1.1702180199999999s",
-  "SystemTime": "0.0216565s",
-  "Median": "1.20019183006s",
+  "UserTime": "1.1507471s",
+  "SystemTime": "0.033767073333333335s",
+  "Median": "1.1937006780800001s",
   "Command": "dotnet ./out/leibniz.dll",
   "TimesPerRun": [
-    1.20019183006,
-    1.1944263180599999,
-    1.20076410006
+    1.1937006780800001,
+    1.1804886060800002,
+    1.21354605908
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.1944263180599999s",
+  "Min": "1.1804886060800002s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -49,9 +49,9 @@
       "sha256": "41508155f41a9776772944761fabfa839561250e074e237df181e40f03e9a3ba"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "e8abbfb9929d498b8da0731fada98bf0",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "2e70a5a562704437aeed3a3168790302",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

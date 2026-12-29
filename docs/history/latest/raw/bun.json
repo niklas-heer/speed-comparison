@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1536773598266667s",
-  "Max": "1.16029119916s",
+  "Mean": "1.1546965881666666s",
+  "Max": "1.1655391385s",
   "Target": "bun",
-  "Stddev": "0.0058719653532262345s",
+  "Stddev": "0.00939042059582422s",
   "Version": "1.4.2",
   "Language": "Javascript (bun)",
-  "UserTime": "1.1467209733333332s",
-  "SystemTime": "0.007198706666666666s",
-  "Median": "1.15166381716s",
+  "UserTime": "1.14913004s",
+  "SystemTime": "0.006083173333333333s",
+  "Median": "1.1493718825s",
   "Command": "bun run leibniz.js",
   "TimesPerRun": [
-    1.15166381716,
-    1.14907706316,
-    1.16029119916
+    1.1493718825,
+    1.1491787435,
+    1.1655391385
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.14907706316s",
+  "Min": "1.1491787435s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "504bd88911eb600c5866ccc42bd6cca1196e486dc104ae7bb8cbc162216444f3"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "8ef630f3aa7240bdb29f4760e660c303",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "cab365a1f6aa4f2da65d5885a011fac3",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {

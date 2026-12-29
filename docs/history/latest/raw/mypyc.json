@@ -1,21 +1,21 @@
 {
-  "Mean": "1.2104323210333334s",
-  "Max": "1.2222954557s",
+  "Mean": "1.18074660118s",
+  "Max": "1.18255413518s",
   "Target": "mypyc",
-  "Stddev": "0.010420205547497749s",
+  "Stddev": "0.0029205221078846414s",
   "Version": "3.14.4",
   "Language": "Python (mypyc)",
-  "UserTime": "1.19987914s",
-  "SystemTime": "0.006720873333333333s",
-  "Median": "1.2062415037s",
+  "UserTime": "1.1625064066666668s",
+  "SystemTime": "0.013160826666666667s",
+  "Median": "1.1823084101799999s",
   "Command": ". .venv/bin/activate && python -c \"import leibniz_mypyc; leibniz_mypyc.main()\"",
   "TimesPerRun": [
-    1.2062415037,
-    1.2027600037,
-    1.2222954557
+    1.17737725818,
+    1.1823084101799999,
+    1.18255413518
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.2027600037s",
+  "Min": "1.17737725818s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -47,9 +47,9 @@
       "sha256": "09d8b16d79fff8bb6be5bf78187736d329a9c5866fc34745454853962b476975"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "ed51e8489a144ae098e2c6af81bdd86c",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "7dc29754a9e946e2aac647606b2cd836",
   "ExecutionAdapter": "native",
   "NixSetup": "uv venv --clear .venv && . .venv/bin/activate && uv pip install mypy==2.5.0 setuptools==84.2.1 ast-serialize==0.13.1 librt==0.17.0 mypy-extensions==1.2.0 pathspec==1.1.1 typing-extensions==4.16.0",
   "Tooling": {

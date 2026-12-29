@@ -1,21 +1,21 @@
 {
-  "Mean": "0.3559768699533334s",
-  "Max": "0.36085122862s",
+  "Mean": "0.34627650582666664s",
+  "Max": "0.35159017116s",
   "Target": "java-vecops",
-  "Stddev": "0.005445902079460961s",
-  "Version": "openjdk version \"25\" 2025-09-16",
+  "Stddev": "0.004813114271945175s",
+  "Version": "25",
   "Language": "Java (Vec Ops)",
-  "UserTime": "0.43332785999999995s",
-  "SystemTime": "0.06908074666666665s",
-  "Median": "0.35698037662000004s",
+  "UserTime": "0.40699038666666665s",
+  "SystemTime": "0.07286197333333333s",
+  "Median": "0.34503027216000004s",
   "Command": "java --add-modules jdk.incubator.vector leibnizVecOps",
   "TimesPerRun": [
-    0.35698037662000004,
-    0.36085122862,
-    0.35009900462000004
+    0.34503027216000004,
+    0.34220907416,
+    0.35159017116
   ],
   "Accuracy": 9.498579822255827,
-  "Min": "0.35009900462000004s",
+  "Min": "0.34220907416s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "63857802e452959fa6d57b7f95cb8cc251faa45ebdd48aedb94cacae4df82ff2"
     }
   },
-  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
-  "SuiteRunID": "speed-comparison-manual-kbnwv",
-  "MeasurementID": "b0242a327e954a29906d552bd1cf3b50",
+  "SourceRevision": "741795ef7dd4eb0019b73d2832d11daf7a31dbeb",
+  "SuiteRunID": "speed-comparison-manual-wtnjf",
+  "MeasurementID": "32821cf05c16413a8c23be4f5b234217",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
