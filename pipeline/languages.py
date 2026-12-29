@@ -989,6 +989,16 @@ LANGUAGES: dict[str, Language] = {
         base="fortran",
         category="systems",
     ),
+    "fortran-66": Language(
+        name="Fortran 66",
+        nixpkgs=("gfortran@16.2.0",),
+        file="leibniz.f",
+        compile=f"gfortran -std=legacy leibniz.f -o leibniz -O3 -flto {MARCH_NATIVE} -mtune=native",
+        run="./leibniz < rounds.txt",
+        version_cmd="gfortran --version",
+        base="fortran",
+        category="systems",
+    ),
     "pascal": Language(
         name="Pascal (FPC)",
         nixpkgs=("fpc@3.2.2",),

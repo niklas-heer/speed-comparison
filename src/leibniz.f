@@ -1,0 +1,20 @@
+C     LEIBNIZ SERIES IN FORTRAN 66. THE ROUND COUNT COMES FROM THE
+C     CARD READER, UNIT 5: RUN AS ./leibniz < rounds.txt
+C     SUMS TERMS K = 0 .. N (N + 1 TERMS), AS IN RUST AND C, IN PLAIN
+C     DOUBLE PRECISION WITH NO RELAXED MATH.
+      DOUBLE PRECISION PI, D, SIGN
+      READ (5,100) N
+  100 FORMAT (I10)
+      PI = 1.0D0
+      SIGN = -1.0D0
+      D = 1.0D0
+      DO 10 I = 1, N
+      D = D + 2.0D0
+      PI = PI + SIGN / D
+      SIGN = -SIGN
+   10 CONTINUE
+      PI = 4.0D0 * PI
+      WRITE (6,200) PI
+  200 FORMAT (F18.16)
+      STOP
+      END
