@@ -1,21 +1,21 @@
 {
-  "Mean": "0.14067530558666666s",
-  "Max": "0.14099846592s",
+  "Mean": "0.14658866513333335s",
+  "Max": "0.14793789780000002s",
   "Target": "c-clang",
-  "Stddev": "0.00032677507206383874s",
+  "Stddev": "0.0012124696143921928s",
   "Version": "22.1.8",
   "Language": "C (clang)",
-  "UserTime": "0.13928724s",
-  "SystemTime": "0.0010987733333333333s",
-  "Median": "0.14068241892000002s",
+  "UserTime": "0.14348159333333332s",
+  "SystemTime": "0.0020525733333333334s",
+  "Median": "0.14623771680000003s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.14034503192000003,
-    0.14099846592,
-    0.14068241892000002
+    0.14623771680000003,
+    0.1455903808,
+    0.14793789780000002
   ],
   "Accuracy": 9.496747218990214,
-  "Min": "0.14034503192000003s",
+  "Min": "0.1455903808s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "a5ec546191d01ff3217e6500ecab8843a4b50ac04d497f12382774d64f67b99e"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "16fa7856d1f94c489a2f5e6574455b82",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "aee39395d0ae43e89379dd347d503c11",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "clang_22@22.1.8": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#clang_22",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#clang_22",
         "source": "devbox-search",
         "version": "22.1.8",
         "systems": {
@@ -87,21 +87,21 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/jh6cmxp3g2q50ysyr2vm9i7fgday5iz4-clang-wrapper-22.1.8",
+                "path": "/nix/store/gvgfwi4qz6z0lrvkkq6mknamqni5qbmp-clang-wrapper-22.1.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/jh6cmxp3g2q50ysyr2vm9i7fgday5iz4-clang-wrapper-22.1.8"
+            "store_path": "/nix/store/gvgfwi4qz6z0lrvkkq6mknamqni5qbmp-clang-wrapper-22.1.8"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/mywipr0bdfr43xw5cmr85shs53fbrjdd-clang-wrapper-22.1.8",
+                "path": "/nix/store/9sfqf27ni8xg954kr0s45r9r5hr119xm-clang-wrapper-22.1.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/mywipr0bdfr43xw5cmr85shs53fbrjdd-clang-wrapper-22.1.8"
+            "store_path": "/nix/store/9sfqf27ni8xg954kr0s45r9r5hr119xm-clang-wrapper-22.1.8"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -117,17 +117,17 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/zmdadfvcr1dhzzs8kygdd67pqsfgr043-clang-wrapper-22.1.8",
+                "path": "/nix/store/kjawr55g0w4f2bnaz0qqax289mi6xl2i-clang-wrapper-22.1.8",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/zmdadfvcr1dhzzs8kygdd67pqsfgr043-clang-wrapper-22.1.8"
+            "store_path": "/nix/store/kjawr55g0w4f2bnaz0qqax289mi6xl2i-clang-wrapper-22.1.8"
           }
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

@@ -1,21 +1,21 @@
 {
-  "Mean": "34.69595201060667s",
-  "Max": "35.384939472940005s",
+  "Mean": "37.55756877748001s",
+  "Max": "38.49667675948s",
   "Target": "cpython-paired-terms",
-  "Stddev": "0.7952225966063916s",
+  "Stddev": "0.8536139884167655s",
   "Version": "3.14.4",
   "Language": "Python (CPython paired terms)",
-  "UserTime": "34.57572001333333s",
-  "SystemTime": "0.026765586666666664s",
-  "Median": "34.877149429940005s",
+  "UserTime": "37.430314939999995s",
+  "SystemTime": "0.0230693s",
+  "Median": "37.347271396480004s",
   "Command": "python3 leibniz_paired.py",
   "TimesPerRun": [
-    35.384939472940005,
-    34.877149429940005,
-    33.82576712894
+    38.49667675948,
+    37.347271396480004,
+    36.82875817648
   ],
   "Accuracy": 9.497149807500497,
-  "Min": "33.82576712894s",
+  "Min": "36.82875817648s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "1d33ffbbded00d838762f42d92f9f9c570248ef5645cb923caf0bb7daf813cf8"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "358ae7e2d044456ca744ff3008229f2b",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "e46f1f743db042feaac31e39ea5dd153",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

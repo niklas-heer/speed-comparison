@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1463979763066667s",
-  "Max": "1.15597826164s",
+  "Mean": "1.1536773598266667s",
+  "Max": "1.16029119916s",
   "Target": "bun",
-  "Stddev": "0.010602506906926424s",
+  "Stddev": "0.0058719653532262345s",
   "Version": "1.4.2",
   "Language": "Javascript (bun)",
-  "UserTime": "1.1287534000000001s",
-  "SystemTime": "0.011202693333333333s",
-  "Median": "1.14820910264s",
+  "UserTime": "1.1467209733333332s",
+  "SystemTime": "0.007198706666666666s",
+  "Median": "1.15166381716s",
   "Command": "bun run leibniz.js",
   "TimesPerRun": [
-    1.13500656464,
-    1.15597826164,
-    1.14820910264
+    1.15166381716,
+    1.14907706316,
+    1.16029119916
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.13500656464s",
+  "Min": "1.14907706316s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "504bd88911eb600c5866ccc42bd6cca1196e486dc104ae7bb8cbc162216444f3"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "21d8bf09e4f247118ac37aa11c679810",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "8ef630f3aa7240bdb29f4760e660c303",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -116,8 +116,8 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

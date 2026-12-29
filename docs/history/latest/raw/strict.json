@@ -1,21 +1,21 @@
 {
-  "Mean": "0.052943610700000004s",
-  "Max": "0.054962227700000005s",
+  "Mean": "0.05638210529333334s",
+  "Max": "0.05846229696s",
   "Target": "strict",
-  "Stddev": "0.001812808419353518s",
+  "Stddev": "0.0018056830440922713s",
   "Version": "1.0",
   "Language": "Strict",
-  "UserTime": "0.051513946666666664s",
-  "SystemTime": "0.0010894533333333332s",
-  "Median": "0.0524140557s",
+  "UserTime": "0.05445120666666667s",
+  "SystemTime": "0.0011366333333333333s",
+  "Median": "0.05546486396s",
   "Command": "STRICT_THREADS=1 STRICT_GPU=0 ./leibniz",
   "TimesPerRun": [
-    0.0524140557,
-    0.054962227700000005,
-    0.051454548700000005
+    0.05521915496,
+    0.05546486396,
+    0.05846229696
   ],
   "Accuracy": 9.497149958976705,
-  "Min": "0.051454548700000005s",
+  "Min": "0.05521915496s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "5cc3b18b53816005a55820be0b1198f35aeda1a46ca0642f55530a2cf7699555"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "0f3713157d75415dbda6b9c6fbbd50da",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "67f0506b6e9045ff9e55d9088350a78d",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "github:strict-lang/Strict/211c06ced26c31146c3d0acb22920fa5e15639c5#strict": {
         "resolved": "github:strict-lang/Strict/211c06ced26c31146c3d0acb22920fa5e15639c5#strict"

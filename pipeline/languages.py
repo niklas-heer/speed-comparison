@@ -54,6 +54,8 @@ class GitHubRelease:
     sha256: str
     # Set when the archive has no top-level directory; setup() then creates `dist`.
     flat: bool = False
+    # Set when the project publishes only betas, so the weekly check accepts them.
+    allow_beta: bool = False
 
     def asset_for(self, tag: str) -> str:
         return self.asset_template.format(tag=tag, version=tag.removeprefix("v"))
@@ -65,13 +67,18 @@ class GitHubRelease:
     @property
     def dist(self) -> str:
         """Directory the archive is unpacked to."""
-        return self.asset.removesuffix(".tar.gz")
+        return self.asset.removesuffix(".tar.gz").removesuffix(".zip")
 
     def setup(self, archive: str) -> str:
-        """Download the asset, check its pinned sha256 and unpack it."""
-        unpack = f"tar -xzf {archive}"
+        """Download the asset, check its pinned sha256 and unpack it.
+
+        A .zip asset needs the `unzip` package in the target's nixpkgs.
+        """
+        unpack, into = f"tar -xzf {archive}", "-C"
+        if self.asset.endswith(".zip"):
+            unpack, into = f"unzip -qo {archive}", "-d"
         if self.flat:
-            unpack = f"mkdir -p {self.dist}\n{unpack} -C {self.dist}"
+            unpack = f"mkdir -p {self.dist}\n{unpack} {into} {self.dist}"
         return (
             f"curl --fail --location --retry 3 -o {archive} "
             f"https://github.com/{self.repo}/releases/download/{self.tag}/{self.asset}\n"
@@ -99,16 +106,24 @@ BLOOD = GitHubRelease(
     sha256="48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6",
     flat=True,
 )
+HOLYC = GitHubRelease(
+    repo="Jamesbarford/holyc-lang",
+    tag="v0.0.17-beta-release",
+    asset_template="hcc-{tag}-linux-x86_64.zip",
+    sha256="a222f3629fcbb5c079684618c1b136429056492ce3779df6dd6109fb26ff31f8",
+    allow_beta=True,
+)
 # GitHub publishes no digest or checksum file for this release. The pin is the
 # SHA-256 of the 114,450,290-byte asset (the size GitHub's release metadata
 # reports), downloaded on 2026-12-20, so later replacements of the asset fail.
 WASI_SDK_ARCHIVE = "wasi-sdk-35.0-x86_64-linux.tar.gz"
 WASI_SDK_SHA256 = "92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72"
 # Targets whose toolchain is a GitHub release rather than a Devbox package.
-GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA, "blood": BLOOD}
+GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA, "blood": BLOOD, "holyc": HOLYC}
 GOOSE_DIST = GOOSE.dist
 ZEBRA_DIST = ZEBRA.dist
 BLOOD_DIST = BLOOD.dist
+HOLYC_DIST = HOLYC.dist
 
 
 def blood_build(file: str) -> str:
@@ -125,6 +140,9 @@ def blood_build(file: str) -> str:
         f"(cd package && BLOOD_CC=clang BLOOD_CPU=native ../{BLOOD_DIST}/blood build -o ../leibniz)"
     )
 
+
+# The first release of a Java version is a bare "25", which the default pattern misses.
+JAVA_VERSION = r"openjdk (\d+(?:\.\d+)*)"
 
 # Pinned Devbox base image for reproducibility.
 # Can be overridden by DEVBOX_IMAGE for experiments.
@@ -483,6 +501,18 @@ LANGUAGES: dict[str, Language] = {
         base="blood",
         category="systems",
     ),
+    "holyc": Language(
+        name="HolyC (hcc)",
+        nixpkgs=("gcc@16.2.0", "curl@8.17.0", "unzip@6.0"),
+        file="leibniz.HC",
+        nix_setup=HOLYC.setup("holyc.zip"),
+        # hcc writes the object file itself and links it with cc.
+        compile=f"./{HOLYC_DIST}/hcc --install-dir {HOLYC_DIST} -O -o leibniz leibniz.HC",
+        run="./leibniz",
+        version_cmd=f"./{HOLYC_DIST}/hcc --version",
+        base="holyc",
+        category="systems",
+    ),
     "zebra": Language(
         name="Zebra",
         nixpkgs=("curl@8.17.0",),
@@ -713,6 +743,7 @@ LANGUAGES: dict[str, Language] = {
         compile="javac leibniz.java",
         run="java leibniz",
         version_cmd="java --version",
+        version_regex=JAVA_VERSION,
         base="java",
         category="jvm",
     ),
@@ -732,7 +763,8 @@ LANGUAGES: dict[str, Language] = {
         file="leibnizVecOps.java",
         compile="javac --add-modules jdk.incubator.vector leibnizVecOps.java",
         run="java --add-modules jdk.incubator.vector leibnizVecOps",
-        version_cmd="java -version 2>&1 | head -1",
+        version_cmd="java --version",
+        version_regex=JAVA_VERSION,
         base="java-vecops",
         category="jvm",
     ),

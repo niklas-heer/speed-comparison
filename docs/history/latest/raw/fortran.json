@@ -1,21 +1,21 @@
 {
-  "Mean": "0.14244374461333334s",
-  "Max": "0.14431412228s",
+  "Mean": "0.14992328632666665s",
+  "Max": "0.15098361166000002s",
   "Target": "fortran",
-  "Stddev": "0.0016694388334755875s",
+  "Stddev": "0.000942946821001774s",
   "Version": "16.2.0",
   "Language": "Fortran 90",
-  "UserTime": "0.13994986s",
-  "SystemTime": "0.0021434266666666662s",
-  "Median": "0.14191264928000002s",
+  "UserTime": "0.14816201333333331s",
+  "SystemTime": "0.00099854s",
+  "Median": "0.14960743966s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    0.14191264928000002,
-    0.14110446228,
-    0.14431412228
+    0.14917880766,
+    0.15098361166000002,
+    0.14960743966
   ],
   "Accuracy": 9.496652493092556,
-  "Min": "0.14110446228s",
+  "Min": "0.14917880766s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "60e4895c3610ea6cd617bc863cf58d986975931dee989d192a83a7d7bba4fa5c"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "b72d8901a5344a958e4c458a05562ba0",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "a720c2619a8f4ce6b21f87015ee921ab",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "gfortran@16.2.0": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gfortran",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#gfortran",
         "source": "devbox-search",
         "version": "16.2.0",
         "systems": {
@@ -87,64 +87,64 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/krb9n4yjz5a8wq2g5dzl0gjf4izf3j34-gfortran-wrapper-16.2.0",
+                "path": "/nix/store/841jm3n28s370hdaby8ma2gpmng7bbig-gfortran-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/06avd7jd1jyzg2s169fid9bn0700aiiv-gfortran-wrapper-16.2.0-man",
+                "path": "/nix/store/6ypiwqx2n1dj408kyd7ydnr6q2lcdg9q-gfortran-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/j0lba66inp7k3m8kiq61c7x15m0s1s6m-gfortran-wrapper-16.2.0-info"
+                "path": "/nix/store/nzg5ksz1k3ixijf85m85pvrg18630yh2-gfortran-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/krb9n4yjz5a8wq2g5dzl0gjf4izf3j34-gfortran-wrapper-16.2.0"
+            "store_path": "/nix/store/841jm3n28s370hdaby8ma2gpmng7bbig-gfortran-wrapper-16.2.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/y8a7lziv5pgb4267hma9dkwiry66vp15-gfortran-wrapper-16.2.0",
+                "path": "/nix/store/j13gs30wqmkq94w5x6ns74jm9hnxvavl-gfortran-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/l444fj4rp5610liwxs6wviy8qgyyq3pb-gfortran-wrapper-16.2.0-man",
+                "path": "/nix/store/dafyi79n3rm6iylznzlzcgycarcisih1-gfortran-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/f5f2mfzlra8wh0ddj19i776ja28l5f95-gfortran-wrapper-16.2.0-info"
+                "path": "/nix/store/p56y02zb6mk2wq440nlv7bab0gd671j2-gfortran-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/y8a7lziv5pgb4267hma9dkwiry66vp15-gfortran-wrapper-16.2.0"
+            "store_path": "/nix/store/j13gs30wqmkq94w5x6ns74jm9hnxvavl-gfortran-wrapper-16.2.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/xwlmihmwcls8x873hcrl4azgsfswkdpl-gfortran-wrapper-16.2.0",
+                "path": "/nix/store/b5gnjsa853myy0d9730x3pm0asj7fgdm-gfortran-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/nm1mwbq4cxibzcric8qj657brmlhslsp-gfortran-wrapper-16.2.0-man",
+                "path": "/nix/store/h9c5mfaqc07zxj0n3k6vq5i2xka0p249-gfortran-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/mpb8kp2r6w3v3qxdv6lcv3vgra6a6dsm-gfortran-wrapper-16.2.0-info"
+                "path": "/nix/store/48mljjr60i5n2gf4xhssrx0mkf7i5kp9-gfortran-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/xwlmihmwcls8x873hcrl4azgsfswkdpl-gfortran-wrapper-16.2.0"
+            "store_path": "/nix/store/b5gnjsa853myy0d9730x3pm0asj7fgdm-gfortran-wrapper-16.2.0"
           }
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

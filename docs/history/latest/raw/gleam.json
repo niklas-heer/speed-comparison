@@ -1,21 +1,21 @@
 {
-  "Mean": "18.013602003846668s",
-  "Max": "18.35207095918s",
+  "Mean": "19.186039302626668s",
+  "Max": "19.27971798496s",
   "Target": "gleam",
-  "Stddev": "0.31252336410743986s",
+  "Stddev": "0.1385822184910251s",
   "Version": "1.19.0",
   "Language": "Gleam",
-  "UserTime": "17.96182346666667s",
-  "SystemTime": "0.12671441333333333s",
-  "Median": "17.95276461018s",
+  "UserTime": "19.11736516666667s",
+  "SystemTime": "0.1267109s",
+  "Median": "19.25155324196s",
   "Command": "(cd leibniz_app && erl -noshell -pa build/dev/erlang/*/ebin -eval \"leibniz_app:main(), halt().\")",
   "TimesPerRun": [
-    18.35207095918,
-    17.73597044218,
-    17.95276461018
+    19.25155324196,
+    19.02684668096,
+    19.27971798496
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "17.73597044218s",
+  "Min": "19.02684668096s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -46,9 +46,9 @@
       "sha256": "9dce768af631b8119e90630a559267c8f52290ff4d2ed1627ad24b5b556da475"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "08380084b4eb4b31b942abe2acefcf4b",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "f17f118478d849e59676cb8ff3881863",
   "ExecutionAdapter": "native",
   "NixSetup": "gleam new leibniz_app && cd leibniz_app && sed -i 's/\\[dependencies\\]/[dependencies]\\nsimplifile = \"~> 2.0\"/' gleam.toml && gleam deps download",
   "Tooling": {
@@ -127,8 +127,8 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "gleam@1.19.0": {
         "last_modified": "2026-10-08T19:21:32Z",

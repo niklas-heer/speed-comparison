@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1181926045s",
-  "Max": "1.1223447465s",
+  "Mean": "1.14951787016s",
+  "Max": "1.15546289116s",
   "Target": "ada",
-  "Stddev": "0.0035970630907987905s",
+  "Stddev": "0.005282363933930292s",
   "Version": "16.2.0",
   "Language": "Ada (gnat-gcc)",
-  "UserTime": "1.1081182333333335s",
-  "SystemTime": "0.004589179999999999s",
-  "Median": "1.1162095415000002s",
+  "UserTime": "1.144233s",
+  "SystemTime": "0.002414393333333333s",
+  "Median": "1.14772684716s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.1160235255,
-    1.1223447465,
-    1.1162095415000002
+    1.14536387216,
+    1.14772684716,
+    1.15546289116
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "1.1160235255s",
+  "Min": "1.14536387216s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "479398f68b0aa400ea4d611a4dfc59674e715e9460e109ecde69151723ef4449"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "52789be911e44d6592145607634b90dd",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "9229d2fdbb504bc99ae5bb688ca79d77",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,12 +78,12 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "gnat@16.2.0": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gnat",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#gnat",
         "source": "devbox-search",
         "version": "16.2.0",
         "systems": {
@@ -91,58 +91,58 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/y21b0hnvlrx24d8525a8haqpggdlw3b5-gnat-wrapper-16.2.0",
+                "path": "/nix/store/9akm5y2fln0i92axsw6scw70swq2aipz-gnat-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/0w6m207z7n66pxpqlxv8489mkfb4gm6g-gnat-wrapper-16.2.0-man",
+                "path": "/nix/store/16vb3iha5a8gbz7v0vv11h0ffqh6vyr8-gnat-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/91snxg6ym2cnl35vpw7rpbcg0cbz35d0-gnat-wrapper-16.2.0-info"
+                "path": "/nix/store/3b5p61wp92is6mjd5rnb3x6nhsdb7bzs-gnat-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/y21b0hnvlrx24d8525a8haqpggdlw3b5-gnat-wrapper-16.2.0"
+            "store_path": "/nix/store/9akm5y2fln0i92axsw6scw70swq2aipz-gnat-wrapper-16.2.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/50n1wy9nwvryi6x8pbz586wbs5fgf7wq-gnat-wrapper-16.2.0",
+                "path": "/nix/store/scgmhrslwifwyz1hvsa3f47x7wm4z60h-gnat-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/52f8jammajxqzqab10f8lkl43cfyd5l1-gnat-wrapper-16.2.0-man",
+                "path": "/nix/store/7chab7gdp8m38n1aw1lj99mkxp2b54x6-gnat-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/0gn4nv2ykipaqnlzyajabkj1dhhh71ri-gnat-wrapper-16.2.0-info"
+                "path": "/nix/store/8cilx7bdqy2rkriqqdbbw0aaycjifrqp-gnat-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/50n1wy9nwvryi6x8pbz586wbs5fgf7wq-gnat-wrapper-16.2.0"
+            "store_path": "/nix/store/scgmhrslwifwyz1hvsa3f47x7wm4z60h-gnat-wrapper-16.2.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/1ywpqw62pvzq933plj5swzn3p001r94l-gnat-wrapper-16.2.0",
+                "path": "/nix/store/qk4qf9z3wsdppbvgf0phnl7nhjia7qzj-gnat-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/hv000kj5x16gihxh0mycm1mlmgpbm2vd-gnat-wrapper-16.2.0-man",
+                "path": "/nix/store/4ba7fvrfx2yy6sg88271p5n0mqd8xx7l-gnat-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/l903vhvd0j99sii18nmc0c30y24wn58z-gnat-wrapper-16.2.0-info"
+                "path": "/nix/store/444zni80w57zm66l38lfgb5gqajjgyj8-gnat-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/1ywpqw62pvzq933plj5swzn3p001r94l-gnat-wrapper-16.2.0"
+            "store_path": "/nix/store/qk4qf9z3wsdppbvgf0phnl7nhjia7qzj-gnat-wrapper-16.2.0"
           }
         }
       },

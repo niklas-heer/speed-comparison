@@ -1,21 +1,21 @@
 {
-  "Mean": "16.725373613433334s",
-  "Max": "16.832577721099998s",
+  "Mean": "17.236457700986666s",
+  "Max": "17.433038538319998s",
   "Target": "janet",
-  "Stddev": "0.17840747145159963s",
+  "Stddev": "0.17542445375920163s",
   "Version": "1.41.2",
   "Language": "Janet",
-  "UserTime": "16.67628918666667s",
-  "SystemTime": "0.005856133333333333s",
-  "Median": "16.8241188121s",
+  "UserTime": "17.157979686666668s",
+  "SystemTime": "0.017561386666666665s",
+  "Median": "17.18048417932s",
   "Command": "janet leibniz.janet",
   "TimesPerRun": [
-    16.832577721099998,
-    16.5194243071,
-    16.8241188121
+    17.09585038532,
+    17.433038538319998,
+    17.18048417932
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "16.5194243071s",
+  "Min": "17.09585038532s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "3d433b296e7c48667fb86264a172a0735e85679d01761acd795b9b5ffe9aef9a"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "e77454ccea00415ba91b9637d45abe62",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "d6f3fb4fdc9a43bd898c278096f7ca71",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",
@@ -120,8 +120,8 @@
         }
       },
       "janet@1.41.2": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#janet",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#janet",
         "source": "devbox-search",
         "version": "1.41.2",
         "systems": {
@@ -129,21 +129,21 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/61wd1pbxw3v5mskf1qxg01k9w52bimaw-janet-1.41.2",
+                "path": "/nix/store/01ymai3ssg10w8csiaip76sjnlai2rv7-janet-1.41.2",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/61wd1pbxw3v5mskf1qxg01k9w52bimaw-janet-1.41.2"
+            "store_path": "/nix/store/01ymai3ssg10w8csiaip76sjnlai2rv7-janet-1.41.2"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/kc2dz1kq63laazq55zwvi32c32z87aa7-janet-1.41.2",
+                "path": "/nix/store/8m6rblapbm278pcxf9dz1ab9hgv0r75d-janet-1.41.2",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/kc2dz1kq63laazq55zwvi32c32z87aa7-janet-1.41.2"
+            "store_path": "/nix/store/8m6rblapbm278pcxf9dz1ab9hgv0r75d-janet-1.41.2"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -159,11 +159,11 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vp34g51l77mm7x2yra9v9jvdfmw2awd9-janet-1.41.2",
+                "path": "/nix/store/81clcyysxc8d1rzg3ivslbfym9jx8dyz-janet-1.41.2",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/vp34g51l77mm7x2yra9v9jvdfmw2awd9-janet-1.41.2"
+            "store_path": "/nix/store/81clcyysxc8d1rzg3ivslbfym9jx8dyz-janet-1.41.2"
           }
         }
       },

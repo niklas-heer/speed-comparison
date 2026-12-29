@@ -185,6 +185,12 @@ class TestLanguageDataclass:
         )
         assert lang.extract_version("go version go1.23.4 linux/amd64") == "1.23.4"
 
+    def test_first_java_release_has_a_short_version(self):
+        for target in ("java", "java-vecops"):
+            extract = LANGUAGES[target].extract_version
+            assert extract("openjdk 25 2025-09-16\nOpenJDK Runtime Environment") == "25"
+            assert extract("openjdk 25.0.4 2026-07-21") == "25.0.4"
+
     def test_missing_packages_raises(self):
         """Language without any packages should raise."""
         with pytest.raises(ValueError, match="must have nixpkgs or nix_flakes"):

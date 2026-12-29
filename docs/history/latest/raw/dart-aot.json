@@ -1,21 +1,21 @@
 {
-  "Mean": "1.1376755212733334s",
-  "Max": "1.14299453994s",
+  "Mean": "1.15813324692s",
+  "Max": "1.17216426392s",
   "Target": "dart-aot",
-  "Stddev": "0.004870909026080268s",
+  "Stddev": "0.012391849285273758s",
   "Version": "3.13.0",
   "Language": "Dart (AOT)",
-  "UserTime": "1.1218350533333332s",
-  "SystemTime": "0.008246160000000001s",
-  "Median": "1.1365992949400001s",
+  "UserTime": "1.14911184s",
+  "SystemTime": "0.004472626666666667s",
+  "Median": "1.1535479339199999s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.1334327289400001,
-    1.1365992949400001,
-    1.14299453994
+    1.17216426392,
+    1.1486875429199999,
+    1.1535479339199999
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.1334327289400001s",
+  "Min": "1.1486875429199999s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "b0ddec7db72f3eec87ddd68ea25ff9eeeba1755a0a5650d9cfeae5ba14ad83ac"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "6d8e6a8208a84aa18f4aac02529943ba",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "591c3186f3ae46e8b6b46ae1add5b876",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -116,8 +116,8 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

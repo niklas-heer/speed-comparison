@@ -1,21 +1,21 @@
 {
-  "Mean": "60.75057292538667s",
-  "Max": "61.20998473772s",
+  "Mean": "61.61699884937334s",
+  "Max": "62.436202525039995s",
   "Target": "python",
-  "Stddev": "0.40192465129246147s",
+  "Stddev": "0.7180536299791159s",
   "Version": "3.14.4",
   "Language": "Python (CPython)",
-  "UserTime": "60.56603913333333s",
-  "SystemTime": "0.02687810666666666s",
-  "Median": "60.57786715372s",
+  "UserTime": "61.27541832s",
+  "SystemTime": "0.08402742000000001s",
+  "Median": "61.31821225804s",
   "Command": "python3 leibniz.py",
   "TimesPerRun": [
-    61.20998473772,
-    60.46386688472,
-    60.57786715372
+    61.31821225804,
+    62.436202525039995,
+    61.09658176504
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "60.46386688472s",
+  "Min": "61.09658176504s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "998abdf9f6b184c34906126a088d66c1c362607e57f0080d1b9e5e734cff36e0"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "0b6021566bd1466bbc205e216950f30b",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "376bb0614b764f9cbb69e20be934f0f5",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,8 +78,8 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

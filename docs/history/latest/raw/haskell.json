@@ -1,21 +1,21 @@
 {
-  "Mean": "1.40561745002s",
-  "Max": "1.75386588002s",
+  "Mean": "1.4967610172533334s",
+  "Max": "1.7648694529200002s",
   "Target": "haskell",
-  "Stddev": "0.3039122355839411s",
+  "Stddev": "0.2565428654907675s",
   "Version": "9.14.1",
   "Language": "Haskell (GHC)",
-  "UserTime": "1.3961108933333335s",
-  "SystemTime": "0.006933046666666667s",
-  "Median": "1.26897550002s",
+  "UserTime": "1.4882486400000001s",
+  "SystemTime": "0.004419413333333333s",
+  "Median": "1.4718060289200001s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    1.26897550002,
-    1.75386588002,
-    1.19401097002
+    1.4718060289200001,
+    1.7648694529200002,
+    1.2536075699200002
   ],
   "Accuracy": 9.49790739436573,
-  "Min": "1.19401097002s",
+  "Min": "1.2536075699200002s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -45,9 +45,9 @@
       "sha256": "ad4580003ff4617ac67124ffa0ff76e7d8bcd0b1d01573431232314ff5b9f4b9"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "bf5da184f02b4593828aebda4d36fd73",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "2304949e5afc42f7bc46c671a556a308",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -78,13 +78,13 @@
     "lockfile_version": "1",
     "packages": {
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "haskell.compiler.ghc914@9.14.1": {
-        "last_modified": "2026-12-17T07:46:21Z",
+        "last_modified": "2026-12-26T05:38:13Z",
         "plugin_version": "0.0.2",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#haskell.compiler.ghc914",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#haskell.compiler.ghc914",
         "source": "devbox-search",
         "version": "9.14.1",
         "systems": {
@@ -92,29 +92,29 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/cgy1lhvd5wvsrvrsyx6dyyi19xf0dgr9-ghc-9.14.1",
+                "path": "/nix/store/rnvyka6hnf64zv9blgxz0y6zwfglcl3p-ghc-9.14.1",
                 "default": true
               },
               {
                 "name": "doc",
-                "path": "/nix/store/13x8xd6sdhm9ii7c172gisfkg699his5-ghc-9.14.1-doc"
+                "path": "/nix/store/brk490m1j06d0s45jd9g0wlcswq4k946-ghc-9.14.1-doc"
               }
             ],
-            "store_path": "/nix/store/cgy1lhvd5wvsrvrsyx6dyyi19xf0dgr9-ghc-9.14.1"
+            "store_path": "/nix/store/rnvyka6hnf64zv9blgxz0y6zwfglcl3p-ghc-9.14.1"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/nj93wi5fkgjb1a7yp7l69cln2v0gridy-ghc-9.14.1",
+                "path": "/nix/store/8pwlylria68pj6z0ylaak0yrlbd1dj57-ghc-9.14.1",
                 "default": true
               },
               {
                 "name": "doc",
-                "path": "/nix/store/y1yi5w3ns293prr65dj78kj6p0rr1306-ghc-9.14.1-doc"
+                "path": "/nix/store/79bvk6crj40xnrhyi6ahng1wnk5alw1y-ghc-9.14.1-doc"
               }
             ],
-            "store_path": "/nix/store/nj93wi5fkgjb1a7yp7l69cln2v0gridy-ghc-9.14.1"
+            "store_path": "/nix/store/8pwlylria68pj6z0ylaak0yrlbd1dj57-ghc-9.14.1"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -134,15 +134,15 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/4asrc4xiifm5qrpnsmzx0nfa3204dcpd-ghc-9.14.1",
+                "path": "/nix/store/07bc16rp9lmnbj6gr5a5g66jrl6bi983-ghc-9.14.1",
                 "default": true
               },
               {
                 "name": "doc",
-                "path": "/nix/store/1k51m5s3pf5gi07f61vfpjs9r8ivxsy9-ghc-9.14.1-doc"
+                "path": "/nix/store/l87lp2g4ac9cv1lv19a1ykqql93g5zfm-ghc-9.14.1-doc"
               }
             ],
-            "store_path": "/nix/store/4asrc4xiifm5qrpnsmzx0nfa3204dcpd-ghc-9.14.1"
+            "store_path": "/nix/store/07bc16rp9lmnbj6gr5a5g66jrl6bi983-ghc-9.14.1"
           }
         }
       },

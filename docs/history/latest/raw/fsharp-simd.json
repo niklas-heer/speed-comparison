@@ -1,21 +1,21 @@
 {
-  "Mean": "0.2029266423666667s",
-  "Max": "0.2041248877s",
+  "Mean": "0.20838027072s",
+  "Max": "0.21068020872s",
   "Target": "fsharp-simd",
-  "Stddev": "0.0011533146437730474s",
+  "Stddev": "0.002338568165801239s",
   "Version": "10.0.401",
   "Language": "F# (SIMD)",
-  "UserTime": "0.18696684s",
-  "SystemTime": "0.013928846666666666s",
-  "Median": "0.2028307997s",
+  "UserTime": "0.18002045999999997s",
+  "SystemTime": "0.025308153333333337s",
+  "Median": "0.20845570572000002s",
   "Command": "dotnet ./out/leibniz.dll",
   "TimesPerRun": [
-    0.2041248877,
-    0.2018242397,
-    0.2028307997
+    0.20845570572000002,
+    0.21068020872,
+    0.20600489772000002
   ],
   "Accuracy": 9.494634873481123,
-  "Min": "0.2018242397s",
+  "Min": "0.20600489772000002s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -49,9 +49,9 @@
       "sha256": "41508155f41a9776772944761fabfa839561250e074e237df181e40f03e9a3ba"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "edeac906a9e24d2b9bea1ef6b615a8c9",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "1da627b769864a9fbf7f266ee3fef631",
   "ExecutionAdapter": "native",
   "NixSetup": "",
   "Tooling": {
@@ -135,8 +135,8 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "hyperfine@1.21.0": {
         "last_modified": "2026-10-10T12:58:50Z",

@@ -1,21 +1,21 @@
 {
-  "Mean": "14.204583858813335s",
-  "Max": "14.45253942548s",
+  "Mean": "14.708959488073333s",
+  "Max": "14.84837821774s",
   "Target": "janet-compiled",
-  "Stddev": "0.2183047629959405s",
+  "Stddev": "0.12915436290348423s",
   "Version": "1.41.2",
   "Language": "Janet (compiled)",
-  "UserTime": "14.156841960000001s",
-  "SystemTime": "0.004799053333333333s",
-  "Median": "14.119918888479999s",
+  "UserTime": "14.657590926666666s",
+  "SystemTime": "0.006114773333333334s",
+  "Median": "14.68510492474s",
   "Command": "./leibniz",
   "TimesPerRun": [
-    14.45253942548,
-    14.04129326248,
-    14.119918888479999
+    14.84837821774,
+    14.59339532174,
+    14.68510492474
   ],
   "Accuracy": 9.496393691087722,
-  "Min": "14.04129326248s",
+  "Min": "14.59339532174s",
   "ExitCodesPerRun": [
     0,
     0,
@@ -48,9 +48,9 @@
       "sha256": "8d2b941c87a4940b04121389ae07a8a8d7194b234942a37213c493461fa37bfd"
     }
   },
-  "SourceRevision": "f6016bca28abbe37f9e029eecfbeb1302e4966cd",
-  "SuiteRunID": "speed-comparison-manual-qxrcj",
-  "MeasurementID": "dd80602b894a441ab6fc4dd49ff36215",
+  "SourceRevision": "7d0310983bf540fef8b956f2d5b0dfa4c8a7f3ee",
+  "SuiteRunID": "speed-comparison-manual-kbnwv",
+  "MeasurementID": "ca5101f7f0fb417287ab5cf375aebdf1",
   "ExecutionAdapter": "native",
   "NixSetup": "chmod -R u+w /tmp/jpm-prefix 2>/dev/null || true; rm -rf /tmp/jpm /tmp/janet-modules /tmp/jpm-prefix && mkdir -p /tmp/janet-modules /tmp/jpm-prefix && git clone https://github.com/janet-lang/jpm.git /tmp/jpm && git -C /tmp/jpm checkout --detach 2430dec269f485473502bcdc2049ee332bc63908 && cd /tmp/jpm && JANET_PATH=/tmp/janet-modules JANET_PREFIX=/tmp/jpm-prefix janet bootstrap.janet && mkdir -p /tmp/jpm-prefix/bin /tmp/jpm-prefix/lib /tmp/jpm-prefix/include && cp -r --no-preserve=mode \"$(dirname $(readlink -f $(command -v janet)))/../include/\"* /tmp/jpm-prefix/include/ && ln -sf \"$(command -v janet)\" /tmp/jpm-prefix/bin/janet && ln -sf \"$(dirname $(command -v janet))/../lib/libjanet.a\" /tmp/jpm-prefix/lib/libjanet.a",
   "Tooling": {
@@ -81,8 +81,8 @@
     "lockfile_version": "1",
     "packages": {
       "gcc@16.2.0": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gcc",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#gcc",
         "source": "devbox-search",
         "version": "16.2.0",
         "systems": {
@@ -90,58 +90,58 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/0xj0g388jnlnpn4fxs2wrrkb037n95p9-gcc-wrapper-16.2.0",
+                "path": "/nix/store/wnf1pv25zc5zliysqbmww7z65n0acgz6-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/b75a147agpmd1i9bdjplk0n5z3hqg4xj-gcc-wrapper-16.2.0-man",
+                "path": "/nix/store/nq2vri65kn29nk72zdb935bh5hrmpj86-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/7dpfgccvbrbzyv5iyamgaac5iqnry8d3-gcc-wrapper-16.2.0-info"
+                "path": "/nix/store/x8gh9rirm9i6xpa6gw78brsfimnm644l-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/0xj0g388jnlnpn4fxs2wrrkb037n95p9-gcc-wrapper-16.2.0"
+            "store_path": "/nix/store/wnf1pv25zc5zliysqbmww7z65n0acgz6-gcc-wrapper-16.2.0"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/wks7h8mxdjc96avlgcl0vp1ydd2sib8r-gcc-wrapper-16.2.0",
+                "path": "/nix/store/zmxqrqiclp8ai7ywxwhp7ch0fgddipqp-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/dyy7sx6v2f1cq5cda7f0c09p61k2cnh4-gcc-wrapper-16.2.0-man",
+                "path": "/nix/store/q7wx0jz023p7bbk4ijjcfv02l8h8wf4n-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/j3dz31r7y3iar94l9wb335yc00sdmf26-gcc-wrapper-16.2.0-info"
+                "path": "/nix/store/kpmq615npzs23pr057vi95y61b1n20in-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/wks7h8mxdjc96avlgcl0vp1ydd2sib8r-gcc-wrapper-16.2.0"
+            "store_path": "/nix/store/zmxqrqiclp8ai7ywxwhp7ch0fgddipqp-gcc-wrapper-16.2.0"
           },
           "x86_64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0",
+                "path": "/nix/store/xpr2di452kmp3a60inpzr51drpfd9gxw-gcc-wrapper-16.2.0",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/9ajaryv0602cskpgsa061l9kgzyrkl1r-gcc-wrapper-16.2.0-man",
+                "path": "/nix/store/6m6a8lbmhqvzxd03m6mwlx4q4mg320wc-gcc-wrapper-16.2.0-man",
                 "default": true
               },
               {
                 "name": "info",
-                "path": "/nix/store/qgjn12ns6ijaa6235yswn94j9spjpnq9-gcc-wrapper-16.2.0-info"
+                "path": "/nix/store/ca7py89q9l9v6mvbh7z41vzbjrm8875h-gcc-wrapper-16.2.0-info"
               }
             ],
-            "store_path": "/nix/store/2kc8y3acq22x2s36q52haxkagvvkj8ag-gcc-wrapper-16.2.0"
+            "store_path": "/nix/store/xpr2di452kmp3a60inpzr51drpfd9gxw-gcc-wrapper-16.2.0"
           }
         }
       },
@@ -204,12 +204,12 @@
         }
       },
       "github:NixOS/nixpkgs/nixpkgs-unstable": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575?lastModified=1797493581&narHash=sha256-HMxPvn%2BE8xe2pPmMSAfY5wTMsLiTMo8adcwFCTZ0T9A%3D"
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0?lastModified=1798263493&narHash=sha256-Xzd94Vb2UCVgPn2bCJ3LAsga%2BoRiIb8%2Fd8sUdNqcZNY%3D"
       },
       "gnumake@4.4.1": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#gnumake",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#gnumake",
         "source": "devbox-search",
         "version": "4.4.1",
         "systems": {
@@ -217,51 +217,51 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/2d65xz6c914dvkgdh69ji8ycnfcl3lgs-gnumake-4.4.1",
+                "path": "/nix/store/sa8ym5dn6ghkwlsiyic6wxy4yf332jgn-gnumake-4.4.1",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/yi859frag0iv13rvscx3h70z3r4gfn1p-gnumake-4.4.1-man",
+                "path": "/nix/store/7mhiwcmw2c2gqg70zkhjf2k693axbnnh-gnumake-4.4.1-man",
                 "default": true
               },
               {
                 "name": "doc",
-                "path": "/nix/store/7qfzjbxrfx1nr4dn86n36v75hqdd8729-gnumake-4.4.1-doc"
+                "path": "/nix/store/y4j2g3g7payq3xyvazcfa6s0ddzqcg7c-gnumake-4.4.1-doc"
               },
               {
                 "name": "info",
-                "path": "/nix/store/aph4niz64yyz3g6hsgrpi5n9pwn2wpqq-gnumake-4.4.1-info"
+                "path": "/nix/store/kb9yv3bdmsv5p5q91xgnydjwiy0h358k-gnumake-4.4.1-info"
               }
             ],
-            "store_path": "/nix/store/2d65xz6c914dvkgdh69ji8ycnfcl3lgs-gnumake-4.4.1"
+            "store_path": "/nix/store/sa8ym5dn6ghkwlsiyic6wxy4yf332jgn-gnumake-4.4.1"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/5wwna908xhgslsgaccfpq3mlhgq1m9ws-gnumake-4.4.1",
+                "path": "/nix/store/0n35mxb1jq7j8a1y8r3xwvqdiy7xiyfb-gnumake-4.4.1",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/znni7fs6bivrn6yf2hqgrgd5sqw9minq-gnumake-4.4.1-man",
+                "path": "/nix/store/32hfr309mq0ym8r9va4l6dj0v9ckcq65-gnumake-4.4.1-man",
                 "default": true
               },
               {
                 "name": "debug",
-                "path": "/nix/store/glsi00mcy63i1q4mpsm6jxyld85xmjkq-gnumake-4.4.1-debug"
+                "path": "/nix/store/n6r4xgsx3wbz9bpg5zbfqbzkkf55q8wb-gnumake-4.4.1-debug"
               },
               {
                 "name": "doc",
-                "path": "/nix/store/55kxkspf56bmnyjn595wqcpyb7983njb-gnumake-4.4.1-doc"
+                "path": "/nix/store/3b9qxbndazxjm77zlv9m13rnc950hdsb-gnumake-4.4.1-doc"
               },
               {
                 "name": "info",
-                "path": "/nix/store/kkzcand0fvzgb8krhp9dhai5959kxfzv-gnumake-4.4.1-info"
+                "path": "/nix/store/0hpywldbjkl0ppwpqphyfb3jc9xy1f6a-gnumake-4.4.1-info"
               }
             ],
-            "store_path": "/nix/store/5wwna908xhgslsgaccfpq3mlhgq1m9ws-gnumake-4.4.1"
+            "store_path": "/nix/store/0n35mxb1jq7j8a1y8r3xwvqdiy7xiyfb-gnumake-4.4.1"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -290,28 +290,28 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/bzxfmabghc2vxzilkk9qwhd609l2vn4y-gnumake-4.4.1",
+                "path": "/nix/store/k2a7gww6i1lw3fxa83bmldmg7v296r3k-gnumake-4.4.1",
                 "default": true
               },
               {
                 "name": "man",
-                "path": "/nix/store/a5iy13zjjkyjrjc9d3g78ac2zalsqyfn-gnumake-4.4.1-man",
+                "path": "/nix/store/j2crn7yxdi1dfwvvsf03z6xs5m8vxn75-gnumake-4.4.1-man",
                 "default": true
               },
               {
                 "name": "debug",
-                "path": "/nix/store/h044azz6bsh1ccbih8ly05ns9mv21hwg-gnumake-4.4.1-debug"
+                "path": "/nix/store/hwnay4n7hywa509ahai490b85mwm4bzy-gnumake-4.4.1-debug"
               },
               {
                 "name": "doc",
-                "path": "/nix/store/frmnv6phxfvg6qb3zhcq0pz8hnnzdzlz-gnumake-4.4.1-doc"
+                "path": "/nix/store/5nbs5s8rp6ff8vxlxmljdn57kfr06nvn-gnumake-4.4.1-doc"
               },
               {
                 "name": "info",
-                "path": "/nix/store/a8l2d0zasll562ah1f6abk3v0bwl42hq-gnumake-4.4.1-info"
+                "path": "/nix/store/h7v4vsc9a6waclrihaqv36s6fcqnxxq5-gnumake-4.4.1-info"
               }
             ],
-            "store_path": "/nix/store/bzxfmabghc2vxzilkk9qwhd609l2vn4y-gnumake-4.4.1"
+            "store_path": "/nix/store/k2a7gww6i1lw3fxa83bmldmg7v296r3k-gnumake-4.4.1"
           }
         }
       },
@@ -354,8 +354,8 @@
         }
       },
       "janet@1.41.2": {
-        "last_modified": "2026-12-17T07:46:21Z",
-        "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#janet",
+        "last_modified": "2026-12-26T05:38:13Z",
+        "resolved": "github:NixOS/nixpkgs/dc6ea0273c338051f4e9a3cbfc6f6525e1a04aa0#janet",
         "source": "devbox-search",
         "version": "1.41.2",
         "systems": {
@@ -363,21 +363,21 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/61wd1pbxw3v5mskf1qxg01k9w52bimaw-janet-1.41.2",
+                "path": "/nix/store/01ymai3ssg10w8csiaip76sjnlai2rv7-janet-1.41.2",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/61wd1pbxw3v5mskf1qxg01k9w52bimaw-janet-1.41.2"
+            "store_path": "/nix/store/01ymai3ssg10w8csiaip76sjnlai2rv7-janet-1.41.2"
           },
           "aarch64-linux": {
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/kc2dz1kq63laazq55zwvi32c32z87aa7-janet-1.41.2",
+                "path": "/nix/store/8m6rblapbm278pcxf9dz1ab9hgv0r75d-janet-1.41.2",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/kc2dz1kq63laazq55zwvi32c32z87aa7-janet-1.41.2"
+            "store_path": "/nix/store/8m6rblapbm278pcxf9dz1ab9hgv0r75d-janet-1.41.2"
           },
           "x86_64-darwin": {
             "outputs": [
@@ -393,11 +393,11 @@
             "outputs": [
               {
                 "name": "out",
-                "path": "/nix/store/vp34g51l77mm7x2yra9v9jvdfmw2awd9-janet-1.41.2",
+                "path": "/nix/store/81clcyysxc8d1rzg3ivslbfym9jx8dyz-janet-1.41.2",
                 "default": true
               }
             ],
-            "store_path": "/nix/store/vp34g51l77mm7x2yra9v9jvdfmw2awd9-janet-1.41.2"
+            "store_path": "/nix/store/81clcyysxc8d1rzg3ivslbfym9jx8dyz-janet-1.41.2"
           }
         }
       },
