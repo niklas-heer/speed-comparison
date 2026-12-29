@@ -44,6 +44,7 @@ ICON_MAP = {
     "COBOL (GnuCOBOL)": "cobol",
     "Blood": "blood",
     "Blood (SIMD)": "blood",
+    "HolyC (hcc)": "holyc",
     "V": "v",
     "Java": "java",
     "Java graalvm": "java",

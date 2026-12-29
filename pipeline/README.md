@@ -86,9 +86,11 @@ vectors and keeps the existing `odin` target as a scalar baseline.
 `f32`, and adds the smallest pairs first. `blood` is the scalar baseline.
 
 `check_versions.py --json` queries the Devbox catalog. Toolchains downloaded from a
-GitHub release, such as Goose, Zebra and Blood, are declared once in `GITHUB_RELEASES`; the
+GitHub release, such as Goose, Zebra, Blood and HolyC, are declared once in `GITHUB_RELEASES`; the
 checker compares their tag with the newest stable release that ships the same asset
-and reports that asset's sha256 from GitHub. `update_versions.py` applies only
+and reports that asset's sha256 from GitHub. It skips betas unless the release sets
+`allow_beta`, as HolyC does because its project publishes nothing else. Assets may be
+`.tar.gz` or `.zip`; a `.zip` target also needs the `unzip` package. `update_versions.py` applies only
 literal package-version changes, including shared variants, and release tag/sha256
 pairs, while leaving compile/setup commands intact. Proposed upgrades require
 native validation.
