@@ -75,6 +75,7 @@ ICON_MAP = {
     "Julia (AOT compiled)": "julia",
     "Julia (ux4)": "julia",
     "Fortran 90": "fortran",
+    "Fortran 90 (paired terms)": "fortran",
     "Fortran 66": "fortran",
     "Ada (gnat-gcc)": "ada",
     "COBOL (GnuCOBOL)": "cobol",
