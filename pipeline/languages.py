@@ -126,7 +126,7 @@ AUGLANG = GitHubRelease(
     sha256="c213867785c6876e06d2149d2e45c235ddfcbdfe9a92f0a9e5c1186d51bea40b",
 )
 GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA, "blood": BLOOD, "holyc": HOLYC, "auglang": AUGLANG}
-AUGLANG_DIST = "auglang-3.0.0"
+AUGLANG_DIST = f"auglang-{AUGLANG.tag.removeprefix('v')}"
 GOOSE_DIST = GOOSE.dist
 ZEBRA_DIST = ZEBRA.dist
 BLOOD_DIST = BLOOD.dist
