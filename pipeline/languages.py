@@ -1076,6 +1076,17 @@ LANGUAGES: dict[str, Language] = {
         base="fortran",
         category="systems",
     ),
+    "fortran-paired-terms": Language(
+        name="Fortran 90 (paired terms)",
+        algorithm="paired-terms",
+        nixpkgs=("gfortran@16.2.0",),
+        file="leibniz_paired.f90",
+        compile=f"gfortran leibniz_paired.f90 -o leibniz -Ofast -flto -ffast-math {MARCH_NATIVE} -mtune=native",
+        run="./leibniz",
+        version_cmd="gfortran --version",
+        base="fortran",
+        category="systems",
+    ),
     "fortran-66": Language(
         name="Fortran 66",
         nixpkgs=("gfortran@16.2.0",),
