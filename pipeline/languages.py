@@ -119,7 +119,14 @@ HOLYC = GitHubRelease(
 WASI_SDK_ARCHIVE = "wasi-sdk-35.0-x86_64-linux.tar.gz"
 WASI_SDK_SHA256 = "92848e3c1e3ba924d88489232ab916af7e7ff143ae9dd5f0e437ee0ba4e88d72"
 # Targets whose toolchain is a GitHub release rather than a Devbox package.
-GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA, "blood": BLOOD, "holyc": HOLYC}
+AUGLANG = GitHubRelease(
+    repo="augmentation-ai/auglang",
+    tag="v3.0.0",
+    asset_template="auglang-{version}-linux-x86_64.tar.gz",
+    sha256="c213867785c6876e06d2149d2e45c235ddfcbdfe9a92f0a9e5c1186d51bea40b",
+)
+GITHUB_RELEASES = {"goose": GOOSE, "zebra": ZEBRA, "blood": BLOOD, "holyc": HOLYC, "auglang": AUGLANG}
+AUGLANG_DIST = f"auglang-{AUGLANG.tag.removeprefix('v')}"
 GOOSE_DIST = GOOSE.dist
 ZEBRA_DIST = ZEBRA.dist
 BLOOD_DIST = BLOOD.dist
@@ -428,6 +435,17 @@ LANGUAGES: dict[str, Language] = {
         base="go",
         category="systems",
         version_regex=r"go(\d+\.\d+\.?\d*)",
+    ),
+    "auglang": Language(
+        name="AugLang",
+        nixpkgs=("gcc@16.2.0", "curl@8.17.0"),
+        file="leibniz.aug",
+        nix_setup=AUGLANG.setup("auglang.tar.gz"),
+        compile=f"./{AUGLANG_DIST}/bin/auglang build leibniz.aug -o leibniz --backend c11 --opt 3",
+        run="./leibniz",
+        version_cmd=f"./{AUGLANG_DIST}/bin/auglang --version",
+        base="auglang",
+        category="systems",
     ),
     "goose": Language(
         name="Goose",
